@@ -4,7 +4,9 @@ import customCss from './Footer.module.css'
 const Footer = () => {
   return (
     <footer className={customCss.footer}>
-        <div>
+        <div className={customCss.footerContainer}>
+
+        <div className={customCss.contenedor}>
             <p className={customCss.contactPhone}>(2284) 33333</p>
             <a href="mailto:hello@technoGym.com" className={customCss.contactEmail}>
             hello@technoGym.com
@@ -15,24 +17,27 @@ const Footer = () => {
         </div>
 
 
-        <div>
-            <h3>Mantenete en contacto</h3>
-            <p>Unete a nuestro canal para recibir las ultimas noticias.</p>
+        <div className={customCss.contenedor}>
+            <h3 className={customCss.titleh3}>Mantenete en contacto</h3>
+            <p className={customCss.subtitle}>Unete a nuestro canal para recibir las ultimas noticias.</p>
             <input
                 type="email"
-                placeholder="Email Address*"
+                placeholder="Email Address* "
                 className={customCss.footerInput}
             />
         </div>
 
 
-        <div>
-            <img src="./logo.png" alt="TechnoGym logo" className={customCss.footerLogo} />
-            <span className={customCss.footerBrand}>TcnGym</span>
+        <div className={customCss.contenedor}>
+            <div className={customCss.logoBrand}>
+                <img src="./logo.png" alt="TechnoGym logo" className={customCss.footerLogo} />
+                <span className={customCss.footerBrand}>TcnGym</span>
+            </div>
+            <p className={customCss.footerBottom}>©2025 All rights reserved. | Designed by MYF</p>
         </div>
 
 
-        <div className={customCss.footerColumn}>
+        <div className={customCss.contenedor}>
           <nav className={customCss.footerNav}>
             <a href="#">HOME</a>
             <a href="#">PLANS</a>
@@ -49,9 +54,6 @@ const Footer = () => {
             </div>
           </div>
         </div>
-
-        <div className={customCss.footerBottom}>
-        ©2025 All rights reserved. | Designed by MYF
         </div>
     </footer>
   )

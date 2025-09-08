@@ -1,4 +1,148 @@
 .footer {
     background-image: url('./fondoFooter.png');
+     background-size: cover;
+     background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed; 
     font-family: 'Urbanist', sans-serif;
+    color: #FFFFFF;
+    padding: 3rem 2rem;
+}
+
+.footerContainer {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 35rem; /* solo entre columnas */
+    row-gap: 4rem; 
+    margin-left: 20px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.contactPhone {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.contactEmail {
+    font-size: 2rem;
+    text-decoration: underline;
+    color: #FFFFFF;
+}
+
+.contactAddress {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: #ffffff81;
+}
+
+.titleh3 {
+    font-size: 30px;
+    margin-top: 1rem;
+    margin-bottom: 0;
+}
+
+.subtitle {
+    color: #ffffff81;
+}
+
+.footerTittle {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.footerText {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.footerInput {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid gray;
+    padding: 0.5rem;
+    color: #FFFFFF;
+    outline: none;
+    width: 30%;
+}
+
+/*bloque 3*/
+
+.logoBrand {
+    display: flex;
+    align-items: center;
+}
+
+
+.footerLogo {
+    width: 100px;
+    margin-bottom: 0.5rem;
+    border-radius: 10px;
+    margin-right: 0.8rem;
+
+}
+
+.footerBrand {
+    font-size: 5.5rem;
+    font-weight: bold;
+}
+
+/*bloque 4*/
+
+.footerNav{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.footerNav a {
+    color: #FFFFFF81;
+    font-size: 0.9rem;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+}
+
+.footerNav a:hover {
+    color: #FFFFFF;
+}
+
+.footerSocial {
+    margin-left: 23%;
+    justify-self: start;
+    margin-top: 7rem;     
+}
+
+
+.footerSocialTitle {
+    justify-self: end;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.footerSocialLinks {
+    display: flex;
+    gap: 1rem;
+}
+
+.footerSocialLinks a {
+    color: #ffffff81;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.footerSocialLinks a:hover {
+    color: #FFFFFF;
+}
+
+.footerBottom {
+    margin-top: 4rem;
+    font-size: 0.8rem;
+    color: #777;
 }

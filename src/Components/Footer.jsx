@@ -5,11 +5,11 @@ const Footer = () => {
   return (
     <footer className={customCss.footer}>
         <div>
-            <p className="contact-phone">(2284) 33333</p>
-            <a href="mailto:hello@technoGym.com" className="contact-email">
+            <p className={customCss.contactPhone}>(2284) 33333</p>
+            <a href="mailto:hello@technoGym.com" className={customCss.contactEmail}>
             hello@technoGym.com
             </a>
-            <p className="contact-address">
+            <p className={customCss.contactAddress}>
             Av. Urquiza 3344 <br /> Olavarria | Argentina
           </p>
         </div>
@@ -21,28 +21,28 @@ const Footer = () => {
             <input
                 type="email"
                 placeholder="Email Address*"
-                className="footer-input"
+                className={customCss.footerInput}
             />
         </div>
 
 
         <div>
-            <img src="./logo.png" alt="TechnoGym logo" className='footer-logo' />
-            <span className="footer-brand">TcnGym</span>
+            <img src="./logo.png" alt="TechnoGym logo" className={customCss.footerLogo} />
+            <span className={customCss.footerBrand}>TcnGym</span>
         </div>
 
 
-        <div className="footer-column">
-          <nav className="footer-nav">
+        <div className={customCss.footerColumn}>
+          <nav className={customCss.footerNav}>
             <a href="#">HOME</a>
             <a href="#">PLANS</a>
             <a href="#">ABOUT US</a>
             <a href="#">SERVICE</a>
             <a href="#">CONTACT US</a>
           </nav>
-          <div className="footer-social">
-            <p className="footer-social-title">Social media</p>
-            <div className="footer-social-links">
+          <div className={customCss.footerSocial}>
+            <p className={customCss.footerSocialTitle}>Social media</p>
+            <div className={customCss.footerSocialLinks}>
               <a href="#">Instagram</a>
               <a href="#">Facebook</a>
               <a href="#">Youtube</a>
@@ -50,7 +50,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="footer-bottom">
+        <div className={customCss.footerBottom}>
         ©2025 All rights reserved. | Designed by MYF
         </div>
     </footer>

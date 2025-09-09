@@ -5,15 +5,15 @@ const Header = () => {
   return (
     <header className={customCss.header}>
       <div className={customCss.logo}>
-        <img src="/logo.png" alt="Logo" className={customCss.headerImg} />
+        <a href="/"><img src="/logo.png" alt="Logo" className={customCss.headerImg} /></a>
       </div>
 
       <nav className={customCss.nav}>
-        <a href="#">Home</a>
+        <a href="/">Home</a>
         <a href="#">Planes</a>
-        <a href="#">Contacto</a>
-        <a href="#" className={customCss.loginBtn}>Login</a>
-        <a href="#" className={customCss.registerBtn}>Register</a>
+        <a href="/contact">Contacto</a>
+        <a href="/login" className={customCss.loginBtn}>Login</a>
+        <a href="/register" className={customCss.registerBtn}>Register</a>
       </nav>
     </header>
   )

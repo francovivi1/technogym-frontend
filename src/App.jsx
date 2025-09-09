@@ -6,6 +6,7 @@ import Create from './Routes/Create'
 import Contact from './Routes/Contact'
 import Login from './Routes/Login'
 import Header from './Components/Header'
+import PanelAdmin from './Routes/PanelAdmin'
 
 function App() {
  
@@ -18,7 +19,7 @@ function App() {
           <Route path='/register' element={<Create/>} />
           <Route path='/contact' element={<Contact/>} />
           <Route path='/login' element={<Login/>} />
-          {/* <Route path='/admin' element={<PanelAdmin/>} />  */}
+          <Route path='/admin' element={<PanelAdmin/>} />
         </Routes>
         
         <Footer/>

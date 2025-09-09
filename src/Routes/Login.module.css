@@ -1,0 +1,123 @@
+.loginContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: black;    
+}
+
+.loginBox {
+    background-color: #0F0F0F;
+    padding: 30px;
+    border-radius: 10px;
+    width: 400px;
+    height: 500px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+.title {
+  color: #0080ff;
+  margin-bottom: 20px;
+  font-family: Urbanist, sans-serif;
+  font-size: 30px;
+}
+
+.inpForm {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: none;
+    background: #ccc;
+    font-size: 14px;
+    outline: none;
+}
+
+.inpForm ::placeholder {
+    color: #888;
+}
+
+.email label, .Password label {
+    display: block;
+    font-size: 20px;
+    text-align: left;
+    margin-bottom: 4px;
+    font-family: Urbanist, sans-serif;
+    margin: 0;
+}
+
+.contraseña {
+    float: right;
+    font-size: 20px;
+    color: #097FD9;
+    text-decoration: none;
+    margin-bottom: 5px;
+}
+
+.btnLogin {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 6px;
+    border: none;
+    background-color: #097FD9;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    color: white;
+}
+
+.btnLogin:hover {
+    background-color: #0066cc
+}
+
+.registerText {
+  margin-top: 15px;
+  color: white;
+  font-size: 14px;
+}
+
+.registerText a {
+  color: #0080ff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+  color: #aaa;
+  font-size: 14px;
+}
+
+.separator span {
+  flex: 1;
+  height: 1px;
+  background: #444;
+  margin: 0 10px;
+}
+
+.googleBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background-color: #1a1a1a;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.googleBtn img {
+  width: 20px;
+  height: 20px;
+}
+

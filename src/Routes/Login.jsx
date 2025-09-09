@@ -1,27 +1,48 @@
 import React from 'react'
 import customCss from './Login.module.css'
 
+
 const Login = () => {
   return (
-    <div>
-      <form>
-        <h2>Iniciar sesión</h2>
+    <div className={customCss.loginContainer}>
+      <form className={customCss.loginBox}>
+        <h2 className={customCss.title}>Iniciar sesión</h2>
 
         <div className={customCss.email}>
             <label>Email:</label>
                 <input 
-                    type="text"
+                    type="email"
                     placeholder='Ingrese su email' 
                     className={customCss.inpForm}/>
         </div>
 
-        <div className={customCss.email}>
-            <label>Email:</label>
+        <div className={customCss.Password}>
+            <label>Contraseña:</label>
+            <a href='#' className={customCss.contraseña}>¿Olvidaste tu contraseña?</a>
             <input 
-                type="text"
-                placeholder='Ingrese su email' 
+                type="password"
+                placeholder='Ingrese su contraseña' 
                 className={customCss.inpForm}/>
-        </div>            
+        </div>
+
+        <div>
+          <button type='submit' className={customCss.btnLogin}>
+          ingresa
+          </button>
+
+          <p className={customCss.registerText}>
+            ¿No tenes cuenta? <a href="#">Registrate</a>
+          </p>
+
+          <div className={customCss.separator}>
+            <span></span> o continua con <span></span>
+          </div>
+          
+          <button className={customCss.googleBtn}>
+            <img src="./g-logo.png" alt="google"></img>
+            whit Google
+          </button>
+          </div>            
       </form>
     </div>
   )

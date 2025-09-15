@@ -115,6 +115,6 @@
   a:visited,
   a:hover,
   a:active {
-   color: inherit;       /* Usa el color del elemento padre */
+   color: none;       /* Usa el color del elemento padre */
    text-decoration: none;/* Quita el subrayado */
   }

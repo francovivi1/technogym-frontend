@@ -11,7 +11,7 @@ import Caminos from './Components/Caminos'
 import PreguntasFre from './Components/PreguntasFre'
 
 function App() {
- 
+
 
   return (
     <div>

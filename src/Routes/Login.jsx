@@ -17,8 +17,10 @@ const Login = () => {
         </div>
 
         <div className={customCss.Password}>
+          <div className={customCss.olvPass}>
             <label>Contraseña:</label>
             <a href='#' className={customCss.contraseña}>¿Olvidaste tu contraseña?</a>
+            </div>
             <input 
                 type="password"
                 placeholder='Ingrese su contraseña' 
@@ -40,7 +42,7 @@ const Login = () => {
           
           <button className={customCss.googleBtn}>
             <img src="./g-logo.png" alt="google"></img>
-            whit Google
+            with Google
           </button>
           </div>            
       </form>

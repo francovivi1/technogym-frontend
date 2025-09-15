@@ -3,12 +3,12 @@
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background-color: black;    
+    background-color: #090707;    
 }
 
 .loginBox {
     background-color: #0F0F0F;
-    padding: 30px;
+    padding: 70px 100px 70px 100px;
     border-radius: 10px;
     width: 400px;
     height: 500px;
@@ -20,7 +20,7 @@
   color: #0080ff;
   margin-bottom: 20px;
   font-family: Urbanist, sans-serif;
-  font-size: 30px;
+  font-size: 40px;
 }
 
 .inpForm {
@@ -41,7 +41,7 @@
 
 .email label, .Password label {
     display: block;
-    font-size: 20px;
+    font-size: 15px;
     text-align: left;
     margin-bottom: 4px;
     font-family: Urbanist, sans-serif;
@@ -50,10 +50,11 @@
 
 .contraseña {
     float: right;
-    font-size: 20px;
+    font-size: 15px;
     color: #097FD9;
     text-decoration: none;
     margin-bottom: 5px;
+    font-family: 'Poppins', sans-serif;
 }
 
 .btnLogin {
@@ -77,21 +78,26 @@
 .registerText {
   margin-top: 15px;
   color: white;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
 }
 
 .registerText a {
   color: #0080ff;
   text-decoration: none;
   font-weight: bold;
+  font-size: 15px;
+  
 }
 
 .separator {
   display: flex;
   align-items: center;
   margin: 20px 0;
-  color: #aaa;
-  font-size: 14px;
+  color: #FFFBFB;
+  font-size: 15px;
+  font-family: 'Poppins', sans-serif;
 }
 
 .separator span {
@@ -99,6 +105,7 @@
   height: 1px;
   background: #444;
   margin: 0 10px;
+  font-size: 15px;
 }
 
 .googleBtn {
@@ -106,18 +113,29 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  width: 100%;
-  padding: 10px;
+  width: fit-content;
+  padding: 10px 20px;
+  margin: 0 auto;
   border: none;
   border-radius: 6px;
   background-color: #1a1a1a;
   color: white;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 15px;
+  font-family: 'Poppins', sans-serif;
 }
 
 .googleBtn img {
   width: 20px;
   height: 20px;
 }
+  
+  
 
+.olvPass {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  color: #097FD9
+}

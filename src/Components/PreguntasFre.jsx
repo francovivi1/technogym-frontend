@@ -11,6 +11,7 @@ const PreguntasFre = () => {
 
   return (
     <section className={customCss.padre}>
+        <span className={customCss.tituloFondo}>TechnoGym TechnoGym TechnoGym TechnoGym</span>
       {/* Texto izq */}
       <div className={customCss.textoIzq}>
         <p>

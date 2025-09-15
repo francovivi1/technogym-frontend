@@ -9,13 +9,13 @@ import Header from './Components/Header'
 import PanelAdmin from './Routes/PanelAdmin'
 
 function App() {
- 
+
 
   return (
     <div>
         <Header/>
         <Routes>
-          {/* <Route path='/' element={<Home/>} /> */}
+          { <Route path='/' element={<Home/>} /> }
           <Route path='/register' element={<Create/>} />
           <Route path='/contact' element={<Contact/>} />
           <Route path='/login' element={<Login/>} />

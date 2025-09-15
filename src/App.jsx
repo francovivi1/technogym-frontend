@@ -8,6 +8,9 @@ import Login from './Routes/Login'
 import Header from './Components/Header'
 import PanelAdmin from './Routes/PanelAdmin'
 import Caminos from './Components/Caminos'
+import Slider from './Components/Slider'
+
+
 
 function App() {
 
@@ -15,6 +18,7 @@ function App() {
   return (
     <div>
         <Header/>
+        <Slider/>
         <Routes>
           <Route path='/' element={<Caminos/>} />
           {/* <Route path='/' element={<Home/>} /> */}

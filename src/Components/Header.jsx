@@ -10,7 +10,7 @@ const Header = () => {
 
       <nav className={customCss.nav}>
         <a href="/">Home</a>
-        <a href="#">Planes</a>
+        <a href="/planes">Planes</a>
         <a href="/contact">Contacto</a>
         <a href="/login" className={customCss.loginBtn}>Login</a>
         <a href="/register" className={customCss.registerBtn}>Register</a>

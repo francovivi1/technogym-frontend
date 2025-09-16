@@ -10,6 +10,9 @@ import PanelAdmin from './Routes/PanelAdmin'
 import Caminos from './Components/Caminos'
 import PreguntasFre from './Components/PreguntasFre'
 import Home from './Routes/Home'
+import Facturacion from './Components/Facturacion'
+import Testimonios from './Components/Testimonios'
+import Planes from './Routes/Planes'
 
 function App() {
 
@@ -17,9 +20,9 @@ function App() {
   return (
     <div>
         <Header/>
-        <PreguntasFre/>
         <Routes>
           <Route path='/' element={<Home/>} />
+          <Route path='/planes' element={<Planes/>} />
           <Route path='/register' element={<Create/>} />
           <Route path='/contact' element={<Contact/>} />
           <Route path='/login' element={<Login/>} />

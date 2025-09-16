@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { pregs } from '../utils/pregs';
-import customCss from './PreguntasFre.module.css';
+import React, { useState } from "react";
+import { pregs } from "../utils/pregs";
+import customCss from "./PreguntasFre.module.css";
 
 const PreguntasFre = () => {
   const [activeIndex, setActiveIndex] = useState(null);
@@ -11,13 +11,16 @@ const PreguntasFre = () => {
 
   return (
     <section className={customCss.padre}>
-        <span className={customCss.tituloFondo}>TechnoGym TechnoGym TechnoGym TechnoGym</span>
+      <span className={customCss.tituloFondo}>
+        TechnoGym TechnoGym TechnoGym TechnoGym
+      </span>
       {/* Texto izq */}
       <div className={customCss.textoIzq}>
         <p>
           Programa exclusivo para gente que <br />
-          verdaderamente<br />
-           busque su cambio físico.
+          verdaderamente
+          <br />
+          busque su cambio físico.
         </p>
       </div>
 
@@ -30,7 +33,7 @@ const PreguntasFre = () => {
               className={customCss.btnPreg}
             >
               <span className={customCss.symbol}>
-                {activeIndex === index ? '-' : '+'}
+                {activeIndex === index ? "-" : "+"}
               </span>
               <span className={customCss.questionText}>{preg.question}</span>
             </button>

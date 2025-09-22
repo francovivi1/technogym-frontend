@@ -1,9 +1,11 @@
 import React from 'react'
+import { Outlet } from 'react-router-dom'
+import customCss from './PrivateLayout.module.css'
 
 const PrivateLayout = () => {
   return (
-    <div>
-      
+    <div className={customCss.loggedBackground}>
+      <Outlet />
     </div>
   )
 }

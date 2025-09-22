@@ -31,7 +31,7 @@ const PanelLogged = () => {
       <div className={customCss.sidebar}>
         <div className={customCss.topSidebar}>
           <h3>TcnGym</h3>
-          <img src="./salirIcon" alt="icon-salir" />
+          <img src="./icon-salir.png" alt="icon-salir" />
         </div>
         {sideBarItems.map((item) => (
           <button

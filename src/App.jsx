@@ -14,23 +14,30 @@ import Facturacion from './Components/Facturacion'
 import Testimonios from './Components/Testimonios'
 import Planes from './Routes/Planes'
 import PanelLogged from './Routes/PanelLogged'
+import PublicLayout from './Layouts/PublicLayout'
+import PrivateLayout from './Layouts/PrivateLayout'
 
 function App() {
 
 
   return (
     <div>
-        <Header/>
         <Routes>
-          <Route path='/' element={<Home/>} />
-          <Route path='/planes' element={<Planes/>} />
-          <Route path='/register' element={<Create/>} />
-          <Route path='/contact' element={<Contact/>} />
-          <Route path='/login' element={<Login/>} />
-          <Route path='/admin' element={<PanelAdmin/>} />
-          <Route path='/inicio' element={<PanelLogged/>} />
+          {/* Rutas publicas */}
+          <Route element={<PublicLayout/>}>
+            <Route path='/' element={<Home/>} />
+            <Route path='/planes' element={<Planes/>} />
+            <Route path='/register' element={<Create/>} />
+            <Route path='/contact' element={<Contact/>} />
+            <Route path='/login' element={<Login/>} />
+            <Route path='/admin' element={<PanelAdmin/>} />
+          </Route>
+
+          {/* Rutas privadas */}
+          <Route element={<PrivateLayout/>}>
+            <Route path='/dashboard' element={<PanelLogged/>} />
+          </Route>
         </Routes>
-        <Footer/>
       </div>
   )
 }

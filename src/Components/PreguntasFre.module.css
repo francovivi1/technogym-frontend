@@ -10,6 +10,8 @@
   border-radius: 8px;
   box-shadow: 0 0 0 2px #097fd986, 0 0 10px #097fd9;
   font-family: "Poppins", sans-serif;
+   position: relative; /* importante para que el span quede dentro */
+  overflow: hidden;   /* evita que el texto rotado se salga */
 }
 
 .textoIzq {

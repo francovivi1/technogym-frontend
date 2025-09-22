@@ -13,6 +13,7 @@ import Home from './Routes/Home'
 import Facturacion from './Components/Facturacion'
 import Testimonios from './Components/Testimonios'
 import Planes from './Routes/Planes'
+import PanelLogged from './Routes/PanelLogged'
 
 function App() {
 
@@ -27,6 +28,7 @@ function App() {
           <Route path='/contact' element={<Contact/>} />
           <Route path='/login' element={<Login/>} />
           <Route path='/admin' element={<PanelAdmin/>} />
+          <Route path='/inicio' element={<PanelLogged/>} />
         </Routes>
         <Footer/>
       </div>

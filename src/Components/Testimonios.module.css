@@ -1,0 +1,129 @@
+.section {
+  padding: 2rem;
+  min-height: 70vh;
+  margin-bottom: 7rem;
+}
+
+.titles {
+  text-align: center;
+}
+
+.subtitulo {
+  background-color: #1e8fff8f;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+  color: #fff;
+  font-family: 'Urbanist', sans-serif;
+}
+
+.titulo {
+  font-size: 2.8rem;
+  font-weight: bold;
+  margin-bottom: 3rem;
+  line-height: 1.4;
+  color: #fff ;
+  font-family: 'Urbanist', sans-serif;
+}
+
+.wrapper {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 10px 60px; /* espacio extra para la paginación abajo */
+}
+
+
+/* Contenedor Swiper */
+.container {
+  max-width: 1500px;
+  margin: 0 auto;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+}
+
+.card {
+  background-color: #1c1c1e;
+  color: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.icon img {
+  width: 15px;
+}
+
+.text {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.userImg {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.userDetails {
+  display: flex;
+  flex-direction: column;
+}
+
+.userName {
+  font-weight: bold;
+}
+
+.userPlan {
+  font-size: 13px;
+  color: #a1a1aa;
+}
+
+.empezah{
+  text-align: center;
+}
+
+.empezah p {
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+}
+
+.empezah button {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  background-color: #ffffff;
+  border-style: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+
+:global(.swiper-pagination) {
+  position: static !important;
+  text-align: center;
+  margin-top: 1rem;
+  width: 100%;
+}
+
+:global(.swiper-pagination-bullet) {
+  background: #cccccc !important;
+  opacity: 10;               
+}
+
+:global(.swiper-pagination-bullet-active) {
+  background-color: #1e8fff8f !important;
+}

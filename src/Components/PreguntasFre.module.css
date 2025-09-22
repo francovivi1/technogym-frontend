@@ -12,6 +12,7 @@
   font-family: "Poppins", sans-serif;
    position: relative; /* importante para que el span quede dentro */
   overflow: hidden;   /* evita que el texto rotado se salga */
+  margin-bottom: 10rem;
 }
 
 .textoIzq {

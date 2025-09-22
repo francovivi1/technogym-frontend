@@ -1,12 +1,60 @@
-# React + Vite
+# TcnGym 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Somos una plataforma web que ofrece planes de rutinas y nutrición para ayudarte a alcanzar tus metas de salud y fitness. Contamos con planes adaptados a diferentes necesidades, desde opciones gratuitas hasta herramientas avanzadas para un seguimiento completo.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Características principales
 
-## Expanding the ESLint configuration
+✅ Planes de entrenamiento adaptados a distintos objetivos.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+✅ Nutrición personalizada para optimizar tus resultados.
+
+✅ Calculadora calórica y calculadora corporal para un control preciso.
+
+✅ Diseño moderno y rápido gracias a React + Vite.
+
+✅ Backend robusto desarrollado con Nest.js y base de datos MySQL.
+
+---
+
+| Plan  | Precio  | Características principales |
+| :------------ |:---------------:| -----:|
+|**Basico**      | Gratis | Acceso limitado a rutinas básicas y recetas. |
+| **Pro**      | Pago        |   Incluye rutinas avanzadas y nutrición personalizada. |
+| **Acceso Total** | Pago        |    Acceso completo a todos los servicios, incluyendo calculadora calórica y corporal. |
+
+---
+🛠 Tecnologías utilizadas
+
+Frontend: [React](https://es.react.dev/) + [Vite](https://es.vite.dev/)
+
+Backend: [Nest.js](https://nestjs.com/)
+
+Base de datos: [MySQL](https://www.mysql.com/)
+
+---
+🚀 Instalación y uso local
+
+Clonar el repositorio:
+<pre>git clone https://github.com/MateoPane/TechnoGym.git
+cd technogym
+</pre>
+
+
+Instalar dependencias del frontend:
+<pre>
+cd tcngym
+npm install
+npm run dev
+</pre>
+
+---
+Configurar backend:
+
+..**en proceso**
+
+---
+📈 Próximas mejoras
+
+📲 Versión móvil optimizada.

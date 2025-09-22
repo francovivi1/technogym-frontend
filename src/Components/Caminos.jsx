@@ -1,7 +1,15 @@
 import React from "react";
 import customCss from "./Caminos.module.css";
+import { useNavigate } from "react-router-dom";
 
 const Caminos = () => {
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    navigate("/planes"); 
+  };
+
+
   return (
     <div className={customCss.padre}>
       <div className={customCss.tituloWrapper}>
@@ -41,10 +49,7 @@ const Caminos = () => {
           </div>
         </div>
       </div>
-
-      <button>
-        <a href="../Routes/Planes.jsx">¡Empieza Ahora!</a>
-      </button>
+        <button className={customCss.btnPlan} onClick={handleClick}>¡Empieza Ahora!</button>
     </div>
   );
 };

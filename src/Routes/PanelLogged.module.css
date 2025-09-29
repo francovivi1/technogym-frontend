@@ -1,0 +1,66 @@
+.sidebar {
+  width: 320px;
+  background-color: #D9D9D9;
+  color: #000000;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  justify-content: space-between;
+}
+
+.sidebarBtn {
+  background: transparent;
+  border: none;
+  color: #000000;
+  text-align: left;
+  cursor: pointer;
+  font-size: 16px;   /* más chico que 23px */
+  margin: 8px 0;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;   /* espacio entre icono y texto */
+  padding: 8px 12px; /* margen interno */
+  font-family: "Urbanist", sans-serif;
+  width: 100%;
+  margin-left: 20px;
+}
+
+.sidebarBtn.active {
+  background-color: #000000;
+  color: #FFFFFF;
+  border-radius: 5px;
+}
+
+.sidebarBtn img {
+  width: 20px;
+  height: 20px;
+}
+
+.topSidebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+}
+
+.topSidebar h3 {
+  font-size: 30px;
+}
+
+.userSection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.userName {
+  font-weight: 600;
+}
+
+.userPlan {
+  font-size: 12px;
+  color: gray;
+}

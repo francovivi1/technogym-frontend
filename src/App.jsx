@@ -10,12 +10,11 @@ import PanelAdmin from './Routes/PanelAdmin'
 import Caminos from './Components/Caminos'
 import PreguntasFre from './Components/PreguntasFre'
 import Home from './Routes/Home'
-import Facturacion from './Components/Facturacion'
-import Testimonios from './Components/Testimonios'
-import Planes from './Routes/Planes'
-import PanelLogged from './Routes/PanelLogged'
+import Slider from './Components/Slider'
 import PublicLayout from './Layouts/PublicLayout'
+import Planes from './Routes/Planes'
 import PrivateLayout from './Layouts/PrivateLayout'
+>>>>>>> fac38fd8ea8d4052f4ca44738c3e39d31768b896
 
 function App() {
 

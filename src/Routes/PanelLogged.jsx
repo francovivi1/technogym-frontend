@@ -12,7 +12,7 @@ const PanelLogged = () => {
 
   {/* PARA CAMBIAR LOS ICONS DE ITEMS DE BLANCO A NEGRO Y VICEVERSA */}
   const getIconSrc = (base, isActive) => {
-    return `./icon-${base}-${isActive ? "black" : "white"}.png`;
+    return `./icon-${base}-${isActive ? "white" : "black"}.png`;
   };
 
   {/* DECLARAMOS LOS ITEMS */}
@@ -48,7 +48,15 @@ const PanelLogged = () => {
             <p>{item.label}</p>
           </button>
         ))}
+        <div className={customCss.userSection}>
+  <img src="./icon-user.png" alt="usuario" />
+  <div>
+    <p className={customCss.userName}>Mateo Pane</p>
+    <p className={customCss.userPlan}>Plan_Gratuito</p>
+  </div>
+</div>
       </div>
+      
     </div>
   );
 };

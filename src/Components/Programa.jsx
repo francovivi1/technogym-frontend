@@ -1,0 +1,28 @@
+import React from "react";
+import customCss from "./Programa.module.css";
+
+const Programa = () => {
+  return (
+    <section className={customCss.section}>
+      <div className={customCss.card}>
+        <h2>
+          El problema es porque no estas implementando
+          <br />
+          <span className={customCss.programa}>Nuestro programa</span>
+        </h2>
+        <p>
+          No hace falta que hagas dietas estrictas donde pases hambre,
+          interminables horas sufridas de ejercicio o usar productos y
+          suplementos que no sirven para nada.
+        </p>
+        <p>
+          Lo que debes hacer es aplicar el conocimiento correcto para que tu
+          cuerpo avance hacia donde vos quieras.
+        </p>
+        <button className={customCss.button}>Quiero unirme al programa</button>
+      </div>
+    </section>
+  );
+};
+
+export default Programa;

@@ -14,7 +14,11 @@ import Slider from './Components/Slider'
 import PublicLayout from './Layouts/PublicLayout'
 import Planes from './Routes/Planes'
 import PrivateLayout from './Layouts/PrivateLayout'
->>>>>>> fac38fd8ea8d4052f4ca44738c3e39d31768b896
+import PanelLogged from './Routes/PanelLogged'
+import siSentisQue from './Components/siSentisQue'
+import Programa from './Components/Programa'
+
+
 
 function App() {
 

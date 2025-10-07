@@ -10,6 +10,10 @@ import PublicLayout from './Layouts/PublicLayout'
 import Planes from './Routes/Planes'
 import PrivateLayout from './Layouts/PrivateLayout'
 import PanelLogged from './Routes/PanelLogged'
+import siSentisQue from './Components/siSentisQue'
+import Programa from './Components/Programa'
+
+
 
 function App() {
 

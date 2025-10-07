@@ -1,0 +1,93 @@
+.section {
+  position: relative;
+  background: #090707;
+  color: #fff;
+  padding: 40px;
+  overflow: hidden;
+}
+
+.bigText {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 120px;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.05);
+  z-index: 0;
+  pointer-events: none;
+  font-family: Urbanist;
+}
+
+.title {
+  font-size: 36px;
+  margin-bottom: 20px;
+  font-family: Poppins;
+  z-index: 1;
+  color:#fff;
+}
+
+.card {
+  background: #111;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  transition: 0.3s;
+  position: relative;
+  z-index: 1;
+  font-family: Poppins;
+}
+
+.card:hover {
+  background: #097FD9;
+}
+
+.icon {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.mySwiper {
+  position: relative;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* Contenedor de flechas */
+:global(.swiper-button-wrapper) {
+  display: flex;
+  gap: 10px;
+}
+
+/* Flechas */
+:global(.swiper-button-prev),
+:global(.swiper-button-next) {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #097FD9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #fff;
+  font-size: 18px;
+  transition: background 0.3s ease;
+  position: static; /* 👈 clave: sacamos absolute */
+}
+
+:global(.swiper-button-prev:hover),
+:global(.swiper-button-next:hover) {
+  background: #005fa3;
+}
+
+/* Eliminamos chevrons por defecto */
+:global(.swiper-button-prev::after),
+:global(.swiper-button-next::after) {
+  content: "" !important;
+}

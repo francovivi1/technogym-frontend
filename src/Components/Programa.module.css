@@ -1,0 +1,57 @@
+.section {
+  background: #090707;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  font-family: Poppins, sans-serif;
+}
+
+.card {
+  background: #111;
+  border-radius: 12px;
+  padding: 45px 25px;
+  max-width: 550px;
+  text-align: center;
+  color: #fff;
+}
+
+.card h2 {
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #fff;
+  font-family: Urbanist;
+}
+
+.programa {
+  color: #097FD9;
+  display: block;
+  margin-top: 5px;
+  font-size: 25px;
+  font-weight: 600;
+  font-family: Urbanist;
+}
+
+.card p {
+  margin-bottom: 15px;
+  font-size: 15px;
+  line-height: 1.5;
+  font-family: Urbanist;
+}
+
+.button {
+  background: #097FD9;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 25px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-family: Poppins;
+}
+
+.button:hover {
+  background: #005fa3;
+}

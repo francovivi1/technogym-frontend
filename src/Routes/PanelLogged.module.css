@@ -1,3 +1,9 @@
+.containerPadre {
+  display: flex;        /* Pone sidebar y main uno al lado del otro */
+  height: 100vh;        /* Ocupa toda la pantalla */
+  width: 100%;
+}
+
 .sidebar {
   width: 320px;
   background-color: #D9D9D9;
@@ -5,7 +11,8 @@
   display: flex;
   flex-direction: column;
   height: 100vh;
-  justify-content: space-between;
+  box-shadow: 4px 0 4px rgba(0, 0, 0, 0.25);
+  z-index: 1;
 }
 
 .sidebarBtn {
@@ -14,27 +21,26 @@
   color: #000000;
   text-align: left;
   cursor: pointer;
-  font-size: 16px;   /* más chico que 23px */
-  margin: 8px 0;
-  font-weight: 500;
-  display: flex;
+  font-size: 22px;
+  font-weight: 600;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;   /* espacio entre icono y texto */
-  padding: 8px 12px; /* margen interno */
+  gap: 10px;   
   font-family: "Urbanist", sans-serif;
-  width: 100%;
-  margin-left: 20px;
+  border-radius: 5px;
+  align-self: flex-start;
+  margin-left: 25px;
+  padding: 0 10px;
 }
 
 .sidebarBtn.active {
   background-color: #000000;
   color: #FFFFFF;
-  border-radius: 5px;
 }
 
 .sidebarBtn img {
-  width: 20px;
-  height: 20px;
+  width: 25px;
+  height: 25px;
 }
 
 .topSidebar {
@@ -42,18 +48,37 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px;
+  margin-bottom: 30px;
 }
 
 .topSidebar h3 {
-  font-size: 30px;
+  font-size: 26px;
+  font-weight: 1000;
+  font-family: "Urbanist", sans-serif;
+  margin-left: 5px;
+}
+
+.topSidebar img {
+    width: 30px;
 }
 
 .userSection {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 15px;
   padding: 12px;
-  font-size: 14px;
+  font-size: 16px;
+  font-family: "Urbanist", sans-serif;
+  margin-left: 20px;
+  position: relative; /* necesario para el popup */
+  margin-top: 240px;
+}
+
+.userSection img {
+    width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .userName {
@@ -61,6 +86,71 @@
 }
 
 .userPlan {
-  font-size: 12px;
+  font-size: 14px;
   color: gray;
+}
+
+.userContainer {
+    display: flex;
+    flex-direction: column;
+}
+
+.userContainer p {
+    margin: 3px;
+}
+
+/* Botón tres puntitos */
+.dotsBtn {
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  margin-left: auto; 
+}
+
+/* Popup */
+.popupMenu {
+  position: absolute;
+  bottom: 60px; 
+  right: 5px;
+  background: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 8px 14px;
+  box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
+  z-index: 10;
+  font-size: 15px;
+  font-weight: 500;
+  color: #000;
+  white-space: nowrap;
+}
+
+/* Flechita del popup */
+.popupArrow {
+  position: absolute;
+  bottom: -8px;
+  right: 12px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid #ffffff;
+  filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.2));
+}
+
+/* Hover en cerrar sesión */
+.popupMenu p {
+  margin: 0;
+  cursor: pointer;
+}
+
+.popupMenu p:hover {
+  color: #d9534f; /* rojo logout */
+}
+
+.mainContent {
+  flex: 1;              /* Ocupar el resto del espacio disponible */
+  background-color: #FFFFFF;
+  padding: 2rem;
+  overflow-y: auto;     /* Scroll si el contenido es muy grande */
 }

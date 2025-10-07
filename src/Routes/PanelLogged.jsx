@@ -1,9 +1,17 @@
 import React, { useState } from "react";
 import customCss from "./PanelLogged.module.css"
+import Rutinas from "../Components/Dashboard/Rutinas"
+import Nutricion from "../Components/Dashboard/Nutricion"
+import CalculadoraAlimentos from "../Components/Dashboard/CalculadoraAlimentos"
+import CalculadoraCorporal from "../Components/Dashboard/CalculadoraCorporal"
+import Perfil from "../Components/Dashboard/Perfil"
+import Social from "../Components/Dashboard/Social"
+
 
 const PanelLogged = () => {
 
-    const [view, setView] = useState("rutinas")
+    const [view, setView] = useState("rutinas");
+    const [showPopup, setShowPopup] = useState(false);
 
     {/* SETEAMOS EL CAMBIO DE VISTA */}
     const handleViewChange = (newView) => {
@@ -48,15 +56,39 @@ const PanelLogged = () => {
             <p>{item.label}</p>
           </button>
         ))}
-        <div className={customCss.userSection}>
-  <img src="./icon-user.png" alt="usuario" />
-  <div>
-    <p className={customCss.userName}>Mateo Pane</p>
-    <p className={customCss.userPlan}>Plan_Gratuito</p>
-  </div>
-</div>
+        {/* User Section */}
+      <div className={customCss.userSection}>
+        <img src="./mateo.jpg" alt="usuario" />
+        <div className={customCss.userContainer}>
+          <p className={customCss.userName}>Mateo Pane</p>
+          <p className={customCss.userPlan}>Plan_Gratuito</p>
+        </div>
+
+        {/* Botón tres puntitos */}
+        <button
+          className={customCss.dotsBtn}
+          onClick={() => setShowPopup(!showPopup)}
+        >
+          ⋯
+        </button>
+
+        {/* Popup */}
+        {showPopup && (
+          <div className={customCss.popupMenu}>
+          <p onClick={() => alert("Cerrar sesión")}>Cerrar sesión</p>
+          <span className={customCss.popupArrow}></span>
+        </div>
+        )}
       </div>
-      
+      </div>
+      <div className={customCss.mainContent}>
+        {view === "rutinas" && <Rutinas />}
+        {view === "nutricion" && <Nutricion />}
+        {view === "calculadora" && <CalculadoraAlimentos />}
+        {view === "calculadoraCorp" && <CalculadoraCorporal />}
+        {view === "perfil" && <Perfil />}
+        {view === "social" && <Social />}
+      </div>
     </div>
   );
 };

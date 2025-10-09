@@ -1,24 +1,24 @@
 
 import './App.css'
-import Footer from './Components/Footer'
-import { Route, Routes } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Create from './Routes/Create'
 import Contact from './Routes/Contact'
 import Login from './Routes/Login'
-import Header from './Components/Header'
 import PanelAdmin from './Routes/PanelAdmin'
-import Caminos from './Components/Caminos'
-import PreguntasFre from './Components/PreguntasFre'
 import Home from './Routes/Home'
-import Slider from './Components/Slider'
 import PublicLayout from './Layouts/PublicLayout'
 import Planes from './Routes/Planes'
 import PrivateLayout from './Layouts/PrivateLayout'
 import PanelLogged from './Routes/PanelLogged'
 import siSentisQue from './Components/siSentisQue'
 import Programa from './Components/Programa'
+<<<<<<< HEAD
 import Membresia from './Components/Membresia'
 
+=======
+import Nutricion from './Components/Dashboard/Nutricion';
+import RecetasDetail from './Components/RecetasDetail';
+>>>>>>> c084e6dab78bf0459dc69724f1f27e6da5b930ed
 
 
 
@@ -41,6 +41,8 @@ function App() {
           {/* Rutas privadas */}
           <Route element={<PrivateLayout/>}>
             <Route path='/dashboard' element={<PanelLogged/>} />
+            <Route path='/dashboard/nutricion' element={<Nutricion/>}/>
+            <Route path='/dashboard/recetas/:id' element={<RecetasDetail/>}/>
           </Route>
         </Routes>
       </div>

@@ -3,6 +3,7 @@ import Facturacion from '../Components/Facturacion'
 import Testimonios from '../Components/Testimonios'
 import WhatsAppBoton from '../Components/WhatsAppBoton'
 
+
 const Planes = () => {
   return (
     <div>
@@ -14,3 +15,4 @@ const Planes = () => {
 }
 
 export default Planes
+

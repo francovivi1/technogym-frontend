@@ -17,6 +17,8 @@ import PrivateLayout from './Layouts/PrivateLayout'
 import PanelLogged from './Routes/PanelLogged'
 import siSentisQue from './Components/siSentisQue'
 import Programa from './Components/Programa'
+import Membresia from './Components/Membresia'
+
 
 
 

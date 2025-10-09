@@ -1,0 +1,148 @@
+.contenedor {
+  background-image: url('./membresia.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  padding: 80px 20px;
+  color: white;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.planes {
+  color: #FFFFFF;  
+  font-size: 70px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  font-family: Urbanist;
+}
+
+.subtitulo {
+  max-width: 600px;
+  color: #c7c7c7;
+  margin-bottom: 40px;
+  line-height: 1.5;
+  font-family: Poppins;
+}
+
+.boton {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 50px;
+  font-family: Poppins;
+}
+
+.boton button {
+  background: transparent;
+  border: 1px solid #fff;
+  color: white;
+  padding: 10px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  font-family: Poppins;
+}
+
+.boton button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.activo {
+  background-color: white !important;
+  color: black !important;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  font-family: Urbanist;
+}
+
+.card {
+  background-color: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  width: 280px;
+  padding: 30px 20px;
+  position: relative;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: Urbanist;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.bestValue {
+  background-color: #0047ff;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.precio {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 15px 0;
+}
+
+.precio span {
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.lista {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.lista li::before {
+  content: "✓ ";
+  color: #00c896;
+}
+
+.lista li {
+  margin: 8px 0;
+  color: #dcdcdc;
+}
+
+.botonEmpezar {
+  background-color: white;
+  color: black;
+  font-weight: 600;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 0;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.botonEmpezar:hover {
+  background-color: #f0f0f0;
+}
+
+.cancelar {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #888;
+}

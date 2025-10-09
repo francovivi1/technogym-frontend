@@ -1,0 +1,95 @@
+.recetasPage {
+  color: #fff;
+  padding: 2rem;
+  font-family: "Urbanist", sans-serif;
+}
+
+.recetasPage h2 {
+    color: #090707;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.recetasSemana {
+  display: flex;
+  gap: 4rem;
+  overflow-x: auto;
+}
+
+.cardSemana {
+  min-width: 300px;
+  position: relative;
+  cursor: pointer;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cardSemana img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.cardSemana .overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}
+
+.cardSemana .overlay p {
+  margin: 0;
+  font-weight: bold;
+}
+
+.filtros {
+  margin: 1rem 0;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.filtros button {
+  padding: 0.6rem 1.5rem;
+  border: 1px solid #000000;
+  background: transparent;
+  color: #0D0D0D;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.filtros button.activo {
+  background: #000000;
+  color: #FFFFFF;
+}
+
+.listaRecetas {
+  display: flex;
+  flex-direction: column; /* 👈 en columna, como pediste */
+  gap: 1rem;
+}
+
+.cardLista {
+  display: flex;
+  color: #090707;
+  padding: 0.5rem;
+  border-radius: 12px;
+  cursor: pointer;
+  gap: 1rem;
+  background-color: #09070710;
+}
+
+.cardLista img {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.cardLista .info h4 {
+  margin: 0;
+}

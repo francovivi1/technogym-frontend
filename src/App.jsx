@@ -12,6 +12,8 @@ import PrivateLayout from './Layouts/PrivateLayout'
 import PanelLogged from './Routes/PanelLogged'
 import siSentisQue from './Components/siSentisQue'
 import Programa from './Components/Programa'
+import Nutricion from './Components/Dashboard/Nutricion';
+import RecetasDetail from './Components/RecetasDetail';
 
 
 
@@ -34,6 +36,8 @@ function App() {
           {/* Rutas privadas */}
           <Route element={<PrivateLayout/>}>
             <Route path='/dashboard' element={<PanelLogged/>} />
+            <Route path='/dashboard/nutricion' element={<Nutricion/>}/>
+            <Route path='/dashboard/recetas/:id' element={<RecetasDetail/>}/>
           </Route>
         </Routes>
       </div>

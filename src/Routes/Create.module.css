@@ -36,16 +36,16 @@ label {
     padding: 10px;
     border-radius: 5px;
     outline: none;
-    background-color: #ffffff7c;
+    background: #ccc;
     margin-top: 5px;;
     margin-left: auto;
     margin-right: auto;
     border: none;
-    font-weight: bold;
+   font-size: 14px;
 }
 
 .inpForm::placeholder {
-  color: #505050;   /* cambia este color al que quieras */
+  color: #888;   /* cambia este color al que quieras */
   opacity: 1;       /* algunos navegadores le bajan opacidad por defecto */
 }
 

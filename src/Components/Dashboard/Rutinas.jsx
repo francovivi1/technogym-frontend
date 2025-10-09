@@ -34,8 +34,8 @@ const Rutinas = () => {
             <option>Avanzado</option>
           </select>
         </div>
+        <h3>Planes destacados</h3>
       </div>
-
       {/* CARRUSEL DE RUTINAS */}
       <Swiper
         modules={[Navigation]}

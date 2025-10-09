@@ -1,11 +1,15 @@
 import React from 'react'
+import RecetasPage from '../RecetasPage';
+import { useNavigate } from 'react-router-dom';
 
 const Nutricion = () => {
-  return (
-    <div>
-      <h2>ASDASDsa</h2>
-    </div>
-  )
-}
+  const navigate = useNavigate();
 
-export default Nutricion
+  const handleSelect = (meal) => {
+    navigate(`/dashboard/recetas/${meal.idMeal}`);
+  };
+
+  return <RecetasPage onSelect={handleSelect} />;
+};
+
+export default Nutricion;

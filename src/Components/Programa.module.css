@@ -2,54 +2,57 @@
   background: #090707;
   display: flex;
   justify-content: center;
-  padding: 40px 20px;
+  padding: 60px 20px;
   font-family: Poppins, sans-serif;
 }
 
 .card {
-  background: #0D0D0D;
-  border-radius: 12px;
-  padding: 45px 25px;
-  max-width: 550px;
+  background: #0d0d0d;
+  border-radius: 16px;
+  padding: 50px 40px;
+  max-width: 880px;
   text-align: center;
   color: #fff;
+  margin-bottom: 100px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
 }
 
 .card h2 {
-  font-size: 25px;
+  font-size: 42px;
   font-weight: 700;
-  margin-bottom: 15px;
   color: #fff;
-  font-family: Urbanist;
+  font-family: Urbanist, sans-serif;
+  line-height: 1.2;
+  margin-bottom: 50px; 
+  white-space: nowrap; 
 }
 
 .programa {
-  color: #097FD9;
-  display: block;
-  margin-top: 5px;
-  font-size: 25px;
-  font-weight: 600;
-  font-family: Urbanist;
+  color: #097fd9;
+  font-weight: 800;
+  font-size: 40px;
+
 }
 
 .card p {
-  margin-bottom: 15px;
-  font-size: 15px;
-  line-height: 1.5;
-  font-family: Urbanist;
+  margin-bottom: 20px;
+  font-size: 25px;
+  line-height: 1.6;
+  font-family: Urbanist, sans-serif;
+  color: #eaeaea;
 }
 
 .button {
-  background: #097FD9;
+  background: #097fd9;
   color: #fff;
   border: none;
-  border-radius: 6px;
-  padding: 12px 25px;
-  font-size: 15px;
+  border-radius: 10px;
+  padding: 10px 25px;
+  font-size: 25px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.3s ease;
-  font-family: Poppins;
+  font-family: Poppins, sans-serif;
 }
 
 .button:hover {

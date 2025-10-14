@@ -10,6 +10,12 @@ import PublicLayout from './Layouts/PublicLayout'
 import Planes from './Routes/Planes'
 import PrivateLayout from './Layouts/PrivateLayout'
 import PanelLogged from './Routes/PanelLogged'
+<<<<<<< HEAD
+=======
+import siSentisQue from './Components/siSentisQue'
+import Programa from './Components/Programa'
+import Membresia from './Components/Membresia'
+>>>>>>> 27763ac63c9436290a332fc710c6312b9e15477c
 import Nutricion from './Components/Dashboard/Nutricion';
 import RecetasDetail from './Components/RecetasDetail'
 

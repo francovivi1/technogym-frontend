@@ -2,39 +2,55 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import customCss from "./RecetasPage.module.css";
 
+// 🔹 Categorías visibles (en español)
 const categorias = [
   "Todas",
   "Desayuno",
-  "Colacion",
+  "Harinas",
   "Almuerzo",
   "Merienda",
   "Cena",
 ];
 
+// 🔹 Mapeo entre categorías en español y las de TheMealDB
+const categoriasMap = {
+  Todas: "",
+  Desayuno: "Breakfast",
+  Colación: "Dessert", // no hay “Snack”, usamos “Dessert” como ejemplo
+  Almuerzo: "Beef",
+  Merienda: "Vegetarian",
+  Cena: "Seafood",
+};
+
 const RecetasPage = ({ onSelect }) => {
   const [meals, setMeals] = useState([]);
   const [categoriaActiva, setCategoriaActiva] = useState("Todas");
 
+  // 🔹 Cargar todas las recetas al iniciar
   useEffect(() => {
-    const fetchMeals = async () => {
-      try {
-        // Ejemplo: traer todas (puedes personalizar por categoría real)
-        const url = "https://www.themealdb.com/api/json/v1/1/search.php?s=";
-        const res = await axios.get(url);
-        setMeals(res.data.meals || []);
-      } catch (err) {
-        console.error("Error al traer recetas:", err);
-      }
-    };
     fetchMeals();
   }, []);
 
-  const filtrar = (cat) => {
-    setCategoriaActiva(cat);
-    // Podés hacer lógica de filtrado acá si querés categorías reales
+  const fetchMeals = async (categoria = "") => {
+    try {
+      const url = categoria
+        ? `https://www.themealdb.com/api/json/v1/1/filter.php?c=${categoria}`
+        : "https://www.themealdb.com/api/json/v1/1/search.php?s=";
+      const res = await axios.get(url);
+      setMeals(res.data.meals || []);
+    } catch (err) {
+      console.error("Error al traer recetas:", err);
+    }
   };
 
-  const recetasSemana = meals.slice(0, 4); // primeras 3 recetas destacadas
+  // 🔹 Cuando el usuario hace clic en una categoría
+  const filtrar = (cat) => {
+    setCategoriaActiva(cat);
+    const apiCat = categoriasMap[cat];
+    fetchMeals(apiCat);
+  };
+
+  const recetasSemana = meals.slice(0, 4); // las primeras 4 destacadas
 
   return (
     <div className={customCss.recetasPage}>
@@ -60,7 +76,7 @@ const RecetasPage = ({ onSelect }) => {
         {categorias.map((cat) => (
           <button
             key={cat}
-            className={categoriaActiva === cat ? "activo" : ""}
+            className={categoriaActiva === cat ? customCss.activo : ""}
             onClick={() => filtrar(cat)}
           >
             {cat}

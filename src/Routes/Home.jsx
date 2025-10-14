@@ -5,13 +5,11 @@ import PreguntasFre from '../Components/PreguntasFre'
 import Slider from '../Components/Slider'
 import SiSentisQue from '../Components/siSentisQue'
 import Programa from '../Components/Programa'
-import Membresia from '../Components/Membresia'
 
 
 const Home = () => {
   return (
     <div>
-        <Membresia/>
         <Slider/>
         <SiSentisQue/>
         <Programa/>

@@ -62,6 +62,10 @@
   font-size: 15px;
 }
 
+.filtros button:hover {
+  background: #ddd;
+}
+
 .filtros button.activo {
   background: #000000;
   color: #FFFFFF;

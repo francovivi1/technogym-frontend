@@ -10,11 +10,11 @@ const SiSentisQue = () => {
     return (
         <section className={customCss.section}>
             <span className={customCss.bigText}>Not progress.</span>
-            
+
             {/* Cabecera con título y flechas */}
             <div className={customCss.header}>
-                <h2 className={customCss.title}>Si sentis que</h2>
-                <div className="swiper-button-wrapper">
+                <h2 className={customCss.title}>Si sentís que</h2>
+                <div className={customCss.arrows}>
                     <div className="swiper-button-prev"></div>
                     <div className="swiper-button-next"></div>
                 </div>

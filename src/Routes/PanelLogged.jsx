@@ -6,16 +6,18 @@ import CalculadoraAlimentos from "../Components/Dashboard/CalculadoraAlimentos"
 import CalculadoraCorporal from "../Components/Dashboard/CalculadoraCorporal"
 import Perfil from "../Components/Dashboard/Perfil"
 import Social from "../Components/Dashboard/Social"
+import { useLocation } from "react-router-dom";
 
 const PanelLogged = () => {
   const [view, setView] = useState("rutinas");
   const [showPopup, setShowPopup] = useState(false);
+  const location = useLocation();
 
   // Recuperamos la última vista de localStorage
   useEffect(() => {
-    const lastView = localStorage.getItem("lastView");
-    if (lastView) setView(lastView);
-  }, []);
+  const lastView = location.state?.activeView || localStorage.getItem("lastView");
+  if (lastView) setView(lastView);
+}, [location.state]);
 
   const handleViewChange = (newView) => {
     setView(newView);

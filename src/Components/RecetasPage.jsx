@@ -1,56 +1,42 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import customCss from "./RecetasPage.module.css";
+import { useNavigate } from "react-router-dom";
 
-// 🔹 Categorías visibles (en español)
-const categorias = [
-  "Todas",
-  "Desayuno",
-  "Harinas",
-  "Almuerzo",
-  "Merienda",
-  "Cena",
-];
+const categorias = ["Todas", "Desayuno", "Harinas", "Almuerzo", "Merienda", "Cena"];
 
-// 🔹 Mapeo entre categorías en español y las de TheMealDB
-const categoriasMap = {
-  Todas: "",
-  Desayuno: "Breakfast",
-  Colación: "Dessert", // no hay “Snack”, usamos “Dessert” como ejemplo
-  Almuerzo: "Beef",
-  Merienda: "Vegetarian",
-  Cena: "Seafood",
-};
-
-const RecetasPage = ({ onSelect }) => {
+const RecetasPage = () => {
+  const navigate = useNavigate();
   const [meals, setMeals] = useState([]);
   const [categoriaActiva, setCategoriaActiva] = useState("Todas");
 
-  // 🔹 Cargar todas las recetas al iniciar
   useEffect(() => {
     fetchMeals();
   }, []);
 
   const fetchMeals = async (categoria = "") => {
     try {
-      const url = categoria
-        ? `https://www.themealdb.com/api/json/v1/1/filter.php?c=${categoria}`
-        : "https://www.themealdb.com/api/json/v1/1/search.php?s=";
+      const url =
+        categoria && categoria !== "Todas"
+          ? `http://localhost:3000/recetas?categoria=${categoria}`
+          : "http://localhost:3000/recetas";
       const res = await axios.get(url);
-      setMeals(res.data.meals || []);
+      setMeals(res.data || []);
     } catch (err) {
       console.error("Error al traer recetas:", err);
     }
   };
 
-  // 🔹 Cuando el usuario hace clic en una categoría
-  const filtrar = (cat) => {
-    setCategoriaActiva(cat);
-    const apiCat = categoriasMap[cat];
-    fetchMeals(apiCat);
+  const verDetalle = (meal) => {
+    navigate(`/recetas/${meal.id}`, { state: { fromView: "recetas" } });
   };
 
-  const recetasSemana = meals.slice(0, 4); // las primeras 4 destacadas
+  const filtrar = (cat) => {
+    setCategoriaActiva(cat);
+    fetchMeals(cat);
+  };
+
+  const recetasSemana = meals.slice(0, 4);
 
   return (
     <div className={customCss.recetasPage}>
@@ -59,13 +45,16 @@ const RecetasPage = ({ onSelect }) => {
         {recetasSemana.map((meal) => (
           <div
             className={customCss.cardSemana}
-            key={meal.idMeal}
-            onClick={() => onSelect(meal)}
+            key={meal.id}
+            onClick={() => verDetalle(meal)} 
           >
-            <img src={meal.strMealThumb} alt={meal.strMeal} />
+            <img
+              src={`http://localhost:3000${meal.imagen}`}
+              alt={meal.titulo}
+            />
             <div className={customCss.overlay}>
-              <p>{meal.strMeal}</p>
-              <span>400 Cal</span>
+              <p>{meal.titulo}</p>
+              <span>{meal.calorias || 400} Cal</span>
             </div>
           </div>
         ))}
@@ -88,13 +77,16 @@ const RecetasPage = ({ onSelect }) => {
         {meals.map((meal) => (
           <div
             className={customCss.cardLista}
-            key={meal.idMeal}
-            onClick={() => onSelect(meal)}
+            key={meal.id}
+            onClick={() => verDetalle(meal)}
           >
-            <img src={meal.strMealThumb} alt={meal.strMeal} />
+            <img
+              src={`http://localhost:3000${meal.imagen}`}
+              alt={meal.titulo}
+            />
             <div className={customCss.info}>
-              <h4>{meal.strMeal}</h4>
-              <p>380 Cal</p>
+              <h4>{meal.titulo}</h4>
+              <p>{meal.calorias || 380} Cal</p>
             </div>
           </div>
         ))}

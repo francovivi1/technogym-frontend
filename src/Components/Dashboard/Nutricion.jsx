@@ -6,7 +6,7 @@ const Nutricion = () => {
   const navigate = useNavigate();
 
   const handleSelect = (meal) => {
-    navigate(`/dashboard/recetas/${meal.idMeal}`);
+    navigate(`/dashboard/recetas/${meal.id}`);
   };
 
   return <RecetasPage onSelect={handleSelect} />;

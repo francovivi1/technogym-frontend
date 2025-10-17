@@ -3,7 +3,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import customCss from './SiSentisQue.module.css';
 import "swiper/css";
 import "swiper/css/navigation";
-import { Navigation } from "swiper/modules";
+import { Autoplay, Navigation } from "swiper/modules";
 import { data } from "../utils/siSentisQue";
 
 const SiSentisQue = () => {
@@ -14,18 +14,16 @@ const SiSentisQue = () => {
             {/* Cabecera con título y flechas */}
             <div className={customCss.header}>
                 <h2 className={customCss.title}>Si sentís que</h2>
-                <div className={customCss.arrows}>
-                    <div className="swiper-button-prev"></div>
-                    <div className="swiper-button-next"></div>
-                </div>
+                
             </div>
 
             <Swiper
-                modules={[Navigation]}
+                modules={[Autoplay]}
                 loop={true}
-                navigation={{
-                    nextEl: '.swiper-button-next',
-                    prevEl: '.swiper-button-prev',
+                autoplay={{
+                    delay:2000,
+                    disableOnInteraction:false,
+                    
                 }}
                 className={customCss.mySwiper}
                 spaceBetween={20}

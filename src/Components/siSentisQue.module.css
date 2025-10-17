@@ -30,7 +30,9 @@
   background: #111;
   border-radius: 10px;
   padding: 20px;
-  text-align: center;
+  text-align: left;
+  font-size: 19px;
+  font-weight: 400;
   transition: 0.3s;
   position: relative;
   z-index: 1;

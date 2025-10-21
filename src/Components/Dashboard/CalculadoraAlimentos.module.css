@@ -1,0 +1,152 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Urbanist", sans-serif;
+  padding: 2rem;
+  color: #222;
+  margin-top: 50px;
+}
+
+.card {
+  border: 1px solid #aaa;
+  border-radius: 10px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  background-color: #fff;
+}
+
+.titulo {
+  font-weight: 600;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: #000000 ;
+  border-bottom: 1px solid #000000;
+  display: inline-block;
+}
+
+.subtitulo {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.inputRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.inputIngrediente {
+  flex: 1;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.cantidadGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.inputCantidad {
+  width: 80px;
+  padding: 0.4rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.selectUnidad {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0.3rem;
+  font-size: 0.9rem;
+  background-color: #f8f8f8;
+}
+
+.btnAgregar {
+  display: flex;
+  background: white;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  justify-content: flex-start;
+  font-family: "Urbanist", sans-serif;
+}
+
+.btnAgregar:hover {
+  background: #f0f0f0;
+}
+
+.lista {
+  list-style: none;
+  text-align: left;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.btnCalcular {
+  background: #000;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: "Urbanist", sans-serif;
+}
+
+.btnCalcular:hover {
+  opacity: 0.9;
+}
+
+.resultadosContainer {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  max-width: 500px;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.resultadoCol,
+.opcionesCol {
+  flex: 1;
+  color: #000000;
+  font-weight: 500;
+}
+
+.resultadoCol h3,
+.opcionesCol h3 {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+
+.opcionesCol label {
+  color: #000;
+  margin: 0;
+}
+
+.inputPorciones {
+  width: 40px;
+  margin-left: 0.5rem;
+  border-radius: 5px;
+}
+
+.resultadoPorcion {
+  margin-top: 0.6rem;
+  line-height: 1.4;
+}
+
+.error {
+  color: red;
+  margin-top: 1rem;
+}

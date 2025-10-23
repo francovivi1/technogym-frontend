@@ -2,151 +2,156 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-family: "Urbanist", sans-serif;
   padding: 2rem;
-  color: #222;
-  margin-top: 50px;
+   font-family: "Urbanist", sans-serif;
 }
 
 .card {
-  border: 1px solid #aaa;
-  border-radius: 10px;
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
   padding: 2rem;
-  max-width: 500px;
   width: 100%;
-  text-align: center;
-  background-color: #fff;
+  max-width: 600px;
 }
 
 .titulo {
-  font-weight: 600;
-  font-size: 1.3rem;
+  text-align: center;
   margin-bottom: 1rem;
-  color: #000000 ;
-  border-bottom: 1px solid #000000;
-  display: inline-block;
+  font-weight: 700;
+  font-size: 1.7rem;
+  color: #000000;
 }
 
-.subtitulo {
-  text-align: left;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.inputRow {
+.formContainer {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.8rem;
-  margin-bottom: 1rem;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-.inputIngrediente {
-  flex: 1;
+.label {
+  font-size: 1rem;
+  color: #333;
+  font-weight: 500;
+  margin: 0;
+}
+
+.select, .inputCantidad, .selectUnidad, .inputPorciones {
+  border: 1px solid #ccc;
+  border-radius: 6px;
   padding: 0.4rem 0.6rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  font-size: 1rem;
 }
 
-.cantidadGroup {
+.cantidadRow {
   display: flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.inputCantidad {
-  width: 80px;
-  padding: 0.4rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-}
-
-.selectUnidad {
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  padding: 0.3rem;
-  font-size: 0.9rem;
-  background-color: #f8f8f8;
+  gap: 0.5rem;
 }
 
 .btnAgregar {
-  display: flex;
   background: white;
-  border: 1px solid #333;
+  color: #000000;
+  border: 1px solid #000000;
+  padding: 0.6rem;
   border-radius: 6px;
-  padding: 0.5rem 1rem;
+  font-weight: 600;
   cursor: pointer;
-  margin-bottom: 1rem;
-  justify-content: flex-start;
-  font-family: "Urbanist", sans-serif;
+  font-size: 0.9rem;
+   font-family: "Urbanist", sans-serif;
 }
 
 .btnAgregar:hover {
-  background: #f0f0f0;
+  background: #000000;
+  color: white;
+  transition: 0.5s;
 }
 
 .lista {
-  list-style: none;
-  text-align: left;
+  margin-top: 1rem;
   padding: 0;
-  margin: 1rem 0;
+  list-style: none;
+}
+
+.itemIngrediente {
+  display: flex;
+  justify-content: space-between;
+  background: #f8f8f8;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+  align-items: center;
+   font-family: "Urbanist", sans-serif;
+}
+
+.btnEliminar {
+  background: none;
+  border: none;
+  color: #e53935;
+  font-size: 1.2rem;
+  cursor: pointer;
 }
 
 .btnCalcular {
-  background: #000;
+  background: black;
   color: white;
   border: none;
-  padding: 0.6rem 1.5rem;
+  padding: 0.8rem;
+  width: 100%;
   border-radius: 6px;
+  font-weight: 700;
+  margin-top: 1rem;
   cursor: pointer;
-  font-weight: 600;
-  font-family: "Urbanist", sans-serif;
+  transition: 0.2s;
+   font-family: "Urbanist", sans-serif;
 }
-
 .btnCalcular:hover {
-  opacity: 0.9;
+  background: #333;
 }
 
 .resultadosContainer {
   display: flex;
-  justify-content: space-between;
-  gap: 2rem;
-  max-width: 500px;
-  width: 100%;
-  margin-top: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+  justify-content: center;
 }
 
-.resultadoCol,
-.opcionesCol {
+.resultadoCard {
+  background: #fafafa;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.1);
   flex: 1;
-  color: #000000;
-  font-weight: 500;
-}
-
-.resultadoCol h3,
-.opcionesCol h3 {
-  font-weight: 700;
-  font-size: 1.05rem;
-  margin-bottom: 0.5rem;
-}
-
-.opcionesCol label {
-  color: #000;
-  margin: 0;
-}
-
-.inputPorciones {
-  width: 40px;
-  margin-left: 0.5rem;
-  border-radius: 5px;
-}
-
-.resultadoPorcion {
-  margin-top: 0.6rem;
-  line-height: 1.4;
+  min-width: 250px;
 }
 
 .error {
-  color: red;
+  color: #e53935;
   margin-top: 1rem;
+  font-weight: 600;
+}
+
+:global(.select__control) {
+  border-radius: 8px !important;
+  border-color: #ccc !important;
+}
+
+:global(.select__menu) {
+  border-radius: 8px !important;
+  z-index: 5;
+}
+
+:global(.select__option--is-focused) {
+  background-color: #f0f0f0 !important;
+}
+
+:global(.select__option--is-selected) {
+  background-color: #000000 !important;
+  color: white !important;
+}
+
+@media (max-width: 600px) {
+  .cantidadRow {
+    flex-direction: column;
+  }
 }

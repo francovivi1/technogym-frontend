@@ -1,8 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import customCss from "./CalculadoraAlimentos.module.css";
+import Select from "react-select";
 
 const CalculadoraAlimentos = () => {
+  const [ingredientesDisponibles, setIngredientesDisponibles] = useState([]);
   const [ingrediente, setIngrediente] = useState("");
   const [cantidad, setCantidad] = useState("");
   const [unidad, setUnidad] = useState("g");
@@ -10,6 +12,23 @@ const CalculadoraAlimentos = () => {
   const [resultado, setResultado] = useState(null);
   const [porciones, setPorciones] = useState(1);
   const [error, setError] = useState("");
+
+useEffect(() => {
+  const fetchIngredientes = async () => {
+    try {
+      const res = await axios.get("http://localhost:3000/ingredientes");
+      const opciones = res.data.map((ing) => ({
+        value: ing.nombre,
+        label: ing.nombre.charAt(0).toUpperCase() + ing.nombre.slice(1),
+      }));
+      setIngredientesDisponibles(opciones);
+    } catch (err) {
+      console.error("Error al cargar ingredientes:", err);
+      setError("No se pudieron cargar los ingredientes");
+    }
+  };
+  fetchIngredientes();
+}, []);
 
   const agregarIngrediente = () => {
     if (!ingrediente || !cantidad) return;
@@ -19,10 +38,17 @@ const CalculadoraAlimentos = () => {
     setUnidad("g");
   };
 
+  const eliminarIngrediente = (index) => {
+    setLista(lista.filter((_, i) => i !== index));
+  };
+
   const calcular = async () => {
     setError("");
     try {
-      const res = await axios.post("http://localhost:3000/ingredientes/calcular", { lista });
+      const res = await axios.post(
+        "http://localhost:3000/ingredientes/calcular",
+        { lista }
+      );
       setResultado(res.data);
     } catch (err) {
       console.error(err);
@@ -31,7 +57,9 @@ const CalculadoraAlimentos = () => {
   };
 
   const resultadoPorPorcion = resultado
-    ? Object.fromEntries(Object.entries(resultado).map(([k, v]) => [k, v / porciones]))
+    ? Object.fromEntries(
+        Object.entries(resultado).map(([k, v]) => [k, v / porciones])
+      )
     : null;
 
   return (
@@ -39,17 +67,23 @@ const CalculadoraAlimentos = () => {
       <div className={customCss.card}>
         <h2 className={customCss.titulo}>Calculadora Nutricional</h2>
 
-        <h4 className={customCss.subtitulo}>Ingredientes</h4>
+        <div className={customCss.formContainer}>
+          <label className={customCss.label}>Ingrediente</label>
+           <div className={customCss.inputRow}>
+  <div className={customCss.selectContainer}>
+    <Select
+      options={ingredientesDisponibles}
+      value={ingrediente ? { value: ingrediente, label: ingrediente } : null}
+      onChange={(option) => setIngrediente(option ? option.value : "")}
+      placeholder="Seleccionar ingrediente..."
+      isSearchable
+      classNamePrefix="select"
+    />
+  </div>
+</div>
 
-        <div className={customCss.inputRow}>
-          <input
-            type="text"
-            placeholder="Ingrediente (ej: avena)"
-            value={ingrediente}
-            onChange={(e) => setIngrediente(e.target.value)}
-            className={customCss.inputIngrediente}
-          />
-          <div className={customCss.cantidadGroup}>
+          <label className={customCss.label}>Cantidad</label>
+          <div className={customCss.cantidadRow}>
             <input
               type="number"
               placeholder="Cantidad"
@@ -62,28 +96,35 @@ const CalculadoraAlimentos = () => {
               onChange={(e) => setUnidad(e.target.value)}
               className={customCss.selectUnidad}
             >
-              <option value="g">g</option>
-              <option value="ml">ml</option>
-              <option value="u">u</option>
+              <option value="g">gramos (g)</option>
+              <option value="ml">mililitros (ml)</option>
+              <option value="u">unidad (u)</option>
             </select>
           </div>
+
+          <button onClick={agregarIngrediente} className={customCss.btnAgregar}>
+            + Agregar ingrediente
+          </button>
         </div>
 
-        <button onClick={agregarIngrediente} className={customCss.btnAgregar}>
-          + Agregar ingrediente
-        </button>
-
-        <ul className={customCss.lista}>
-          {lista.map((item, i) => (
-            <li key={i}>
-              Ingrediente: <b>{item.ingrediente}</b> — Cantidad:{" "}
-              <b>
-                {item.cantidad}
-                {item.unidad}
-              </b>
-            </li>
-          ))}
-        </ul>
+        {lista.length > 0 && (
+          <ul className={customCss.lista}>
+            {lista.map((item, i) => (
+              <li key={i} className={customCss.itemIngrediente}>
+                <span className={customCss.itemTexto}>
+                  <b>{item.ingrediente}</b> — {item.cantidad}
+                  {item.unidad}
+                </span>
+                <button
+                  onClick={() => eliminarIngrediente(i)}
+                  className={customCss.btnEliminar}
+                >
+                  ✕
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
 
         <button onClick={calcular} className={customCss.btnCalcular}>
           CALCULAR
@@ -94,18 +135,18 @@ const CalculadoraAlimentos = () => {
 
       {resultado && (
         <div className={customCss.resultadosContainer}>
-          <div className={customCss.resultadoCol}>
-            <h3>Resultado total:</h3>
-            <p>-Calorías: {resultado.calorias.toFixed(0)} kcal</p>
-            <p>-Carbohidratos: {resultado.carbohidratos.toFixed(1)} g</p>
-            <p>-Proteínas: {resultado.proteinas.toFixed(1)} g</p>
-            <p>-Grasas: {resultado.grasas.toFixed(1)} g</p>
-            <p>-Fibra: {resultado.fibra.toFixed(1)} g</p>
-            <p>-Azúcares: {resultado.azucares.toFixed(1)} g</p>
+          <div className={customCss.resultadoCard}>
+            <h3>Total del plato</h3>
+            <p><b>{(resultado.calorias ?? 0).toFixed(0)}</b> kcal</p>
+            <p>Proteínas: {(resultado.proteinas ?? 0).toFixed(1)} g</p>
+            <p>Carbohidratos: {(resultado.carbohidratos ?? 0).toFixed(1)} g</p>
+            <p>Grasas: {(resultado.grasas ?? 0).toFixed(1)} g</p>
+            <p>Fibra: {(resultado.fibra ?? 0).toFixed(1)} g</p>
+            <p>Azúcares: {(resultado.azucares ?? 0).toFixed(1)} g</p>
           </div>
 
-          <div className={customCss.opcionesCol}>
-            <h3>Opciones:</h3>
+          <div className={customCss.resultadoCard}>
+            <h3>Por porción</h3>
             <label>Porciones: </label>
             <input
               type="number"
@@ -114,14 +155,11 @@ const CalculadoraAlimentos = () => {
               onChange={(e) => setPorciones(e.target.value)}
               className={customCss.inputPorciones}
             />
-            <p className={customCss.resultadoPorcion}>
-              Resultado por porción: <br />
-              {resultadoPorPorcion.calorias.toFixed(0)} kcal |{" "}
-              {resultadoPorPorcion.proteinas.toFixed(1)} g Prot |{" "}
-              {resultadoPorPorcion.carbohidratos.toFixed(1)} g Carb |{" "}
-              {resultadoPorPorcion.grasas.toFixed(1)} g G |{" "}
-              {resultadoPorPorcion.fibra.toFixed(1)} Fib |{" "}
-              {resultadoPorPorcion.azucares.toFixed(1)} A
+            <p>
+              <b>{(resultadoPorPorcion.calorias || 0).toFixed(0)}</b> kcal |{" "}
+              {(resultadoPorPorcion.proteinas || 0).toFixed(1)} g Prot |{" "}
+              {(resultadoPorPorcion.carbohidratos || 0).toFixed(1)} g Carb |{" "}
+              {(resultadoPorPorcion.grasas || 0).toFixed(1)} g Grasas
             </p>
           </div>
         </div>

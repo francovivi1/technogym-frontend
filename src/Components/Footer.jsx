@@ -39,18 +39,18 @@ const Footer = () => {
 
         <div className={customCss.contenedor}>
           <nav className={customCss.footerNav}>
-            <a href="#">HOME</a>
-            <a href="#">PLANS</a>
-            <a href="#">ABOUT US</a>
-            <a href="#">SERVICE</a>
-            <a href="#">CONTACT US</a>
+            <a href="/">HOME</a>
+            <a href="/planes">PLANS</a>
+            <a href="/login">LOGIN</a>
+            <a href="/register">REGISTER</a>
+            <a href="/contact">CONTACT US</a>
           </nav>
           <div className={customCss.footerSocial}>
             <p className={customCss.footerSocialTitle}>Social media</p>
             <div className={customCss.footerSocialLinks}>
-              <a href="#">Instagram</a>
-              <a href="#">Facebook</a>
-              <a href="#">Youtube</a>
+              <a href="https://www.instagram.com/" target='__blank'>Instagram</a>
+              <a href="https://www.facebook.com/" target='__blank'>Facebook</a>
+              <a href="https://www.youtube.com/" target='__blank'>Youtube</a>
             </div>
           </div>
         </div>

@@ -91,13 +91,16 @@
 .back p {
   text-align: center;
   font-family: "Urbanist", sans-serif;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
+  width: 85%;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+  
 }
 
 .backHeading,
 .frontHeading {
   font-size: 28px;
-  font-weight: bold;
+  font-weight: 500;
 }
 
 .padre button {

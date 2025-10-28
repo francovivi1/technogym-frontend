@@ -7,8 +7,10 @@ const Caminos = () => {
 
   const handleClick = () => {
     navigate("/planes"); 
-  };
-
+    window.scrollTo({
+     top: 0,           // arriba de todo
+  });
+};
 
   return (
     <div className={customCss.padre}>

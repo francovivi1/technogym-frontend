@@ -1,0 +1,14 @@
+.errorText {
+  color: rgba(255, 0, 0, 0.363);
+  font-size: 14px;
+  font-weight: 400;
+  text-align: start;
+  margin-top: 5px;
+  margin-left: 65px;
+  font-family: "Poppins", sans-serif;
+  width: 350px;
+}
+
+.errorInput {
+  border-color: red;
+}

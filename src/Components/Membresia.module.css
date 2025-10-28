@@ -95,6 +95,7 @@
   border-radius: 15px;
   font-size: 0.8rem;
   font-weight: 600;
+  box-shadow: 0 0 20px rgba(30,144,255,0.4);
 }
 
 .precio {
@@ -135,6 +136,7 @@
   width: 100%;
   cursor: pointer;
   transition: all 0.3s ease;
+  font-family: "Poppins", sans-serif;
 }
 
 .botonEmpezar:hover {

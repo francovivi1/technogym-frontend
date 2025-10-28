@@ -1,5 +1,4 @@
 .section {
-  
   color: #fff;
   padding: 2rem;
   text-align: center;
@@ -59,7 +58,7 @@
 
 .image img {
   max-width: 350px;
-  border-radius: 10px;
+  border-radius: 15px;
   box-shadow: 0 0 20px rgba(30,144,255,0.4);
 }
 

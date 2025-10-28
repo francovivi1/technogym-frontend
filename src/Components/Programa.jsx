@@ -1,7 +1,17 @@
 import React from "react";
 import customCss from "./Programa.module.css";
+import { useNavigate } from "react-router-dom";
 
 const Programa = () => {
+    const navigate = useNavigate();
+
+   const handleClick = () => {
+    navigate("/planes"); 
+    window.scrollTo({
+     top: 0,           // arriba de todo
+  });
+};
+
   return (
     <section className={customCss.section}>
       <div className={customCss.card}>
@@ -19,7 +29,7 @@ const Programa = () => {
           Lo que debes hacer es aplicar el conocimiento correcto para que tu
           cuerpo avance hacia donde vos quieras.
         </p>
-        <button className={customCss.button}>Quiero unirme al programa</button>
+        <button className={customCss.button} onClick={handleClick}>Quiero unirme al programa</button>
       </div>
     </section>
   );

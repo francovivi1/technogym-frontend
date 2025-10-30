@@ -1,11 +1,13 @@
 .wrapper {
   display: flex;
   flex-direction: row;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: flex-start;
-  gap: 2rem;
-  padding: 2rem;
+  gap: 3rem; 
+  padding: 3rem;
   font-family: "Urbanist", sans-serif;
+  min-height: 100vh; 
+  background: #f5f5f5; 
 }
 
 .card {

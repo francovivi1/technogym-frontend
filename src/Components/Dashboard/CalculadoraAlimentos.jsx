@@ -13,26 +13,29 @@ const CalculadoraAlimentos = () => {
   const [porciones, setPorciones] = useState(1);
   const [error, setError] = useState("");
 
-useEffect(() => {
-  const fetchIngredientes = async () => {
-    try {
-      const res = await axios.get("http://localhost:3000/ingredientes");
-      const opciones = res.data.map((ing) => ({
-        value: ing.nombre,
-        label: ing.nombre.charAt(0).toUpperCase() + ing.nombre.slice(1),
-      }));
-      setIngredientesDisponibles(opciones);
-    } catch (err) {
-      console.error("Error al cargar ingredientes:", err);
-      setError("No se pudieron cargar los ingredientes");
-    }
-  };
-  fetchIngredientes();
-}, []);
+  useEffect(() => {
+    const fetchIngredientes = async () => {
+      try {
+        const res = await axios.get("http://localhost:3000/ingredientes");
+        const opciones = res.data.map((ing) => ({
+          value: ing.nombre,
+          label: ing.nombre.charAt(0).toUpperCase() + ing.nombre.slice(1),
+        }));
+        setIngredientesDisponibles(opciones);
+      } catch (err) {
+        console.error("Error al cargar ingredientes:", err);
+        setError("No se pudieron cargar los ingredientes");
+      }
+    };
+    fetchIngredientes();
+  }, []);
 
   const agregarIngrediente = () => {
     if (!ingrediente || !cantidad) return;
-    setLista([...lista, { ingrediente, cantidad: parseFloat(cantidad), unidad }]);
+    setLista([
+      ...lista,
+      { ingrediente, cantidad: parseFloat(cantidad), unidad },
+    ]);
     setIngrediente("");
     setCantidad("");
     setUnidad("g");
@@ -69,18 +72,24 @@ useEffect(() => {
 
         <div className={customCss.formContainer}>
           <label className={customCss.label}>Ingrediente</label>
-           <div className={customCss.inputRow}>
-  <div className={customCss.selectContainer}>
-    <Select
-      options={ingredientesDisponibles}
-      value={ingrediente ? { value: ingrediente, label: ingrediente } : null}
-      onChange={(option) => setIngrediente(option ? option.value : "")}
-      placeholder="Seleccionar ingrediente..."
-      isSearchable
-      classNamePrefix="select"
-    />
-  </div>
-</div>
+          <div className={customCss.inputRow}>
+            <div className={customCss.selectContainer}>
+              <Select
+                options={ingredientesDisponibles}
+                value={
+                  ingrediente
+                    ? { value: ingrediente, label: ingrediente }
+                    : null
+                }
+                onChange={(option) =>
+                  setIngrediente(option ? option.value : "")
+                }
+                placeholder="Seleccionar ingrediente..."
+                isSearchable
+                classNamePrefix="select"
+              />
+            </div>
+          </div>
 
           <label className={customCss.label}>Cantidad</label>
           <div className={customCss.cantidadRow}>
@@ -137,7 +146,9 @@ useEffect(() => {
         <div className={customCss.resultadosContainer}>
           <div className={customCss.resultadoCard}>
             <h3>Total del plato</h3>
-            <p><b>{(resultado.calorias ?? 0).toFixed(0)}</b> kcal</p>
+            <p>
+              <b>{(resultado.calorias ?? 0).toFixed(0)}</b> kcal
+            </p>
             <p>Proteínas: {(resultado.proteinas ?? 0).toFixed(1)} g</p>
             <p>Carbohidratos: {(resultado.carbohidratos ?? 0).toFixed(1)} g</p>
             <p>Grasas: {(resultado.grasas ?? 0).toFixed(1)} g</p>

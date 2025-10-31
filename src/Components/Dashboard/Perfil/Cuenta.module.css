@@ -4,7 +4,7 @@
   justify-content: space-between;
   background-color: #ffffff;
   border-radius: 10px;
-  box-shadow: 0 2px 10px 3px rgba(0, 0, 0, 0.233);
+  box-shadow: 0 2px 10px 3px rgba(0, 0, 0, 0.1);
   padding: 50px 40px;
   width: 100%;
   max-width: 1300px;
@@ -48,7 +48,6 @@
   margin-top: 6px;
 }
 
-
 .info {
   flex: 1;
   display: grid;
@@ -58,7 +57,7 @@
 }
 
 .info p {
-    font-size: 18px;
+  font-size: 18px;
 }
 
 .label {
@@ -67,7 +66,6 @@
   margin-bottom: 2px;
   color: #333;
 }
-
 
 .editButton {
   background: none;

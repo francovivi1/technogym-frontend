@@ -1,7 +1,7 @@
 import React from "react";
 import customCss from "./Cuenta.module.css";
 
-const Cuenta = ({ usuario }) => {
+const Cuenta = ({ usuario, onEditar }) => {
   return (
     <div className={customCss.card}>
       <div className={customCss.fotoPerfil}>
@@ -12,7 +12,9 @@ const Cuenta = ({ usuario }) => {
             <div className={customCss.placeholder}>✓</div>
           )}
         </div>
-        <h4>{usuario.nombre}</h4>
+        <h4>
+          {usuario.nombre} {usuario.apellido}
+        </h4>
       </div>
 
       <div className={customCss.info}>
@@ -34,7 +36,9 @@ const Cuenta = ({ usuario }) => {
         </div>
       </div>
 
-      <button className={customCss.editButton}>Editar Perfil</button>
+      <button className={customCss.editButton} onClick={onEditar}>
+        Editar Perfil
+      </button>
     </div>
   );
 };

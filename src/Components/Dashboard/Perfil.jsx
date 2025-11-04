@@ -8,12 +8,12 @@ const Perfil = () => {
   const [seccion, setSeccion] = useState("cuenta");
 
   const usuario = {
-    nombre: "Mateo",
-    apellido: "Pane",
+    nombre: "",
+    apellido: "",
     email: "mateopane04@gmail.com",
     genero: "Masculino",
     rol: "usuario",
-    planActivo: true,
+    planActivo: false,
   };
 
   const renderSeccion = () => {

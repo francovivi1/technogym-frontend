@@ -1,32 +1,55 @@
-import React, { useState, useEffect } from "react";
-import customCss from "./PanelLogged.module.css"
-import Rutinas from "../Components/Dashboard/Rutinas"
-import Nutricion from "../Components/Dashboard/Nutricion"
-import CalculadoraAlimentos from "../Components/Dashboard/CalculadoraAlimentos"
-import CalculadoraCorporal from "../Components/Dashboard/CalculadoraCorporal"
-import Perfil from "../Components/Dashboard/Perfil"
-import Social from "../Components/Dashboard/Social"
-import { useLocation } from "react-router-dom";
+import React, { useState, useEffect, useContext } from "react";
+import { AuthContext } from "../context/AuthContext";
+import { useLocation, useNavigate } from "react-router-dom";
+import axios from "axios";
+import customCss from "./PanelLogged.module.css";
+import Rutinas from "../Components/Dashboard/Rutinas";
+import Nutricion from "../Components/Dashboard/Nutricion";
+import CalculadoraAlimentos from "../Components/Dashboard/CalculadoraAlimentos";
+import CalculadoraCorporal from "../Components/Dashboard/CalculadoraCorporal";
+import Perfil from "../Components/Dashboard/Perfil";
+import Social from "../Components/Dashboard/Social";
 
 const PanelLogged = () => {
   const [view, setView] = useState("rutinas");
   const [showPopup, setShowPopup] = useState(false);
+  const [user, setUser] = useState(null);
   const location = useLocation();
+  const navigate = useNavigate();
 
-  // Recuperamos la última vista de localStorage
+  const { token, logout } = useContext(AuthContext);
+
   useEffect(() => {
-  const lastView = location.state?.activeView || localStorage.getItem("lastView");
-  if (lastView) setView(lastView);
-}, [location.state]);
+    if (!token) {
+      navigate("/login", { replace: true });
+      return;
+    }
+
+    axios
+      .get("http://localhost:3000/users/me", {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      .then((res) => setUser(res.data))
+      .catch((err) => {
+        console.error("Error al obtener perfil:", err);
+        logout();
+        navigate("/login", { replace: true });
+      });
+  }, [token]);
+
+  useEffect(() => {
+    const lastView = location.state?.activeView || localStorage.getItem("lastView");
+    if (lastView) setView(lastView);
+  }, [location.state]);
 
   const handleViewChange = (newView) => {
     setView(newView);
-    localStorage.setItem("lastView", newView); // guardamos la vista actual
+    localStorage.setItem("lastView", newView);
   };
 
-  const getIconSrc = (base, isActive) => {
-    return `./icon-${base}-${isActive ? "white" : "black"}.png`;
-  };
+  if (!user) return <p>Cargando perfil...</p>;
+
+  const getIconSrc = (base, isActive) => `./icon-${base}-${isActive ? "white" : "black"}.png`;
 
   const sideBarItems = [
     { id: "rutinas", label: "Rutinas", icon: "rutinas" },
@@ -42,7 +65,12 @@ const PanelLogged = () => {
       <div className={customCss.sidebar}>
         <div className={customCss.topSidebar}>
           <h3>TcnGym</h3>
-          <img src="./icon-salir.png" alt="icon-salir" />
+          <img
+            src="./icon-salir.png"
+            alt="icon-salir"
+            onClick={logout}
+            style={{ cursor: "pointer" }}
+          />
         </div>
 
         {sideBarItems.map((item) => (
@@ -51,7 +79,7 @@ const PanelLogged = () => {
             className={`${customCss.sidebarBtn} ${view === item.id ? customCss.active : ""}`}
             onClick={() => handleViewChange(item.id)}
           >
-            <img src={getIconSrc(item.icon, view === item.id)} alt={`icono-${item.label.toLowerCase()}`} />
+            <img src={getIconSrc(item.icon, view === item.id)} alt={`icono-${item.label}`} />
             <p>{item.label}</p>
           </button>
         ))}
@@ -59,13 +87,15 @@ const PanelLogged = () => {
         <div className={customCss.userSection}>
           <img src="./mateo.jpg" alt="usuario" />
           <div className={customCss.userContainer}>
-            <p className={customCss.userName}>Mateo Pane</p>
-            <p className={customCss.userPlan}>Plan_Gratuito</p>
+            <p className={customCss.userName}>{user.nombre} {user.apellido}</p>
+            <p className={customCss.userPlan}>
+              {user.planesUsuario?.[0]?.plan?.nombre || "Plan Gratuito"}
+            </p>
           </div>
           <button className={customCss.dotsBtn} onClick={() => setShowPopup(!showPopup)}>⋯</button>
           {showPopup && (
             <div className={customCss.popupMenu}>
-              <p onClick={() => alert("Cerrar sesión")}>Cerrar sesión</p>
+              <p onClick={logout}>Cerrar sesión</p>
               <span className={customCss.popupArrow}></span>
             </div>
           )}

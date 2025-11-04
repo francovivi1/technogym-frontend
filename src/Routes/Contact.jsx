@@ -46,7 +46,7 @@ const Contact = () => {
         <h2>Contactanos</h2>
 
         <div className={customCss.nombre}>
-          <label>Nombre:</label>
+          <label className={customCss.tittleInput}>Nombre:</label>
           <input
             type="text"
             name="nombre"
@@ -59,7 +59,7 @@ const Contact = () => {
         </div>
 
         <div className={customCss.apellido}>
-          <label>Apellido:</label>
+          <label className={customCss.tittleInput}>Apellido:</label>
           <input
             type="text"
             name="apellido"
@@ -72,7 +72,7 @@ const Contact = () => {
         </div>
 
         <div className={customCss.correo}>
-          <label>Correo electronico:</label>
+          <label className={customCss.tittleInput}>Correo electronico:</label>
           <input
             type="email"
             name="email"
@@ -85,7 +85,7 @@ const Contact = () => {
         </div>
 
         <div className={customCss.telefono}>
-          <label>Telefono:</label>
+          <label className={customCss.tittleInput}>Telefono:</label>
           <input
             type="text"
             name="telefono"
@@ -97,7 +97,7 @@ const Contact = () => {
         </div>
 
         <div className={customCss.mensaje}>
-          <label>Mensaje:</label>
+          <label className={customCss.tittleInput}>Mensaje:</label>
           <textarea
             name="mensaje"
             placeholder="Mensaje"

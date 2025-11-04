@@ -1,13 +1,21 @@
-import React from 'react'
-import { Outlet } from 'react-router-dom'
-import customCss from './PrivateLayout.module.css'
+import React, { useContext } from "react";
+import { Navigate, Outlet } from "react-router-dom";
+import { AuthContext } from "../context/AuthContext";
+
 
 const PrivateLayout = () => {
+  const { token } = useContext(AuthContext);
+
+  // Si no hay token, redirige al login
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+
   return (
-    <div className={customCss.loggedBackground}>
+    <div>
       <Outlet />
     </div>
-  )
-}
+  );
+};
 
-export default PrivateLayout
+export default PrivateLayout;

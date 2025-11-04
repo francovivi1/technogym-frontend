@@ -1,16 +1,25 @@
-import React from 'react'
-import Header from '../Components/Header'
-import Footer from '../Components/Footer'
-import { Outlet } from 'react-router-dom'
+import React, { useContext } from "react";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { AuthContext } from "../context/AuthContext";
+import Header from "../Components/Header"; // o el nav que uses
+import Footer from "../Components/Footer";  // opcional
 
 const PublicLayout = () => {
+  const { token } = useContext(AuthContext);
+  const location = useLocation();
+
+  // Si el usuario ya está logueado, bloqueamos /login y /register
+  if (token && (location.pathname === "/login" || location.pathname === "/register")) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
   return (
-    <>
+    <div>
       <Header />
       <Outlet />
       <Footer />
-    </>
-  )
-}
+    </div>
+  );
+};
 
-export default PublicLayout
+export default PublicLayout;

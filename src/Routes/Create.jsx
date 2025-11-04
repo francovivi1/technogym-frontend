@@ -1,216 +1,237 @@
-import React, { useEffect, useState } from 'react'
-import customCss from './Create.module.css'
-import { useNavigate } from 'react-router-dom';
-import ErrorMessage from '../Components/ErrorMessage';
+import React, { useEffect, useState } from "react";
+import customCss from "./Create.module.css";
+import { useNavigate } from "react-router-dom";
+import ErrorMessage from "../Components/ErrorMessage";
+import Swal from "sweetalert2";
+import { Eye, EyeOff } from "lucide-react";
 
 const Create = () => {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    const [nombre, setNombre] = useState('');
-    const [apellido, setApellido] = useState('');
-    const [email, setEmail] = useState('');
-    const [direccion, setDireccion] = useState('');
-    const [password, setPassword] = useState('');
-    const [confirmPassword, setConfirmPassword] = useState('');
+  const [nombre, setNombre] = useState("");
+  const [apellido, setApellido] = useState("");
+  const [email, setEmail] = useState("");
+  const [direccion, setDireccion] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-    const [nombreError, setNombreError] = useState('');
-    const [apellidoError, setApellidoError] = useState('');
-    const [emailError, setEmailError] = useState('');
-    const [direccionError, setDireccionError] = useState('');
-    const [passwordError, setPasswordError] = useState('');
-    const [confirmPasswordError, setConfirmPasswordError] = useState('');
+  const [nombreError, setNombreError] = useState("");
+  const [apellidoError, setApellidoError] = useState("");
+  const [emailError, setEmailError] = useState("");
+  const [direccionError, setDireccionError] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+  const [confirmPasswordError, setConfirmPasswordError] = useState("");
 
-    // const { setShowButtons } = useContext(BotonContext);
+  // const { setShowButtons } = useContext(BotonContext);
 
-    // useEffect(() => {
-    //     setShowButtons(false);
+  // useEffect(() => {
+  //     setShowButtons(false);
 
-    //     return () => {
-    //         setShowButtons(true);
-    //     };
-    // }, [setShowButtons]);
+  //     return () => {
+  //         setShowButtons(true);
+  //     };
+  // }, [setShowButtons]);
 
-    const handleNombreChange = (e) => setNombre(e.target.value);
-    const handleApellidoChange = (e) => setApellido(e.target.value);
-    const handleEmailChange = (e) => setEmail(e.target.value);
-    const handleDireccionChange = (e) => setDireccion(e.target.value);
-    const handlePasswordChange = (e) => setPassword(e.target.value);
-    const handleConfirmPasswordChange = (e) => setConfirmPassword(e.target.value);
+  const handleNombreChange = (e) => setNombre(e.target.value);
+  const handleApellidoChange = (e) => setApellido(e.target.value);
+  const handleEmailChange = (e) => setEmail(e.target.value);
+  const handleDireccionChange = (e) => setDireccion(e.target.value);
+  const handlePasswordChange = (e) => setPassword(e.target.value);
+  const handleConfirmPasswordChange = (e) => setConfirmPassword(e.target.value);
 
-    const validateEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    const validatePassword = (password) => {
-        if (password.length < 5 || /^[a-z]/.test(password)) {
-            return false;
-        }
-        return true;
-    };
+  const validateEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const validatePassword = (password) => {
+    if (password.length < 5 || /^[a-z]/.test(password)) {
+      return false;
+    }
+    return true;
+  };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-        // Validación de campos
-        let hasErrors = false;
-        if (!nombre) {
-            setNombreError('Nombre es obligatorio');
-            hasErrors = true;
-        } else {
-            setNombreError('');
-        }
+    let hasErrors = false;
+    if (!nombre) {
+      setNombreError("Nombre es obligatorio");
+      hasErrors = true;
+    } else setNombreError("");
+    if (!apellido) {
+      setApellidoError("Apellido es obligatorio");
+      hasErrors = true;
+    } else setApellidoError("");
+    if (!validateEmail(email)) {
+      setEmailError("Dirección de correo inválida");
+      hasErrors = true;
+    } else setEmailError("");
+    if (!direccion) {
+      setDireccionError("Dirección es obligatoria");
+      hasErrors = true;
+    } else setDireccionError("");
+    if (!validatePassword(password)) {
+      setPasswordError(
+        "La contraseña debe iniciar con Mayúscula y tener al menos 5 caracteres"
+      );
+      hasErrors = true;
+    } else setPasswordError("");
+    if (password !== confirmPassword) {
+      setConfirmPasswordError("Las contraseñas no coinciden");
+      hasErrors = true;
+    } else setConfirmPasswordError("");
 
-        if (!apellido) {
-            setApellidoError('Apellido es obligatorio');
-            hasErrors = true;
-        } else {
-            setApellidoError('');
-        }
+    if (hasErrors) return;
 
-        if (!validateEmail(email)) {
-            setEmailError('Dirección de correo inválida');
-            hasErrors = true;
-        } else {
-            setEmailError('');
-        }
+    try {
+      const response = await fetch("http://localhost:3000/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nombre,
+          apellido,
+          email,
+          password,
+        }),
+      });
 
-        if (!direccion) {
-            setDireccionError('Dirección es obligatoria');
-            hasErrors = true;
-        } else {
-            setDireccionError('');
-        }
+      if (!response.ok) throw new Error("Error al registrar el usuario");
 
-        if (!validatePassword(password)) {
-            setPasswordError('La contraseña debe iniciar con Mayúscula y debe contener al menos 5 caracteres');
-            hasErrors = true;
-        } else {
-            setPasswordError('');
-        }
+      const data = await response.json();
+      console.log("Usuario registrado:", data);
 
-        if (password !== confirmPassword) {
-            setConfirmPasswordError('Las contraseñas no coinciden');
-            hasErrors = true;
-        } else {
-            setConfirmPasswordError('');
-        }
+      Swal.fire({
+        title: "Usuario registrado con éxito",
+        icon: "success",
+        confirmButtonText: "Aceptar",
+      });
 
-        if (hasErrors) return;
+      navigate("/login");
 
-        // Si no hay errores, se hace la petición al backend
-        try {
-            const username = nombre + " " + apellido;
-            const response = await fetch('http://localhost:3000', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    username,
-                    email,
-                    direccion,
-                    password,
-                }),
-            });
-
-            if (!response.ok) {
-                throw new Error('Error al registrar el usuario');
-            }
-
-            const data = await response.json();
-            console.log('Usuario registrado:', data);
-            navigate("/login");
-
-            // Puedes limpiar el formulario si el registro fue exitoso
-            setNombre('');
-            setApellido('');
-            setEmail('');
-            setDireccion('');
-            setPassword('');
-            setConfirmPassword('');
-            Swal.fire({
-                title: 'Usuario registrado con exíto',
-                icon: 'success',
-                confirmButtonText: 'Aceptar'
-              });
-        } catch (error) {
-            console.error('Error en la petición:', error);
-            console.error('Hubo un error al registrar el usuario.')
-            alert('Ya hay un usuario registrado con el mismo email. Cambialo por otro email.');
-        }
-    };
-
+      // limpiar formulario
+      setNombre("");
+      setApellido("");
+      setEmail("");
+      setDireccion("");
+      setPassword("");
+      setConfirmPassword("");
+    } catch (error) {
+      console.error("Error en la petición:", error);
+      Swal.fire({
+        title: "Error al registrar usuario",
+        text: "El email ya está registrado o hubo un error de servidor.",
+        icon: "error",
+        confirmButtonText: "Aceptar",
+      });
+    }
+  };
 
   return (
     <div className={customCss.padreForm}>
-        <form className={customCss.formCreate} onSubmit={handleSubmit}>
-            <h2>Crear Cuenta</h2>
-            <div className={customCss.nombre}>
-                <label>Nombre:</label>
-                <input 
-                    type="text"
-                    placeholder='Ingrese su nombre' 
-                    onChange={handleNombreChange}
-                    className={`${customCss.inpForm} ${nombreError ? customCss.errorInput : ''}`}
-                    />
-                    {nombreError && <ErrorMessage message={nombreError} />}
-            </div>
+      <form className={customCss.formCreate} onSubmit={handleSubmit}>
+        <h2>Crear Cuenta</h2>
+        <div className={customCss.nombre}>
+          <label className={customCss.tittleInput}>Nombre:</label>
+          <input
+            type="text"
+            placeholder="Ingrese su nombre"
+            onChange={handleNombreChange}
+            className={`${customCss.inpForm} ${
+              nombreError ? customCss.errorInput : ""
+            }`}
+          />
+          {nombreError && <ErrorMessage message={nombreError} />}
+        </div>
 
-            <div className={customCss.apellido}>
-                <label>Apellido:</label>
-                <input 
-                    type="text"
-                    placeholder='Ingrese su apellido'
-                    onChange={handleApellidoChange}
-                    className={`${customCss.inpForm} ${apellidoError ? customCss.errorInput : ''}`}
-                    />
-                    {apellidoError && <ErrorMessage message={apellidoError} />}
-            </div>
+        <div className={customCss.apellido}>
+          <label className={customCss.tittleInput}>Apellido:</label>
+          <input
+            type="text"
+            placeholder="Ingrese su apellido"
+            onChange={handleApellidoChange}
+            className={`${customCss.inpForm} ${
+              apellidoError ? customCss.errorInput : ""
+            }`}
+          />
+          {apellidoError && <ErrorMessage message={apellidoError} />}
+        </div>
 
-            <div className={customCss.correo}>
-                <label>Correo electronico:</label>
-                <input 
-                    type="text"
-                    placeholder='Ingrese su correo electronico'
-                    onChange={handleEmailChange}
-                    className={`${customCss.inpForm} ${emailError ? customCss.errorInput : ''}`}
-                    />
-                    {emailError && <ErrorMessage message={emailError} />}
-            </div>
+        <div className={customCss.correo}>
+          <label className={customCss.tittleInput}>Correo electronico:</label>
+          <input
+            type="text"
+            placeholder="Ingrese su correo electronico"
+            onChange={handleEmailChange}
+            className={`${customCss.inpForm} ${
+              emailError ? customCss.errorInput : ""
+            }`}
+          />
+          {emailError && <ErrorMessage message={emailError} />}
+        </div>
 
-            <div className={customCss.direccion}>
-                <label>Dirección:</label>
-                <input 
-                    type="text"
-                    placeholder='Ingrese su direccion'
-                    onChange={handleDireccionChange}
-                    className={`${customCss.inpForm} ${direccionError ? customCss.errorInput : ''}`}
-                    />
-                    {direccionError && <ErrorMessage message={direccionError} />}
-            </div>
+        <div className={customCss.direccion}>
+          <label className={customCss.tittleInput}>Dirección:</label>
+          <input
+            type="text"
+            placeholder="Ingrese su direccion"
+            onChange={handleDireccionChange}
+            className={`${customCss.inpForm} ${
+              direccionError ? customCss.errorInput : ""
+            }`}
+          />
+          {direccionError && <ErrorMessage message={direccionError} />}
+        </div>
 
-            <div className={customCss.contraseña}>
-                <label>Contraseña:</label>
-                <input 
-                    type="text"
-                    placeholder='Ingrese su contraseña'
-                    onChange={handlePasswordChange}
-                    className={`${customCss.inpForm} ${passwordError ? customCss.errorInput : ''}`}
-                    />
-                    {passwordError && <ErrorMessage message={passwordError} />}
-            </div>
+        <div className={customCss.contraseña}>
+          <label className={customCss.tittleInput}>Contraseña:</label>
+          <div className={customCss.passwordWrapper}>
+            <input
+              type={showPassword ? "text" : "password"}
+              placeholder="Ingrese su contraseña"
+              onChange={(e) => setPassword(e.target.value)}
+              className={`${customCss.inpFormPassword} ${
+                passwordError ? customCss.errorInput : ""
+              }`}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className={customCss.eyeButton}
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+          {passwordError && <ErrorMessage message={passwordError} />}
+        </div>
 
-            <div className={customCss.contraseña}>
-                <label>Verificar Contraseña:</label>
-                <input 
-                    type="text"
-                    placeholder='Verifique su contraseña' 
-                    onChange={handleConfirmPasswordChange}
-                    className={`${customCss.inpForm} ${confirmPasswordError ? customCss.errorInput : ''}`}/>
-                    {confirmPasswordError && <ErrorMessage message={confirmPasswordError} />}
-            </div>
-            <button className={customCss.btnCrear} type='submit'>Crear</button>
-        </form>
-      
+        <div className={customCss.contraseña}>
+          <label className={customCss.tittleInput}>Verificar Contraseña:</label>
+          <div className={customCss.passwordWrapper}>
+            <input
+              type={showConfirmPassword ? "text" : "password"}
+              placeholder="Verifique su contraseña"
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              className={`${customCss.inpFormPassword} ${
+                confirmPasswordError ? customCss.errorInput : ""
+              }`}
+            />
+            <button
+              type="button"
+              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+              className={customCss.eyeButton}
+            >
+              {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+          {confirmPasswordError && (
+            <ErrorMessage message={confirmPasswordError} />
+          )}
+        </div>
+        <button className={customCss.btnCrear} type="submit">
+          Crear
+        </button>
+      </form>
     </div>
-  )
-}
+  );
+};
 
-export default Create
+export default Create;

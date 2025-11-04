@@ -144,3 +144,41 @@
 .errorInput {
 border: 1.5px solid red !important;
 }
+
+.passwordWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.eyeButton {
+  position: absolute;
+  right: 10px;
+  top: 25%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #555;
+}
+
+.eyeButton:hover {
+  color: #000;
+}
+
+.rememberMe {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+}
+.rememberMe input {
+  border: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.recordarLabel {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+}

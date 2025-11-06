@@ -7,9 +7,9 @@ const Footer = () => {
         <div className={customCss.footerContainer}>
 
         <div className={customCss.contenedor}>
-            <p className={customCss.contactPhone}>(2284) 33333</p>
+            <p className={customCss.contactPhone}>(2284) 421632</p>
             <a href="mailto:hello@technoGym.com" className={customCss.contactEmail}>
-            hello@technoGym.com
+            infofvymp@gmail.com
             </a>
             <p className={customCss.contactAddress}>
             Av. Urquiza 3344 <br /> Olavarria | Argentina

@@ -1,8 +1,15 @@
 import React, { useState } from "react";
 import Swal from "sweetalert2";
+import customCss from "./ForgotPassword.module.css"
+import { useNavigate } from "react-router-dom";
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState("");
+  const navigate = useNavigate();
+
+  const handleVolver = () => {
+    navigate("/login")
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -30,8 +37,10 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="form-container">
+    <div className={customCss.formContainer}>
+      <div className={customCss.container}>
       <h2>Recuperar contraseña</h2>
+      <p>Ingresá tu email y te enviaremos un enlace para restablecerla. </p>
       <form onSubmit={handleSubmit}>
         <input
           type="email"
@@ -39,9 +48,15 @@ const ForgotPassword = () => {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
+          className={customCss.inpPass}
         />
-        <button type="submit">Enviar enlace</button>
+        <div className={customCss.btnsForm}>
+        <button className={customCss.btnLog} onClick={handleVolver}>Volver al login</button>
+        <button className={customCss.btnEnviar} type="submit">Enviar enlace</button>
+        </div>
       </form>
+        
+      </div>
     </div>
   );
 };

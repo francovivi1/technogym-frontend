@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import customCss from "./ResetPassword.module.css"
 
 const ResetPassword = () => {
   const [searchParams] = useSearchParams();
@@ -31,26 +32,33 @@ const ResetPassword = () => {
     }
   };
 
-  return (
-    <div className="form-container">
-      <h2>Restablecer contraseña</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="password"
-          placeholder="Nueva contraseña"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-        <input
-          type="password"
-          placeholder="Confirmar contraseña"
-          value={confirm}
-          onChange={(e) => setConfirm(e.target.value)}
-          required
-        />
-        <button type="submit">Guardar nueva contraseña</button>
-      </form>
+return (
+    <div className={customCss.formContainer}>
+      <div className={customCss.container}>
+        <h2>Restablecer contraseña</h2>
+        <p>Ingresá tu nueva contraseña.</p>
+        <form onSubmit={handleSubmit}>
+          <input
+            type="password"
+            placeholder="Nueva contraseña"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            className={customCss.inpPass}
+          />
+          <input
+            type="password"
+            placeholder="Confirmar contraseña"
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+            required
+            className={customCss.inpPass}
+          />
+          <button type="submit" className={customCss.btnEnviar}>
+            Guardar nueva contraseña
+          </button>
+        </form>
+      </div>
     </div>
   );
 };

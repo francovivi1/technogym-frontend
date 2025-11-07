@@ -13,7 +13,7 @@ const Perfil = () => {
     email: "mateopane04@gmail.com",
     genero: "Masculino",
     rol: "usuario",
-    planActivo: false,
+    planActivo: true,
   };
 
   const renderSeccion = () => {

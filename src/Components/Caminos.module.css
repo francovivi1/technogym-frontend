@@ -5,6 +5,7 @@
   flex-direction: column;
   justify-content: center;
   margin-bottom: 5rem;
+  background-color: #090707; 
 }
 
 .tituloWrapper {

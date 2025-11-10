@@ -5,11 +5,12 @@ import PreguntasFre from '../Components/PreguntasFre'
 import Slider from '../Components/Slider'
 import SiSentisQue from '../Components/siSentisQue'
 import Programa from '../Components/Programa'
+import customCss from "./Home.module.css"
 
 
 const Home = () => {
   return (
-    <div>
+    <div className={customCss.padreTodo}>
         <Slider/>
         <SiSentisQue/>
         <Programa/>

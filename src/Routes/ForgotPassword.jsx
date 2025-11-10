@@ -51,8 +51,8 @@ const ForgotPassword = () => {
           className={customCss.inpPass}
         />
         <div className={customCss.btnsForm}>
-        <button className={customCss.btnLog} onClick={handleVolver}>Volver al login</button>
-        <button className={customCss.btnEnviar} type="submit">Enviar enlace</button>
+          <button className={customCss.btnLog} onClick={handleVolver}>Volver al login</button>
+          <button className={customCss.btnEnviar} type="submit">Enviar enlace</button>
         </div>
       </form>
         

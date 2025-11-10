@@ -85,11 +85,11 @@ const PanelLogged = () => {
         ))}
 
         <div className={customCss.userSection}>
-          <img src="./mateo.jpg" alt="usuario" />
+          <img src={user.fotoPerfil} alt="usuario" />
           <div className={customCss.userContainer}>
             <p className={customCss.userName}>{user.nombre} {user.apellido}</p>
             <p className={customCss.userPlan}>
-              {user.planesUsuario?.[0]?.plan?.nombre || "Plan Gratuito"}
+              {user.contrataciones?.[0]?.plan?.nombre || "Plan Gratuito"}
             </p>
           </div>
           <button className={customCss.dotsBtn} onClick={() => setShowPopup(!showPopup)}>⋯</button>
@@ -107,7 +107,7 @@ const PanelLogged = () => {
         {view === "nutricion" && <Nutricion />}
         {view === "calculadora" && <CalculadoraAlimentos />}
         {view === "calculadoraCorp" && <CalculadoraCorporal />}
-        {view === "perfil" && <Perfil />}
+        {view === "perfil" && <Perfil user={user} setUser={setUser} />}
         {view === "social" && <Social />}
       </div>
     </div>

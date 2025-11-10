@@ -1,12 +1,15 @@
-import React, { useState } from "react";
-import styles from "./EditarPerfil.module.css";
+import React, { useState, useContext } from "react";
+import axios from "axios";
+import customCss from "./EditarPerfil.module.css";
+import { AuthContext } from "../../../context/AuthContext";
 
-const EditarPerfil = ({ usuario, onVolver }) => {
+const EditarPerfil = ({ usuario, onVolver, onUsuarioActualizado }) => {
+  const { token } = useContext(AuthContext);
+
   const [form, setForm] = useState({
     nombre: usuario.nombre,
     apellido: usuario.apellido,
-    email: usuario.email,
-    genero: usuario.genero,
+    genero: usuario.genero || "",
   });
 
   const [passwords, setPasswords] = useState({
@@ -14,6 +17,8 @@ const EditarPerfil = ({ usuario, onVolver }) => {
     nueva: "",
     repetir: "",
   });
+
+  const [avatarFile, setAvatarFile] = useState(null);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -23,60 +28,154 @@ const EditarPerfil = ({ usuario, onVolver }) => {
     setPasswords({ ...passwords, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Datos actualizados:", form);
-    // axios.put("/api/usuario", form);
-    onVolver();
+  // SUBIR FOTO (solo si el usuario selecciona una)
+  const handleAvatarUpload = async () => {
+    if (!avatarFile) return;
+
+    const data = new FormData();
+    data.append("avatar", avatarFile);
+
+    await axios.post("http://localhost:3000/users/me/avatar", data, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "multipart/form-data",
+      },
+    });
   };
 
-  const handlePasswordSubmit = (e) => {
-    e.preventDefault();
-    if (passwords.nueva !== passwords.repetir) {
-      alert("Las contraseñas no coinciden");
-      return;
-    }
-    console.log("Contraseña actualizada:", passwords);
-  };
+  // ACTUALIZAR PERFIL
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  if (!form.genero) {
+    alert("Por favor seleccioná un género antes de guardar los cambios.");
+    return;
+  }
+
+  try {
+    // Actualizar los datos básicos
+    await axios.patch(
+      "http://localhost:3000/users/me",
+      {
+        nombre: form.nombre,
+        apellido: form.apellido,
+        genero: form.genero,
+      },
+      {
+        headers: { Authorization: `Bearer ${token}` },
+      }
+    );
+
+    await handleAvatarUpload();
+
+    // Obtener usuario actualizado del backend
+    const resFinal = await axios.get("http://localhost:3000/users/me", {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    // Actualizar el estado del usuario en el padre
+    if (onUsuarioActualizado) onUsuarioActualizado(resFinal.data);
+
+    alert("Perfil actualizado correctamente");
+    onVolver();
+  } catch (err) {
+    console.error(err);
+    alert("Error al actualizar el perfil");
+  }
+};
+
+  // CAMBIAR CONTRASEÑA
+  const handlePasswordSubmit = async (e) => {
+  e.preventDefault();
+
+  if (passwords.nueva !== passwords.repetir) {
+    alert("Las contraseñas no coinciden");
+    return;
+  }
+
+  try {
+    await axios.patch(
+      "http://localhost:3000/users/me/password",
+      {
+        oldPassword: passwords.anterior,
+        newPassword: passwords.nueva,
+      },
+      {
+        headers: { Authorization: `Bearer ${token}` },
+      }
+    );
+
+    alert("Contraseña actualizada correctamente");
+    setPasswords({ anterior: "", nueva: "", repetir: "" });
+  } catch (err) {
+    console.error(err);
+    alert(
+      err.response?.data?.message || "Error al actualizar la contraseña"
+    );
+  }
+};
 
   return (
-    <div className={styles.container}>
-      <form onSubmit={handleSubmit} className={styles.perfilForm}>
+    <div className={customCss.container}>
+      {/* ------------------------ PERFIL ------------------------ */}
+      <form onSubmit={handleSubmit} className={customCss.perfilForm}>
         <h3>Perfil</h3>
-        <div className={styles.grid}>
+
+        {/* SUBIR AVATAR */}
+        <label className={customCss.labelNombre}>Foto de Perfil</label>
+        <input
+          type="file"
+          accept="image/*"
+          onChange={(e) => setAvatarFile(e.target.files[0])}
+          className={customCss.inpFotoPerfil}
+        />
+
+        <div className={customCss.grid}>
           <div>
-            <label>Nombre *</label>
+            <label className={customCss.labelNombre}>Nombre *</label>
             <input name="nombre" value={form.nombre} onChange={handleChange} />
           </div>
+
           <div>
-            <label>Apellido *</label>
+            <label className={customCss.labelApellido}>Apellido *</label>
             <input
               name="apellido"
               value={form.apellido}
               onChange={handleChange}
             />
           </div>
+
+          {/* EMAIL BLOQUEADO */}
           <div>
-            <label>Email *</label>
-            <input name="email" value={form.email} onChange={handleChange} />
+            <label className={customCss.labelEmail}>Email *</label>
+            <input
+              value={usuario.email}
+              readOnly
+              disabled
+              style={{ background: "#e5e5e5", cursor: "not-allowed" }}
+            />
           </div>
+
           <div>
-            <label>Género</label>
+            <label className={customCss.labelGen}>Género</label>
             <select name="genero" value={form.genero} onChange={handleChange}>
-              <option>Masculino</option>
-              <option>Femenino</option>
-              <option>Otro</option>
+              <option value="">Seleccionar</option>
+              <option value="MASCULINO">Masculino</option>
+              <option value="FEMENINO">Femenino</option>
+              <option value="OTRO">Otro</option>
             </select>
           </div>
         </div>
 
-        <button type="submit" className={styles.saveButton}>
+        <button type="submit" className={customCss.saveButton}>
           Guardar Perfil
         </button>
       </form>
 
-      <form onSubmit={handlePasswordSubmit} className={styles.passwordCard}>
+      {/* ------------------------ CONTRASEÑA ------------------------ */}
+      <form onSubmit={handlePasswordSubmit} className={customCss.passwordCard}>
         <h4>Restablecer Contraseña</h4>
+
         <input
           type="password"
           name="anterior"
@@ -98,7 +197,8 @@ const EditarPerfil = ({ usuario, onVolver }) => {
           value={passwords.repetir}
           onChange={handlePassChange}
         />
-        <button type="submit" className={styles.saveButtonpswrd}>
+
+        <button type="submit" className={customCss.saveButtonpswrd}>
           Guardar Contraseña
         </button>
       </form>

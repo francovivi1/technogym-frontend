@@ -38,21 +38,20 @@ const Login = () => {
     if (hasErrors) return;
 
     try {
-      console.log("📤 Enviando:", { email, password });
       const response = await fetch("http://localhost:3000/auth/login", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({ email, password }),
 });
 
-const data = await response.json(); // 👈 primero parseás la respuesta
+const data = await response.json(); // 
 
 if (!response.ok) {
   console.log("❌ Error desde el backend:", data);
   throw new Error(data.message || "Error al iniciar sesión");
 }
 
-      // ✅ Guarda token según preferencia
+      // Guarda token según preferencia
       if (rememberSession) {
         localStorage.setItem("token", data.token);
         localStorage.setItem("user", JSON.stringify(data.user));
@@ -61,7 +60,7 @@ if (!response.ok) {
         sessionStorage.setItem("user", JSON.stringify(data.user));
       }
 
-      // ✅ Actualiza el contexto de auth
+      // Actualiza el contexto de auth
       login(data.user, data.token, rememberSession);
 
       Swal.fire({
@@ -128,7 +127,7 @@ if (!response.ok) {
           {passwordError && <ErrorMessage message={passwordError} />}
         </div>
 
-        {/* ✅ Recordar sesión */}
+        {/* Recordar sesión */}
         <div className={customCss.rememberMe}>
           <input
             type="checkbox"

@@ -6,7 +6,6 @@
   font-family: "Urbanist", sans-serif;
 }
 
-/* 🟩 Card principal de perfil */
 .perfilForm {
   display: flex;
   flex-direction: column;
@@ -27,10 +26,14 @@
   gap: 15px 20px;
 }
 
-label {
+.labelNombre,
+.labelApellido,
+.labelEmail,
+.labelGen {
   font-weight: 600;
   font-size: 14px;
   margin-left: 0px;
+  color: #000;
 }
 
 input,
@@ -66,7 +69,6 @@ select:focus {
   background: #333;
 }
 
-/* Card de restablecer contraseña */
 .passwordCard {
   width: 260px;
   display: flex;
@@ -99,4 +101,14 @@ select:focus {
 
 .saveButtonpswrd:hover {
   background: #333;
+}
+
+.inpFotoPerfil {
+  width: 100%;
+  border: none;
+  padding: 4px 0;
+  font-size: 14px;
+  outline: none;
+  border-radius: 0px;
+  margin-bottom: 5px;
 }

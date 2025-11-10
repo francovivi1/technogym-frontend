@@ -4,30 +4,32 @@ import EditarPerfil from "./Perfil/EditarPerfil";
 import AdministrarPlan from "./Perfil/AdministrarPlan";
 import Cuenta from "./Perfil/Cuenta";
 
-const Perfil = () => {
+const Perfil = ({ user, setUser }) => {
   const [seccion, setSeccion] = useState("cuenta");
-
-  const usuario = {
-    nombre: "",
-    apellido: "",
-    email: "mateopane04@gmail.com",
-    genero: "Masculino",
-    rol: "usuario",
-    planActivo: true,
-  };
 
   const renderSeccion = () => {
     switch (seccion) {
       case "cuenta":
-        return <Cuenta usuario={usuario} onEditar={() => setSeccion("editar")} />;
+        return <Cuenta usuario={user} onEditar={() => setSeccion("editar")} />;
       case "editar":
-        return <EditarPerfil usuario={usuario} onVolver={() => setSeccion("cuenta")} />;
+        return (
+          <EditarPerfil
+            usuario={user}
+            onVolver={() => setSeccion("cuenta")}
+            onUsuarioActualizado={(nuevoUsuario) => {
+              setUser(nuevoUsuario); 
+              setSeccion("cuenta"); 
+            }}
+          />
+        );
       case "plan":
-        return <AdministrarPlan usuario={usuario} />;
+        return <AdministrarPlan usuario={user} />;
       default:
         return null;
     }
   };
+
+  if (!user) return <p>Cargando...</p>;
 
   return (
     <div className={customCss.container}>

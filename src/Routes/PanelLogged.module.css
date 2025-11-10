@@ -71,7 +71,7 @@
   font-family: "Urbanist", sans-serif;
   margin-left: 20px;
   position: relative; /* necesario para el popup */
-  margin-top: 240px;
+  margin-top: 75%;
 }
 
 .userSection img {

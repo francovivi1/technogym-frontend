@@ -1,4 +1,6 @@
-
+html, body {
+  background-color: #f8fafc;
+}
 
 .detalle {
   font-family: "Poppins", sans-serif;

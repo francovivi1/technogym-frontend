@@ -63,15 +63,17 @@
 }
 
 .userSection {
+  position: fixed; 
+  left: 20px; 
+  bottom: 40px; 
   display: flex;
   align-items: center;
   gap: 15px;
   padding: 12px;
   font-size: 16px;
   font-family: "Urbanist", sans-serif;
-  margin-left: 20px;
-  position: relative; /* necesario para el popup */
-  margin-top: 75%;
+  background-color: transparent; 
+  z-index: 1000; 
 }
 
 .userSection img {

@@ -8,6 +8,12 @@
   font-family: "Urbanist", sans-serif;
   min-height: 100vh; 
   background: #fff; 
+  position: fixed; 
+  top: 60%; 
+  left: 60%; 
+  transform: translate(-45%, -60%); 
+  overflow: auto; 
+  box-sizing: border-box;
 }
 
 .card {

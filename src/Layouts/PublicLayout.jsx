@@ -13,11 +13,13 @@ const PublicLayout = () => {
     return <Navigate to="/dashboard" replace />;
   }
 
+  const hideLayout = location.pathname === "/checkout-pago";
+
   return (
     <div>
-      <Header />
+      {!hideLayout && <Header />}
       <Outlet />
-      <Footer />
+      {!hideLayout && <Footer />}
     </div>
   );
 };

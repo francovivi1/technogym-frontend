@@ -1,8 +1,14 @@
 import React, { useState } from 'react';
 import customCss from './Membresia.module.css';
+import { useNavigate } from 'react-router-dom';
 
 const Membresia = () => {
   const [tipoPlan, setTipoPlan] = useState("mensual");
+  const navigate = useNavigate();
+
+  const handleChangue = () => {
+    navigate("/checkout-pago"); // redirige al home después de cerrar sesión
+  };
 
   const planes = [
     {
@@ -84,7 +90,7 @@ const Membresia = () => {
               ))}
             </ul>
 
-            <button className={customCss.botonEmpezar}>Empezar</button>
+            <button className={customCss.botonEmpezar} onClick={handleChangue}>Empezar</button>
             <p className={customCss.cancelar}>Cancelar ahora</p>
           </div>
         ))}

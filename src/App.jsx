@@ -13,6 +13,7 @@ import Nutricion from './Components/Dashboard/Nutricion';
 import RecetasDetail from './Components/RecetasDetail'
 import ForgotPassword from './Routes/ForgotPassword';
 import ResetPassword from './Routes/ResetPassword';
+import CheckoutForm from './Routes/CheckoutForm';
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
       <Route element={<PublicLayout />}>
         <Route path='/' element={<Home />} />
         <Route path='/planes' element={<Planes />} />
+        <Route path='/checkout-pago' element={<CheckoutForm />} />
         <Route path='/register' element={<Create />} />
         <Route path='/contact' element={<Contact />} />
         <Route path='/login' element={<Login />} />

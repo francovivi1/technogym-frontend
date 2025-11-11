@@ -1,0 +1,301 @@
+html, body { 
+  background-color: #04040C;
+}
+
+.checkoutContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+.titleH2 {
+  font-size: 3rem;
+  color: #FFFFFF;
+  font-family: "Urbanist", sans-serif;
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  color: #F1F1F3;
+  font-family: "Urbanist", sans-serif;
+  text-align: center;
+}
+
+.steps {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 2rem 0;
+  width: 80%;
+  max-width: 800px;
+  position: relative;
+}
+
+.stepWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+}
+
+.line {
+  position: absolute;
+  top: 18px;
+  left: 5%;
+  width: 100%;
+  height: 2px;
+  z-index: 0;
+  transform: translateX(50%);
+}
+
+.linePending {
+  background-color: #101520;
+}
+
+.lineCompleted {
+  background-color: #0056ff;
+}
+
+.numberWrapper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.number {
+  background-color: #040C13;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  line-height: 35px;
+  text-align: center;
+  font-weight: bold;
+  color: white;
+  font-family: "Urbanist", sans-serif;
+  transition: all 0.3s ease;
+}
+
+.completed .number {
+  background-color: #0056ff;
+}
+
+.active .number {
+  background-color: #0056ff;
+  color: white;
+  box-shadow: 0 0 10px #0056ff70;
+}
+
+.activeBlur {
+  position: absolute;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0056ff60 0%, transparent 70%);
+  filter: blur(8px);
+  z-index: -1;
+}
+
+.label {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  font-family: "Urbanist", sans-serif;
+  font-weight: 600;
+}
+
+.labelActive {
+  color: white;
+}
+
+.labelInactive {
+  color: #5B616E;
+}
+
+/* --- CONTENIDO --- */
+
+.planCard {
+  background: #0c13254f;
+  border-radius: 12px;
+  padding: 3rem;
+  margin-top: 1rem;
+  border: 2px solid #0f1830;
+  color: #FFFFFF;
+  text-align: start;
+}
+
+.planCard h4 {
+  font-family: "Urbanist", sans-serif;
+  font-size: 32px;
+  padding: 0;
+  margin: 0;
+  font-weight: 500;
+}
+
+.price {
+  font-size: 1.5rem;
+  margin: 1rem 0;
+  font-family: "Urbanist", sans-serif;
+}
+
+.stepContent ul {
+  margin-left: 0px;
+  padding-left: 0;
+}
+
+.stepContent ul li {
+  font-family: "Poppins", sans-serif;
+  list-style: none;
+}
+
+.spanLi {
+    color: #697793;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* --- BOTONES --- */
+
+.buttons {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+button {
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+button.continue {
+  background-color: #0056ff;
+  color: white;
+  font-size: 16px;
+  font-family: "Urbanist", sans-serif;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+.formGrid label {
+  display: block;
+  font-family: "Urbanist", sans-serif;
+  color: #f1f1f3;
+  font-size: 0.95rem;
+  margin-bottom: 5px;
+  margin-left: 0;
+}
+
+.formGrid input {
+  max-width: 400px;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: none;
+  background: #2e2f33;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 1.5rem;
+  font-family: "Urbanist", sans-serif;
+  color: #f1f1f3;
+  font-size: 0.9rem;
+}
+
+.labelTerms {
+    margin-left: 0;
+}
+
+.checkbox {
+    width: 20px;
+}
+
+.checkboxRow a {
+  color: #0056ff;
+  text-decoration: underline;
+}
+
+.backBtn {
+  background-color: #0a0f1c;
+  color: #fff;
+  border: 1px solid #0056ff;
+  transition: all 0.3s;
+}
+
+.backBtn:hover {
+  background-color: #0056ff;
+}
+
+.confirm {
+  background-color: #0056ff;
+  color: #fff;
+  font-family: "Urbanist", sans-serif;
+  font-weight: 600;
+  padding: 0.8rem 2rem;
+  border-radius: 10px;
+}
+
+.provLoc {
+    display: flex;
+    width: 100%;
+    gap: 20px;
+    max-width: 425px;
+}
+
+.numPiso {
+    display: flex;
+    width: 100%;
+    gap: 20px;
+    max-width: 425px;
+}
+
+.titlePago {
+    font-family: "Urbanist", sans-serif;
+  font-size: 32px;
+  padding: 0;
+  font-weight: 500;
+    margin-top: 40px;
+}
+
+.nombreCvv {
+    display: flex;
+    max-width: 425px;
+    gap: 20px;
+}
+
+.cvv {
+    width: 80px;
+}
+
+.mercadoPagoBtn {
+  background-color: #00b1ea;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: 0.3s ease;
+}
+.mercadoPagoBtn:hover {
+  background-color: #0090c7;
+}

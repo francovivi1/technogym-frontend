@@ -38,24 +38,61 @@ const CheckoutForm = () => {
     "Confirmación final",
   ];
 
-  const handleMercadoPago = async () => {
-  try {
-    const res = await fetch("http://localhost:3000/payments/create-preference", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form), // 👈 ahora mandamos todos los datos
-    });
+  // ⚠️ Ajustá estos valores reales según tu contexto
+  
+  const plan = { id: 1, nombre: "Pro" };
 
-    const data = await res.json();
-    if (data.init_point) {
-      window.location.href = data.init_point;
-    } else {
-      console.error("Respuesta inesperada:", data);
+  const handleMercadoPago = async () => {
+    const token = sessionStorage.getItem("token");
+  console.log("Token JWT usado para autorización:", token);
+    try {
+      // 1️⃣ Crear Contratación
+      console.log(token)
+      const resContr = await fetch(
+        `http://localhost:3000/contrataciones/contratar/${plan.id}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const contratacion = await resContr.json();
+
+      console.log(token)
+      // 2️⃣ Crear preferencia de pago
+      const res = await fetch(
+        "http://localhost:3000/payments/create",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            contratacionId: contratacion.id,
+            nombre: form.nombre,
+            email: form.email,
+            telefono: form.telefono,
+            codigoPostal: form.codigoPostal,
+            provincia: form.provincia,
+            localidad: form.localidad,
+          }),
+        }
+      );
+
+      const data = await res.json();
+      if (data.init_point) {
+        window.location.href = data.init_point;
+      } else {
+        console.error("Respuesta inesperada:", data);
+      }
+    } catch (error) {
+      console.error("Error al iniciar el pago:", error);
     }
-  } catch (error) {
-    console.error("Error al iniciar el pago:", error);
-  }
-};
+  };
 
   return (
     <div className={customCss.checkoutContainer}>
@@ -164,14 +201,10 @@ const CheckoutForm = () => {
               <div>
                 <label>Fecha de nacimiento</label>
                 <input
-                  type="number"
+                  type="date"
                   name="nacimiento"
                   value={form.nacimiento}
-                  onChange={(e) => {
-                    // limitar a 4 dígitos
-                    if (e.target.value.length <= 4) handleChange(e);
-                  }}
-                  placeholder="Ej: 2000"
+                  onChange={handleChange}
                 />
               </div>
             </form>
@@ -238,73 +271,75 @@ const CheckoutForm = () => {
               </div>
             </form>
 
-{/* 👉 MÉTODO DE PAGO */}
-    <h3 className={customCss.titlePago}>Forma de pago</h3>
-    <div className={customCss.metodoPago}>
-      <label>Elegí tu método de pago</label>
-      <select
-        value={metodoPago}
-        onChange={(e) => setMetodoPago(e.target.value)}
-        className={customCss.selectMetodo}
-      >
-        <option value="">Seleccionar...</option>
-        <option value="mercadoPago">Mercado Pago</option>
-        <option value="tarjeta">Tarjeta manual</option>
-      </select>
+            {/* 👉 MÉTODO DE PAGO */}
+            <h3 className={customCss.titlePago}>Forma de pago</h3>
+            <div className={customCss.metodoPago}>
+              <label>Elegí tu método de pago</label>
+              <select
+                value={metodoPago}
+                onChange={(e) => setMetodoPago(e.target.value)}
+                className={customCss.selectMetodo}
+              >
+                <option value="">Seleccionar...</option>
+                <option value="mercadoPago">Mercado Pago</option>
+                <option value="tarjeta">Tarjeta manual</option>
+              </select>
 
-      {metodoPago === "mercadoPago" && (
-        <button
-          type="button"
-          onClick={handleMercadoPago}
-          className={customCss.mercadoPagoBtn}
-        >
-          Pagar con Mercado Pago
-        </button>
-      )}
-    </div>
+              {metodoPago === "mercadoPago" && (
+                <button
+                  type="button"
+                  onClick={handleMercadoPago}
+                  className={customCss.mercadoPagoBtn}
+                >
+                  Pagar con Mercado Pago
+                </button>
+              )}
+            </div>
+
             {/* 👉 inputs de tarjeta (solo si elige "tarjeta") */}
-    {metodoPago === "tarjeta" && (
-      <form className={customCss.formGrid}>
-        <input
-          type="text"
-          name="numeroTarjeta"
-          value={form.numeroTarjeta}
-          onChange={handleChange}
-          placeholder="Número de tarjeta"
-        />
-        <input
-          type="text"
-          name="dni"
-          value={form.dni}
-          onChange={handleChange}
-          placeholder="DNI"
-        />
-        <div className={customCss.nombreCvv}>
-          <input
-            type="text"
-            name="nombreTitular"
-            value={form.nombreTitular}
-            onChange={handleChange}
-            placeholder="Nombre del titular"
-          />
-          <input
-            type="text"
-            name="cvv"
-            value={form.cvv}
-            onChange={handleChange}
-            placeholder="CVV"
-            className={customCss.cvv}
-          />
-        </div>
-        <input
-          type="text"
-          name="vencimiento"
-          value={form.vencimiento}
-          onChange={handleChange}
-          placeholder="Vencimiento (MM/AA)"
-        />
-      </form>
-    )}
+            {metodoPago === "tarjeta" && (
+              <form className={customCss.formGrid}>
+                <input
+                  type="text"
+                  name="numeroTarjeta"
+                  value={form.numeroTarjeta}
+                  onChange={handleChange}
+                  placeholder="Número de tarjeta"
+                />
+                <input
+                  type="text"
+                  name="dni"
+                  value={form.dni}
+                  onChange={handleChange}
+                  placeholder="DNI"
+                />
+                <div className={customCss.nombreCvv}>
+                  <input
+                    type="text"
+                    name="nombreTitular"
+                    value={form.nombreTitular}
+                    onChange={handleChange}
+                    placeholder="Nombre del titular"
+                  />
+                  <input
+                    type="text"
+                    name="cvv"
+                    value={form.cvv}
+                    onChange={handleChange}
+                    placeholder="CVV"
+                    className={customCss.cvv}
+                  />
+                </div>
+                <input
+                  type="text"
+                  name="vencimiento"
+                  value={form.vencimiento}
+                  onChange={handleChange}
+                  placeholder="Vencimiento (MM/AA)"
+                />
+              </form>
+            )}
+
             <div className={customCss.checkboxRow}>
               <input
                 type="checkbox"
@@ -312,7 +347,7 @@ const CheckoutForm = () => {
                 className={customCss.checkbox}
               />
               <label htmlFor="terms" className={customCss.labelTerms}>
-                Acepto los <a href="#">términos y condicions</a>
+                Acepto los <a href="#">términos y condiciones</a>
               </label>
             </div>
           </div>

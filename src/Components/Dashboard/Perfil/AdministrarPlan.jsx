@@ -1,10 +1,16 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import customCss from "./AdministrarPlan.module.css";
+import { useNavigate } from "react-router-dom";
 
 const AdministrarPlan = () => {
   const [info, setInfo] = useState(null);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    navigate("/planes"); 
+  }
 
   const cargarInfo = async () => {
     try {
@@ -73,7 +79,7 @@ const AdministrarPlan = () => {
             </p>
           </div>
 
-          <button className={customCss.btnAzul}>Únete a TcnGym</button>
+          <button className={customCss.btnAzul} onClick={handleClick}>Únete a TcnGym</button>
         </div>
       </div>
     );

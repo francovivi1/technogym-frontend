@@ -154,7 +154,7 @@ border: 1.5px solid red !important;
 .eyeButton {
   position: absolute;
   right: 10px;
-  top: 25%;
+  top: 5%;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -181,4 +181,5 @@ border: 1.5px solid red !important;
 .recordarLabel {
   font-family: "Poppins", sans-serif;
   font-weight: 400;
+  margin-left: 0px;
 }

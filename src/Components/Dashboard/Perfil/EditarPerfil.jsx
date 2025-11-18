@@ -54,7 +54,7 @@ const EditarPerfil = ({ usuario, onVolver, onUsuarioActualizado }) => {
 
   try {
     // Actualizar los datos básicos
-    await axios.patch(
+    await axios.put(
       "http://localhost:3000/users/me",
       {
         nombre: form.nombre,

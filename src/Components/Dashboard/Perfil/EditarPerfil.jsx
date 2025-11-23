@@ -2,6 +2,7 @@ import React, { useState, useContext } from "react";
 import axios from "axios";
 import customCss from "./EditarPerfil.module.css";
 import { AuthContext } from "../../../context/AuthContext";
+import Swal from "sweetalert2";
 
 const EditarPerfil = ({ usuario, onVolver, onUsuarioActualizado }) => {
   const { token } = useContext(AuthContext);
@@ -45,51 +46,93 @@ const EditarPerfil = ({ usuario, onVolver, onUsuarioActualizado }) => {
 
   // ACTUALIZAR PERFIL
   const handleSubmit = async (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  if (!form.genero) {
-    alert("Por favor seleccioná un género antes de guardar los cambios.");
-    return;
-  }
+    if (!form.genero) {
+      Swal.fire({
+        title: "Porfavor seleccione un genero antes de guardar los cambios",
+        icon: "error",
+        confirmButtonText: "Aceptar",
+        timer: 2000,
+        showConfirmButton: false,
+      });
+      return;
+    }
 
-  try {
-    // Actualizar los datos básicos
-    await axios.put(
-      "http://localhost:3000/users/me",
-      {
-        nombre: form.nombre,
-        apellido: form.apellido,
-        genero: form.genero,
-      },
-      {
+    try {
+      // Actualizar los datos básicos
+      await axios.put(
+        "http://localhost:3000/users/me",
+        {
+          nombre: form.nombre,
+          apellido: form.apellido,
+          genero: form.genero,
+        },
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
+
+      await handleAvatarUpload();
+
+      // Obtener usuario actualizado del backend
+      const resFinal = await axios.get("http://localhost:3000/users/me", {
         headers: { Authorization: `Bearer ${token}` },
-      }
-    );
+      });
 
-    await handleAvatarUpload();
+      // Actualizar el estado del usuario en el padre
+      if (onUsuarioActualizado) onUsuarioActualizado(resFinal.data);
 
-    // Obtener usuario actualizado del backend
-    const resFinal = await axios.get("http://localhost:3000/users/me", {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-
-    // Actualizar el estado del usuario en el padre
-    if (onUsuarioActualizado) onUsuarioActualizado(resFinal.data);
-
-    alert("Perfil actualizado correctamente");
-    onVolver();
-  } catch (err) {
-    console.error(err);
-    alert("Error al actualizar el perfil");
-  }
-};
+      Swal.fire({
+        title: "Perfil actualizado correctamente",
+        icon: "success",
+        confirmButtonText: "Aceptar",
+        timer: 1500,
+        showConfirmButton: false,
+      });
+      onVolver();
+    } catch (err) {
+      console.error(err);
+      Swal.fire({
+        title: "Error al actualizar el perfil",
+        icon: "Error",
+        confirmButtonText: "Aceptar",
+        timer: 1500,
+        showConfirmButton: false,
+      });
+    }
+  };
 
   // CAMBIAR CONTRASEÑA
   const handlePasswordSubmit = async (e) => {
   e.preventDefault();
 
+  const nueva = passwords.nueva;
+
+  const regex = /^[A-Z].{5,}$/;
+
+  if (!regex.test(nueva)) {
+    Swal.fire({
+      title: "La contraseña no es válida",
+      html: `
+        Debe cumplir:
+        <br>✔ Comenzar con una letra mayúscula
+        <br>✔ Tener al menos 6 caracteres
+      `,
+      icon: "error",
+      confirmButtonText: "Aceptar",
+    });
+    return;
+  }
+
   if (passwords.nueva !== passwords.repetir) {
-    alert("Las contraseñas no coinciden");
+    Swal.fire({
+      title: "Las contraseñas no coinciden",
+      icon: "error",
+      confirmButtonText: "Aceptar",
+      timer: 1500,
+      showConfirmButton: false,
+    });
     return;
   }
 
@@ -105,13 +148,23 @@ const EditarPerfil = ({ usuario, onVolver, onUsuarioActualizado }) => {
       }
     );
 
-    alert("Contraseña actualizada correctamente");
+    Swal.fire({
+      title: "Contraseña actualizada correctamente",
+      icon: "success",
+      confirmButtonText: "Aceptar",
+      timer: 1500,
+      showConfirmButton: false,
+    });
+
     setPasswords({ anterior: "", nueva: "", repetir: "" });
+
   } catch (err) {
     console.error(err);
-    alert(
-      err.response?.data?.message || "Error al actualizar la contraseña"
-    );
+    Swal.fire({
+      title: err.response?.data?.message || "Error al actualizar la contraseña",
+      icon: "error",
+      confirmButtonText: "Aceptar",
+    });
   }
 };
 

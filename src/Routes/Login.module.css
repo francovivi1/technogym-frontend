@@ -2,7 +2,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
+    min-height: 90vh;
     background-color: #090707;    
 }
 
@@ -11,7 +11,7 @@
     padding: 70px 100px 70px 100px;
     border-radius: 10px;
     width: 400px;
-    height: 500px;
+    height: 400px;
     text-align: center;
     box-shadow: 0 0 15px rgba(0,0,0,0.5);
 }

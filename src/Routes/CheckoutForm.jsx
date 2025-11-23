@@ -41,6 +41,23 @@ const CheckoutForm = () => {
     }
   }, [plan, navigate]);
 
+  useEffect(() => {
+  const token = sessionStorage.getItem("token");
+  if (!token) return;
+
+  fetch("http://localhost:3000/users/me", {
+    headers: { Authorization: `Bearer ${token}` }
+  })
+    .then(r => r.json())
+    .then(u => {
+      setForm(prev => ({
+        ...prev,
+        nombre: u.nombre,
+        email: u.email,
+      }));
+    });
+}, []);
+
   // Leer query param `result` que pone MercadoPago al volver
   useEffect(() => {
     const result = new URLSearchParams(location.search).get("result");
@@ -68,26 +85,36 @@ const CheckoutForm = () => {
 
   // Guardar datos del usuario (PUT /users/me) antes del pago
   const saveUserData = async (token) => {
-    try {
-      const res = await fetch("http://localhost:3000/users/me", {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(form),
-      });
+  try {
+    const res = await fetch("http://localhost:3000/users/me", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        telefono: form.telefono,
+        nacimiento: form.nacimiento,
+        codigoPostal: form.codigoPostal,
+        provincia: form.provincia,
+        localidad: form.localidad,
+        departamento: form.departamento,
+        calle: form.calle,
+        numero: form.numero,
+        piso: form.piso,
+      }),
+    });
 
-      if (!res.ok) {
-        const err = await res.text();
-        throw new Error(err || "Error guardando datos de usuario");
-      }
-
-      return await res.json(); // opcional: usuario actualizado
-    } catch (err) {
-      throw err;
+    if (!res.ok) {
+      const err = await res.text();
+      throw new Error(err || "Error guardando datos de usuario");
     }
-  };
+
+    return await res.json();
+  } catch (err) {
+    throw err;
+  }
+};
 
   // Flujo Mercado Pago: guardar usuario -> crear contratacion -> crear preferencia -> redirigir a init_point
   const handleMercadoPago = async () => {
@@ -293,7 +320,8 @@ const contratacion = await createContr.json();
                   type="text"
                   name="nombre"
                   value={form.nombre}
-                  onChange={handleChange}
+                  readOnly
+                  disabled
                 />
               </div>
               <div>
@@ -302,7 +330,8 @@ const contratacion = await createContr.json();
                   type="email"
                   name="email"
                   value={form.email}
-                  onChange={handleChange}
+                  readOnly
+                  disabled
                 />
               </div>
               <div>

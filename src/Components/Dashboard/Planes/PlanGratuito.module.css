@@ -1,0 +1,91 @@
+
+.container {
+  background-color: #090707;
+}
+
+.planContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  color: white;
+  font-family: "Urbanist", sans-serif;
+}
+
+.titulo {
+  font-size: 42px;
+  margin-bottom: 30px;
+  font-family: "Urbanist", sans-serif;
+  color: white;
+}
+
+.cardPlan {
+  background: #0e0e0f;
+  width: 90%;
+  max-width: 600px;
+  padding: 30px;
+  border-radius: 10px;
+  border: 1px solid #1d1d1d;
+  background-color: #0D0D0D;
+}
+
+.subtitulo {
+  text-align: center;
+  background: #050505;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 20px;
+  margin-bottom: 25px;
+  font-family: "Urbanist", sans-serif;
+}
+
+/* --- LISTA SCROLLEABLE --- */
+.lista-scroll {
+  max-height: 350px; /* 👉 altura del área scroll */
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+/* estilado del scrollbar */
+.lista-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.lista-scroll::-webkit-scrollbar-track {
+  background: #111;
+  border-radius: 10px;
+}
+.lista-scroll::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 10px;
+}
+
+/* --- ITEMS --- */
+.itemEjercicio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.num {
+  background: #0d152c;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.nombre {
+  flex: 1;
+  margin-left: 15px;
+  font-size: 18px;
+}
+
+.img-ej {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: white;
+}

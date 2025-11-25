@@ -5,9 +5,11 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import { Navigation } from 'swiper/modules';
+import { useNavigate } from "react-router-dom";
 
 const Rutinas = () => {
   const [rutinas, setRutinas] = useState([]);
+  const navigate = useNavigate(); 
 
   useEffect(() => {
     axios.get("http://localhost:3000/rutinas")
@@ -57,7 +59,9 @@ const Rutinas = () => {
               <h3>{rutina.nombre}</h3>
               <p>{rutina.duracion} min</p>
               <p>{rutina.nivel}</p>
-              <button>Ver rutina</button>
+              <button onClick={() => navigate(`/rutinas/${rutina.id}`)}>
+  Ver rutina
+</button>
             </div>
           </SwiperSlide>
         ))}

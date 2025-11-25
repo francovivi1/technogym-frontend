@@ -50,6 +50,7 @@ const CheckoutForm = () => {
       console.log(token)
       const resContr = await fetch(
         `http://localhost:3000/contrataciones/contratar/${plan.id}`,
+        
         {
           method: "POST",
           headers: {

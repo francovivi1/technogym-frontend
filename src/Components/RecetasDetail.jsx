@@ -6,25 +6,10 @@ import customCss from "./RecetasDetail.module.css";
 const RecetasDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const location = useLocation();
 
   const [receta, setReceta] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
-  // Guardar ultima vista
-  useEffect(() => {
-    const fromView =
-      location.state?.fromView || localStorage.getItem("lastView") || "rutinas";
-    localStorage.setItem("lastView", fromView);
-  }, [location.state]);
-
-  // Volver al dashboard
-const handleVolver = () => {
-  const fromView = location.state?.fromView || localStorage.getItem("lastView") || "nutricion";
-  localStorage.setItem("lastView", fromView);
-  navigate("/dashboard");
-};
 
   // Traer receta
   useEffect(() => {
@@ -43,6 +28,10 @@ const handleVolver = () => {
     fetchReceta();
   }, [id]);
 
+  const volver = () => {
+    navigate("/dashboard"); 
+  };
+
   if (loading) return <p>Cargando...</p>;
   if (error) return <p>{error}</p>;
   if (!receta) return <p>No se encontró la receta</p>;
@@ -57,7 +46,7 @@ const handleVolver = () => {
 
   return (
     <div className={customCss.detalle}>
-      <button className={customCss.volver} onClick={handleVolver}>
+      <button className={customCss.volver} onClick={volver}>
         ← Volver
       </button>
 

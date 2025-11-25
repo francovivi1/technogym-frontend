@@ -150,8 +150,8 @@ if (!response.ok) {
           ¿No tenés cuenta? <a href="/register">Registrate</a>
         </p>
 
-        <div className={customCss.separator}> <span></span> o continua con <span></span>
-         </div> <button className={customCss.googleBtn}> <img src="./g-logo.png" alt="google" /> with Google </button>
+        {/* <div className={customCss.separator}> <span></span> o continua con <span></span>
+         </div> <button className={customCss.googleBtn}> <img src="./g-logo.png" alt="google" /> with Google </button> */}
       </form>
     </div>
   );

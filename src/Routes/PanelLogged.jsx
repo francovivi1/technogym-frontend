@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import customCss from "./PanelLogged.module.css";
 import Rutinas from "../Components/Dashboard/Rutinas";
@@ -11,14 +11,24 @@ import Perfil from "../Components/Dashboard/Perfil";
 import Social from "../Components/Dashboard/Social";
 
 const PanelLogged = () => {
+  const navigate = useNavigate();
+  const { token, logout } = useContext(AuthContext);
+
   const [view, setView] = useState("rutinas");
   const [showPopup, setShowPopup] = useState(false);
   const [user, setUser] = useState(null);
-  const location = useLocation();
-  const navigate = useNavigate();
 
-  const { token, logout } = useContext(AuthContext);
+  // 👉 Cargar última vista guardada al iniciar
+  useEffect(() => {
+    const saved = localStorage.getItem("lastView");
+    if (saved) {
+      setView(saved);
+    } else {
+      localStorage.setItem("lastView", "rutinas");
+    }
+  }, []);
 
+  // 👉 Cargar perfil del usuario
   useEffect(() => {
     if (!token) {
       navigate("/login", { replace: true });
@@ -37,11 +47,7 @@ const PanelLogged = () => {
       });
   }, [token]);
 
-  useEffect(() => {
-    const lastView = location.state?.activeView || localStorage.getItem("lastView");
-    if (lastView) setView(lastView);
-  }, [location.state]);
-
+  // 👉 Cuando el usuario cambia de vista, guardarla
   const handleViewChange = (newView) => {
     setView(newView);
     localStorage.setItem("lastView", newView);
@@ -49,7 +55,8 @@ const PanelLogged = () => {
 
   if (!user) return <p>Cargando perfil...</p>;
 
-  const getIconSrc = (base, isActive) => `./icon-${base}-${isActive ? "white" : "black"}.png`;
+  const getIconSrc = (base, isActive) =>
+    `./icon-${base}-${isActive ? "white" : "black"}.png`;
 
   const sideBarItems = [
     { id: "rutinas", label: "Rutinas", icon: "rutinas" },
@@ -57,7 +64,6 @@ const PanelLogged = () => {
     { id: "calculadora", label: "Calc. Nutricional", icon: "calculadora" },
     { id: "calculadoraCorp", label: "Calc. Corporal", icon: "calculadora" },
     { id: "perfil", label: "Perfil", icon: "perfil" },
-    { id: "social", label: "Social", icon: "social" },
   ];
 
   return (
@@ -76,10 +82,15 @@ const PanelLogged = () => {
         {sideBarItems.map((item) => (
           <button
             key={item.id}
-            className={`${customCss.sidebarBtn} ${view === item.id ? customCss.active : ""}`}
+            className={`${customCss.sidebarBtn} ${
+              view === item.id ? customCss.active : ""
+            }`}
             onClick={() => handleViewChange(item.id)}
           >
-            <img src={getIconSrc(item.icon, view === item.id)} alt={`icono-${item.label}`} />
+            <img
+              src={getIconSrc(item.icon, view === item.id)}
+              alt={`icono-${item.label}`}
+            />
             <p>{item.label}</p>
           </button>
         ))}
@@ -87,12 +98,19 @@ const PanelLogged = () => {
         <div className={customCss.userSection}>
           <img src={user.fotoPerfil} alt="usuario" />
           <div className={customCss.userContainer}>
-            <p className={customCss.userName}>{user.nombre} {user.apellido}</p>
+            <p className={customCss.userName}>
+              {user.nombre} {user.apellido}
+            </p>
             <p className={customCss.userPlan}>
               {user.contrataciones?.[0]?.plan?.nombre || "Plan Gratuito"}
             </p>
           </div>
-          <button className={customCss.dotsBtn} onClick={() => setShowPopup(!showPopup)}>⋯</button>
+          <button
+            className={customCss.dotsBtn}
+            onClick={() => setShowPopup(!showPopup)}
+          >
+            ⋯
+          </button>
           {showPopup && (
             <div className={customCss.popupMenu}>
               <p onClick={logout}>Cerrar sesión</p>
@@ -108,7 +126,6 @@ const PanelLogged = () => {
         {view === "calculadora" && <CalculadoraAlimentos />}
         {view === "calculadoraCorp" && <CalculadoraCorporal />}
         {view === "perfil" && <Perfil user={user} setUser={setUser} />}
-        {view === "social" && <Social />}
       </div>
     </div>
   );

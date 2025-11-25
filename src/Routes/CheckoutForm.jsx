@@ -1,9 +1,16 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import customCss from "./CheckoutForm.module.css";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const CheckoutForm = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [step, setStep] = useState(1);
-  const [metodoPago, setMetodoPago] = useState("");
+  const [metodoPago, setMetodoPago] = useState("mercadoPago"); // solo queda MP
+  const [paymentResult, setPaymentResult] = useState(null); // 'success' | 'error' | null
+  const [paymentInfo, setPaymentInfo] = useState(null); // info opcional retornada
+  const [saving, setSaving] = useState(false);
+
   const [form, setForm] = useState({
     nombre: "",
     email: "",
@@ -16,12 +23,57 @@ const CheckoutForm = () => {
     calle: "",
     numero: "",
     piso: "",
-    numeroTarjeta: "",
-    dni: "",
-    nombreTitular: "",
-    cvv: "",
-    vencimiento: "",
   });
+
+  const steps = [
+    "Confirmar plan",
+    "Datos personales",
+    "Método de pago",
+    "Confirmación final",
+  ];
+
+  const plan = location.state?.plan;
+
+  // Si entran directo sin plan, devuelvo a membresia
+  useEffect(() => {
+    if (!plan) {
+      navigate("/membresia");
+    }
+  }, [plan, navigate]);
+
+  useEffect(() => {
+  const token = sessionStorage.getItem("token");
+  if (!token) return;
+
+  fetch("http://localhost:3000/users/me", {
+    headers: { Authorization: `Bearer ${token}` }
+  })
+    .then(r => r.json())
+    .then(u => {
+      setForm(prev => ({
+        ...prev,
+        nombre: u.nombre,
+        email: u.email,
+      }));
+    });
+}, []);
+
+  // Leer query param `result` que pone MercadoPago al volver
+  useEffect(() => {
+    const result = new URLSearchParams(location.search).get("result");
+    const pref = new URLSearchParams(location.search).get("preference_id") || null;
+    const payment_id = new URLSearchParams(location.search).get("payment_id") || null;
+
+    if (result) {
+      // ir al step 4 y mostrar resultado
+      setPaymentResult(result); // 'success' o 'error'
+      setPaymentInfo({ preference_id: pref, payment_id });
+      setStep(4);
+    }
+  }, [location.search]);
+
+  // fecha max = hoy para evitar futuras
+  const todayStr = new Date().toISOString().split("T")[0];
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -31,21 +83,58 @@ const CheckoutForm = () => {
   const nextStep = () => setStep((prev) => Math.min(prev + 1, 4));
   const prevStep = () => setStep((prev) => Math.max(prev - 1, 1));
 
-  const steps = [
-    "Confirmar plan",
-    "Datos personales",
-    "Método de pago",
-    "Confirmación final",
-  ];
+  // Guardar datos del usuario (PUT /users/me) antes del pago
+  const saveUserData = async (token) => {
+  try {
+    const res = await fetch("http://localhost:3000/users/me", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        telefono: form.telefono,
+        nacimiento: form.nacimiento,
+        codigoPostal: form.codigoPostal,
+        provincia: form.provincia,
+        localidad: form.localidad,
+        departamento: form.departamento,
+        calle: form.calle,
+        numero: form.numero,
+        piso: form.piso,
+      }),
+    });
 
-  // ⚠️ Ajustá estos valores reales según tu contexto
-  
-  const plan = { id: 1, nombre: "Pro" };
+    if (!res.ok) {
+      const err = await res.text();
+      throw new Error(err || "Error guardando datos de usuario");
+    }
 
+    return await res.json();
+  } catch (err) {
+    throw err;
+  }
+};
+
+  // Flujo Mercado Pago: guardar usuario -> crear contratacion -> crear preferencia -> redirigir a init_point
   const handleMercadoPago = async () => {
+    if (!plan) {
+      console.error("No plan provided");
+      navigate("/membresia");
+      return;
+    }
+
     const token = sessionStorage.getItem("token");
-  console.log("Token JWT usado para autorización:", token);
+    if (!token) {
+      // si no está logueado
+      navigate("/login");
+      return;
+    }
+
+    setSaving(true);
+
     try {
+<<<<<<< HEAD
       // 1️⃣ Crear Contratación
       console.log(token)
       const resContr = await fetch(
@@ -59,46 +148,110 @@ const CheckoutForm = () => {
           },
         }
       );
+=======
+      // 1) Guardar datos del usuario (opción A)
+      await saveUserData(token);
+>>>>>>> 5a1c44637e6617cb8c4c8fc4c6b8c606b73ff820
 
-      const contratacion = await resContr.json();
+      // 2) Crear contratacion
+      const createContr = await fetch(
+  `http://localhost:3000/contrataciones/contratar/${plan.id}`,
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  }
+);
 
-      console.log(token)
-      // 2️⃣ Crear preferencia de pago
+if (!createContr.ok) throw new Error("Error creando contratación");
+
+const contratacion = await createContr.json();
+
+      // 3) Crear preferencia de pago en backend
+      // Le enviamos success/failure/pending que apunten a este frontend con ?result=...
+      const origin = window.location.origin;
+      const successUrl = `${origin}/checkout-pago?result=success`;
+      const failureUrl = `${origin}/checkout-pago?result=error`;
+      const pendingUrl = `${origin}/checkout-pago?result=pending`;
+
       const res = await fetch(
-        "http://localhost:3000/payments/create",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            contratacionId: contratacion.id,
-            nombre: form.nombre,
-            email: form.email,
-            telefono: form.telefono,
-            codigoPostal: form.codigoPostal,
-            provincia: form.provincia,
-            localidad: form.localidad,
-          }),
-        }
-      );
+  `http://localhost:3000/contrataciones/${contratacion.id}/contratar`,
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      nombre: form.nombre,
+      email: form.email,
+      telefono: form.telefono,
+      provincia: form.provincia,
+      localidad: form.localidad,
+      nacimiento: form.nacimiento,
+      codigoPostal: form.codigoPostal,
+      calle: form.calle,
+      numero: form.numero,
+      piso: form.piso,
+      departamento: form.departamento,
+
+      backUrls: {
+        success: successUrl,
+        failure: failureUrl,
+        pending: pendingUrl,
+      }
+    }),
+  }
+);
+
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error(txt || "Error creando preferencia de pago");
+      }
 
       const data = await res.json();
+
+      // backend debe devolver init_point
       if (data.init_point) {
+        // redirigir a MercadoPago
         window.location.href = data.init_point;
       } else {
-        console.error("Respuesta inesperada:", data);
+        // si backend devuelve directamente preference id / url en otra propiedad
+        if (data.redirectUrl) {
+          window.location.href = data.redirectUrl;
+        } else {
+          throw new Error("Respuesta inesperada del servidor de pagos");
+        }
       }
     } catch (error) {
       console.error("Error al iniciar el pago:", error);
+      // mostrar step 4 con error
+      setPaymentResult("error");
+      setStep(4);
+    } finally {
+      setSaving(false);
     }
+  };
+
+  // Reintentar: volver al step 3
+  const handleRetry = () => {
+    setPaymentResult(null);
+    setPaymentInfo(null);
+    setStep(3);
+    // limpiar query string para evitar que vuelva a detectarlo
+    const url = new URL(window.location.href);
+    url.searchParams.delete("result");
+    url.searchParams.delete("payment_id");
+    url.searchParams.delete("preference_id");
+    window.history.replaceState({}, "", url.toString());
   };
 
   return (
     <div className={customCss.checkoutContainer}>
       <h2 className={customCss.titleH2}>
-        Finalizá tu suscripción al plan <br /> Pro
+        Finalizá tu suscripción al plan <br /> {plan?.nombre ?? "Pro"}
       </h2>
       <p className={customCss.subtitle}>
         Completá los datos para procesar el pago.
@@ -150,34 +303,41 @@ const CheckoutForm = () => {
 
       {/* --- CONTENIDO SEGÚN PASO --- */}
       <div className={customCss.stepContent}>
-        {step === 1 && (
+        {/* STEP 1: Confirmar plan */}
+        {step === 1 && plan && (
           <div className={customCss.planCard}>
-            <h4>Pro</h4>
-            <p className={customCss.price}>$35.000 / Mes</p>
+            <h4>{plan.nombre}</h4>
+            <p className={customCss.price}>${plan.precio} {plan.periodo ? `/ ${plan.periodo}` : "/ Mes"}</p>
+
             <ul>
-              <li>
-                <span className={customCss.spanLi}>✓</span> Mejorá tu vida con
-                guía + nutrición personalizada
-              </li>
-              <li>
-                <span className={customCss.spanLi}>✓</span> Acceso completo a
-                rutinas personalizadas
-              </li>
+              {plan.descripcion ? (
+                plan.descripcion.split("\n").map((line, index) => (
+                  <li key={index}>
+                    <span className={customCss.spanLi}>✓</span> {line}
+                  </li>
+                ))
+              ) : (
+                <li>
+                  <span className={customCss.spanLi}>✓</span> Suscripción al plan {plan.nombre}
+                </li>
+              )}
             </ul>
           </div>
         )}
 
+        {/* STEP 2: Datos personales */}
         {step === 2 && (
           <div className={customCss.planCard}>
             <h4>Datos personales</h4>
-            <form className={customCss.formGrid}>
+            <form className={customCss.formGrid} onSubmit={(e) => e.preventDefault()}>
               <div>
                 <label>Nombre completo</label>
                 <input
                   type="text"
                   name="nombre"
                   value={form.nombre}
-                  onChange={handleChange}
+                  readOnly
+                  disabled
                 />
               </div>
               <div>
@@ -186,7 +346,8 @@ const CheckoutForm = () => {
                   type="email"
                   name="email"
                   value={form.email}
-                  onChange={handleChange}
+                  readOnly
+                  disabled
                 />
               </div>
               <div>
@@ -206,16 +367,19 @@ const CheckoutForm = () => {
                   name="nacimiento"
                   value={form.nacimiento}
                   onChange={handleChange}
+                  min="1900-01-01"
+                  max={todayStr}
                 />
               </div>
             </form>
           </div>
         )}
 
+        {/* STEP 3: Dirección + Método de pago (solo Mercado Pago) */}
         {step === 3 && (
           <div className={customCss.planCard}>
             <h4>Dirección de cobro</h4>
-            <form className={customCss.formGrid}>
+            <form className={customCss.formGrid} onSubmit={(e) => e.preventDefault()}>
               <input
                 type="text"
                 name="codigoPostal"
@@ -272,74 +436,18 @@ const CheckoutForm = () => {
               </div>
             </form>
 
-            {/* 👉 MÉTODO DE PAGO */}
             <h3 className={customCss.titlePago}>Forma de pago</h3>
             <div className={customCss.metodoPago}>
-              <label>Elegí tu método de pago</label>
-              <select
-                value={metodoPago}
-                onChange={(e) => setMetodoPago(e.target.value)}
-                className={customCss.selectMetodo}
+              <label>Mercado Pago</label>
+              <button
+                type="button"
+                onClick={handleMercadoPago}
+                className={customCss.mercadoPagoBtn}
+                disabled={saving}
               >
-                <option value="">Seleccionar...</option>
-                <option value="mercadoPago">Mercado Pago</option>
-                <option value="tarjeta">Tarjeta manual</option>
-              </select>
-
-              {metodoPago === "mercadoPago" && (
-                <button
-                  type="button"
-                  onClick={handleMercadoPago}
-                  className={customCss.mercadoPagoBtn}
-                >
-                  Pagar con Mercado Pago
-                </button>
-              )}
+                {saving ? "Iniciando pago..." : "Pagar con Mercado Pago"}
+              </button>
             </div>
-
-            {/* 👉 inputs de tarjeta (solo si elige "tarjeta") */}
-            {metodoPago === "tarjeta" && (
-              <form className={customCss.formGrid}>
-                <input
-                  type="text"
-                  name="numeroTarjeta"
-                  value={form.numeroTarjeta}
-                  onChange={handleChange}
-                  placeholder="Número de tarjeta"
-                />
-                <input
-                  type="text"
-                  name="dni"
-                  value={form.dni}
-                  onChange={handleChange}
-                  placeholder="DNI"
-                />
-                <div className={customCss.nombreCvv}>
-                  <input
-                    type="text"
-                    name="nombreTitular"
-                    value={form.nombreTitular}
-                    onChange={handleChange}
-                    placeholder="Nombre del titular"
-                  />
-                  <input
-                    type="text"
-                    name="cvv"
-                    value={form.cvv}
-                    onChange={handleChange}
-                    placeholder="CVV"
-                    className={customCss.cvv}
-                  />
-                </div>
-                <input
-                  type="text"
-                  name="vencimiento"
-                  value={form.vencimiento}
-                  onChange={handleChange}
-                  placeholder="Vencimiento (MM/AA)"
-                />
-              </form>
-            )}
 
             <div className={customCss.checkboxRow}>
               <input
@@ -354,29 +462,60 @@ const CheckoutForm = () => {
           </div>
         )}
 
+        {/* STEP 4: Confirmación final */}
         {step === 4 && (
           <div className={customCss.planCard}>
-            <h4>Confirmación final</h4>
-            <p>
-              Revisá tus datos y confirmá tu suscripción al plan <b>Pro</b>.
-            </p>
+            {paymentResult === "success" ? (
+              <>
+                <h4>¡Pago exitoso!</h4>
+                <p>Tu suscripción al plan <strong>{plan?.nombre}</strong> fue aprobada.</p>
+
+                {paymentInfo?.preference_id && (
+                  <p>Código de preferencia: <strong>{paymentInfo.preference_id}</strong></p>
+                )}
+                {paymentInfo?.payment_id && (
+                  <p>ID de pago: <strong>{paymentInfo.payment_id}</strong></p>
+                )}
+
+                <div style={{ marginTop: 16 }}>
+                  <button
+                    className={customCss.continue}
+                    onClick={() => navigate("/dashboard")}
+                  >
+                    Ir al panel
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <h4>El pago no pudo completarse</h4>
+                <p>Hubo un problema procesando el pago. Podés intentar nuevamente.</p>
+
+                <div style={{ marginTop: 16, display: "flex", gap: 12 }}>
+                  <button className={customCss.backBtn} onClick={handleRetry}>
+                    ← Volver y reintentar
+                  </button>
+                  <button className={customCss.continue} onClick={() => navigate("/membresia")}>
+                    Volver a planes
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         )}
       </div>
 
       {/* --- BOTONES --- */}
       <div className={customCss.buttons}>
-        {step > 1 && (
+        {step > 1 && step < 4 && (
           <button onClick={prevStep} className={customCss.backBtn}>
             ← Atrás
           </button>
         )}
-        {step < 4 ? (
+        {step < 3 && (
           <button onClick={nextStep} className={customCss.continue}>
             Continuar →
           </button>
-        ) : (
-          <button className={customCss.confirm}>Finalizar compra</button>
         )}
       </div>
     </div>

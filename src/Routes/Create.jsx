@@ -97,7 +97,10 @@ const Create = () => {
       if (!response.ok) throw new Error("Error al registrar el usuario");
 
       const data = await response.json();
-      console.log("Usuario registrado:", data);
+
+      // 🔥 Limpia cualquier sesión vieja antes de seguir
+      localStorage.clear();
+      sessionStorage.clear();
 
       Swal.fire({
         title: "Usuario registrado con éxito",
@@ -105,6 +108,8 @@ const Create = () => {
         confirmButtonText: "Aceptar",
       });
 
+      localStorage.clear();
+      sessionStorage.clear();
       navigate("/login");
 
       // limpiar formulario

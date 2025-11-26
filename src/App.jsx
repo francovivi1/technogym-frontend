@@ -14,6 +14,8 @@ import RecetasDetail from './Components/RecetasDetail'
 import ForgotPassword from './Routes/ForgotPassword';
 import ResetPassword from './Routes/ResetPassword';
 import CheckoutForm from './Routes/CheckoutForm';
+import PlanGratuito from './Components/Dashboard/Planes/PlanGratuito';
+
 
 function App() {
   return (
@@ -28,6 +30,8 @@ function App() {
         <Route path='/admin' element={<PanelAdmin />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
+        
+
       </Route>
 
       {/* Rutas privadas */}

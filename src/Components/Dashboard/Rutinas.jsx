@@ -1,17 +1,14 @@
-import React, { useEffect, useState } from "react";
-import customCss from "./Rutinas.module.css";
-import axios from "axios";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/navigation";
-import { Navigation } from "swiper/modules";
-import Select from "react-select";
+import React, { useEffect, useState } from 'react';
+import customCss from './Rutinas.module.css';
+import axios from 'axios';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import { Navigation } from 'swiper/modules';
+import { useNavigate } from "react-router-dom";
 
 const Rutinas = () => {
   const [rutinas, setRutinas] = useState([]);
-  const [busqueda, setBusqueda] = useState("");
-  const [filtroDuracion, setFiltroDuracion] = useState("Todas");
-  const [filtroNivel, setFiltroNivel] = useState("Todas");
 
   const [verTodoMobile, setVerTodoMobile] = useState(false);
 
@@ -146,15 +143,20 @@ const Rutinas = () => {
       {/* ---- DESKTOP: GRID COMPLETO ---- */}
       <div className={customCss.desktopGrid}>
         {rutinasFiltradas.map((rutina) => (
-          <a href={`/rutinas/${rutina.id}`} className={customCss.cardLink}>
-            <div className={customCss.card} key={rutina.id}>
-              <img src={`http://localhost:3000${rutina.imagen}`} alt="" />
-                <div className={customCss.cardOverlay}>
-                  <h3>{rutina.nombre}</h3>
-                  <p>{rutina.duracion} min • {rutina.nivel}</p>
-                </div>
+          <SwiperSlide key={rutina.id}>
+            <div className={customCss.card}>
+              <img
+                src={`http://localhost:3000${rutina.imagen}`}
+                alt={rutina.nombre}
+              />
+              <h3>{rutina.nombre}</h3>
+              <p>{rutina.duracion} min</p>
+              <p>{rutina.nivel}</p>
+              <button onClick={() => navigate(`/rutinas/${rutina.id}`)}>
+  Ver rutina
+</button>
             </div>
-          </a>
+          </SwiperSlide>
         ))}
       </div>
     </div>

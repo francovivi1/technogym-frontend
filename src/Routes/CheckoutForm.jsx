@@ -134,8 +134,19 @@ const CheckoutForm = () => {
     setSaving(true);
 
     try {
-      // 1) Guardar datos del usuario (opción A)
-      await saveUserData(token);
+      // 1️⃣ Crear Contratación
+      console.log(token)
+      const resContr = await fetch(
+        `http://localhost:3000/contrataciones/contratar/${plan.id}`,
+        
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
       // 2) Crear contratacion
       const createContr = await fetch(

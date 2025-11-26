@@ -134,7 +134,7 @@ const CheckoutForm = () => {
     setSaving(true);
 
     try {
-<<<<<<< HEAD
+
       // 1️⃣ Crear Contratación
       console.log(token)
       const resContr = await fetch(
@@ -148,10 +148,10 @@ const CheckoutForm = () => {
           },
         }
       );
-=======
+
       // 1) Guardar datos del usuario (opción A)
       await saveUserData(token);
->>>>>>> 5a1c44637e6617cb8c4c8fc4c6b8c606b73ff820
+
 
       // 2) Crear contratacion
       const createContr = await fetch(

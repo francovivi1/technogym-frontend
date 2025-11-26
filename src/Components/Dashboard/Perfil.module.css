@@ -10,7 +10,7 @@
   padding: 10px 16px;
   cursor: pointer;
   font-size: 22px;
-  color: #333;
+  color: var(--text-soft);          /* antes: #333 */
   border-bottom: 2px solid transparent;
   transition: 0.3s;
   font-family: "Urbanist", sans-serif;
@@ -18,12 +18,11 @@
 }
 
 .tab:hover {
-  color: #007bff;
+  color: var(--primary);
 }
 
 .active {
-  color: #007bff;
-
+  color: var(--primary);
 }
 
 .content {

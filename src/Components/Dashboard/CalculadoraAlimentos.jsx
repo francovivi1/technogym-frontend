@@ -65,6 +65,20 @@ const CalculadoraAlimentos = () => {
       )
     : null;
 
+    const selectStyles = {
+    control: (base) => ({
+      ...base,
+      padding: "2px",
+      borderRadius: "6px",
+      borderColor: "#dee2e6",
+      boxShadow: "none",
+      fontSize: "0.95rem",
+      fontWeight: 500,
+      ":hover": { borderColor: "#000" },
+    }),
+    menu: (base) => ({ ...base, fontSize: "0.95rem", color: "black" }),
+  };
+
   return (
     <div className={customCss.wrapper}>
       <div className={customCss.card}>
@@ -75,6 +89,7 @@ const CalculadoraAlimentos = () => {
           <div className={customCss.inputRow}>
             <div className={customCss.selectContainer}>
               <Select
+              styles={selectStyles}
                 options={ingredientesDisponibles}
                 value={
                   ingrediente
@@ -100,15 +115,26 @@ const CalculadoraAlimentos = () => {
               onChange={(e) => setCantidad(e.target.value)}
               className={customCss.inputCantidad}
             />
-            <select
-              value={unidad}
-              onChange={(e) => setUnidad(e.target.value)}
-              className={customCss.selectUnidad}
-            >
-              <option value="g">gramos (g)</option>
-              <option value="ml">mililitros (ml)</option>
-              <option value="u">unidad (u)</option>
-            </select>
+            <Select
+            styles={selectStyles}
+  value={{
+    value: unidad,
+    label:
+      unidad === "g"
+        ? "gramos (g)"
+        : unidad === "ml"
+        ? "mililitros (ml)"
+        : "unidad (u)",
+  }}
+  onChange={(opt) => setUnidad(opt.value)}
+  options={[
+    { value: "g", label: "gramos (g)" },
+    { value: "ml", label: "mililitros (ml)" },
+    { value: "u", label: "unidad (u)" },
+  ]}
+  classNamePrefix="unidad"
+  className={customCss.selectUnidad}
+/>
           </div>
 
           <button onClick={agregarIngrediente} className={customCss.btnAgregar}>

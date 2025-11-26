@@ -1,30 +1,30 @@
 import React, { useState } from "react";
 import axios from "axios";
+import Select from "react-select";
 import customCss from "./calculadoraCorporal.module.css";
 
 const CalculadoraCorporal = () => {
   const [form, setForm] = useState({
     sexo: "",
-    edad: "0",
-    pesoKg: "0",
-    pesoGr: "0",
-    altura: "0",
+    edad: null,
+    pesoKg: null,
+    pesoGr: null,
+    altura: null,
     actividad: "",
     objetivo: "",
   });
+
   const [resultado, setResultado] = useState(null);
   const [error, setError] = useState("");
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm({ ...form, [name]: value });
+  const handleSelectChange = (name, option) => {
+    setForm({ ...form, [name]: option ? option.value : "" });
   };
 
   const calcular = async () => {
     setError("");
 
-    const pesoTotal =
-      parseFloat(form.pesoKg || 0) + parseFloat(form.pesoGr || 0) / 1000;
+    const pesoTotal = parseFloat(form.pesoKg || 0) + parseFloat(form.pesoGr || 0) / 1000;
 
     try {
       const res = await axios.post("http://localhost:3000/calculadora/corporal", {
@@ -44,138 +44,111 @@ const CalculadoraCorporal = () => {
     }
   };
 
-  const edades = Array.from({ length: 66 }, (_, i) => i + 15);
-  const pesosKg = Array.from({ length: 111 }, (_, i) => i + 40);
-  const pesosGr = [0, 100, 200, 300, 400, 500, 600, 700, 800, 900];
-  const alturas = Array.from({ length: 71 }, (_, i) => i + 140);
+  const edades = Array.from({ length: 66 }, (_, i) => ({ value: i + 15, label: `${i + 15} años` }));
+  const pesosKg = Array.from({ length: 111 }, (_, i) => ({ value: i + 40, label: `${i + 40} kg` }));
+  const pesosGr = [0,100,200,300,400,500,600,700,800,900].map((g) => ({ value: g, label: `${g} g` }));
+  const alturas = Array.from({ length: 71 }, (_, i) => ({ value: i + 140, label: `${i + 140} cm` }));
+
+  const selectStyles = {
+    control: (base) => ({
+      ...base,
+      padding: "2px",
+      borderRadius: "6px",
+      borderColor: "#dee2e6",
+      boxShadow: "none",
+      fontSize: "0.95rem",
+      fontWeight: 500,
+      ":hover": { borderColor: "#000" },
+    }),
+    menu: (base) => ({ ...base, fontSize: "0.95rem", color: "black" }),
+  };
 
   return (
     <div className={customCss.wrapper}>
-      {/* Formulario siempre a la izquierda */}
       <div className={customCss.card}>
         <h2 className={customCss.titulo}>Calculadora Corporal</h2>
-
         <div className={customCss.formContainer}>
+
           <label className={customCss.label}>Sexo</label>
-          <select
-            name="sexo"
-            value={form.sexo}
-            onChange={handleChange}
-            className={customCss.select}
-          >
-            <option value="">Seleccionar...</option>
-            <option value="M">Masculino</option>
-            <option value="F">Femenino</option>
-          </select>
+          <Select
+            styles={selectStyles}
+            options={[
+              { value: "M", label: "Masculino" },
+              { value: "F", label: "Femenino" },
+            ]}
+            placeholder="Seleccionar..."
+            onChange={(opt) => handleSelectChange("sexo", opt)}
+          />
 
           <label className={customCss.label}>Peso</label>
           <div className={customCss.pesoContainer}>
-            <select
-              name="pesoKg"
-              value={form.pesoKg}
-              onChange={handleChange}
-              className={customCss.select}
-            >
-              <option value="">Kg</option>
-              {pesosKg.map((peso) => (
-                <option key={peso} value={peso}>
-                  {peso} kg
-                </option>
-              ))}
-            </select>
-
-            <select
-              name="pesoGr"
-              value={form.pesoGr}
-              onChange={handleChange}
-              className={customCss.select}
-            >
-              <option value="">Gr</option>
-              {pesosGr.map((gramo) => (
-                <option key={gramo} value={gramo}>
-                  {gramo} g
-                </option>
-              ))}
-            </select>
+            <Select
+              styles={selectStyles}
+              options={pesosKg}
+              placeholder="Kg"
+              onChange={(opt) => handleSelectChange("pesoKg", opt)}
+            />
+            <Select
+              styles={selectStyles}
+              options={pesosGr}
+              placeholder="Gr"
+              onChange={(opt) => handleSelectChange("pesoGr", opt)}
+            />
           </div>
 
           <label className={customCss.label}>Edad</label>
-          <select
-            name="edad"
-            value={form.edad}
-            onChange={handleChange}
-            className={customCss.select}
-          >
-            <option value="0">Seleccionar...</option>
-            {edades.map((edad) => (
-              <option key={edad} value={edad}>
-                {edad} años
-              </option>
-            ))}
-          </select>
+          <Select
+            styles={selectStyles}
+            options={edades}
+            placeholder="Seleccionar..."
+            onChange={(opt) => handleSelectChange("edad", opt)}
+          />
 
           <label className={customCss.label}>Altura</label>
-          <select
-            name="altura"
-            value={form.altura}
-            onChange={handleChange}
-            className={customCss.select}
-          >
-            <option value="0">Seleccionar...</option>
-            {alturas.map((altura) => (
-              <option key={altura} value={altura}>
-                {altura} cm
-              </option>
-            ))}
-          </select>
+          <Select
+            styles={selectStyles}
+            options={alturas}
+            placeholder="Seleccionar..."
+            onChange={(opt) => handleSelectChange("altura", opt)}
+          />
 
           <label className={customCss.label}>Actividad</label>
-          <select
-            name="actividad"
-            value={form.actividad}
-            onChange={handleChange}
-            className={customCss.select}
-          >
-            <option value="">Seleccionar...</option>
-            <option value="sedentario">Sedentario</option>
-            <option value="ligera">Ligera</option>
-            <option value="moderada">Moderada</option>
-            <option value="muy activo">Muy Activo</option>
-          </select>
+          <Select
+            styles={selectStyles}
+            options={[
+              { value: "sedentario", label: "Sedentario" },
+              { value: "ligera", label: "Ligera" },
+              { value: "moderada", label: "Moderada" },
+              { value: "muy activo", label: "Muy Activo" },
+            ]}
+            placeholder="Seleccionar..."
+            onChange={(opt) => handleSelectChange("actividad", opt)}
+          />
 
           <label className={customCss.label}>Objetivo</label>
-          <select
-            name="objetivo"
-            value={form.objetivo}
-            onChange={handleChange}
-            className={customCss.select}
-          >
-            <option value="">Seleccionar...</option>
-            <option value="deficit">Déficit calórico</option>
-            <option value="mantenimiento">Mantenimiento</option>
-            <option value="volumen">Volumen</option>
-          </select>
+          <Select
+            styles={selectStyles}
+            options={[
+              { value: "deficit", label: "Déficit calórico" },
+              { value: "mantenimiento", label: "Mantenimiento" },
+              { value: "volumen", label: "Volumen" },
+            ]}
+            placeholder="Seleccionar..."
+            onChange={(opt) => handleSelectChange("objetivo", opt)}
+          />
 
-          <button onClick={calcular} className={customCss.btnCalcular}>
-            CALCULAR
-          </button>
-
+          <button onClick={calcular} className={customCss.btnCalcular}>CALCULAR</button>
           {error && <p className={customCss.error}>{error}</p>}
         </div>
       </div>
 
-      {/* Resultados siempre a la derecha */}
       <div className={customCss.resultadosContainer}>
         <div className={customCss.resultadoCard}>
           {resultado ? (
             <>
               <h3>Resultado</h3>
-              <p>
-                Calorías diarias necesarias: <b>{resultado.calorias.toFixed(0)}</b> kcal
-              </p>
-              <p>
-                Objetivo: <b>{resultado.objetivo}</b>
-              </p>
+              <p>Calorías diarias necesarias: <b>{resultado.calorias.toFixed(0)}</b> kcal</p>
+              <p>Objetivo: <b>{resultado.objetivo}</b></p>
 
               {(() => {
                 const calorias = resultado.calorias;

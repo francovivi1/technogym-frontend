@@ -15,11 +15,76 @@
   font-family: 'Poppins', sans-serif !important;
 }
 
+:root {
+  --bg-color: #ffffff;          /* fondo general */
+  --bg-soft: #f8f8f8;           /* fondos suaves */
+  --card-bg: #ffffff;           /* fondo de tarjetas */
+  --card-soft: #fafafa;         /* fondo alternativo para cards */
+  --text-color: #000000;        /* texto principal */
+  --text-soft: #333333;         /* texto secundario */
+  --border-color: #cccccc;      /* bordes suaves */
+  --primary: #007bff;           /* color primario */
+  --primary-dark: #002a57;      /* primario oscuro */
+  --danger: #e53935;            /* rojo / errores */
+
+  /* Variables que reproducen colores 'especiales' que tenías hardcodeados */
+  --white: #ffffff;
+  --black: #000000;
+  --very-dark: #111111;         /* el #111 que tenías en cardLista */
+  --dark-overlay: rgba(0,0,0,0.8);
+  --deep-shadow: rgba(0,0,0,0.25);
+  --select-border: #dee2e6;
+  --select-light-border: #ccc;
+  --muted-border: #dddddd;
+  --danger-hex: #e53935;
+  --card-button-bg: #002a57;
+  --card-button-bg-hover: #333333;
+  --select-option-focus: #f0f0f0;
+  --select-selected-bg: #000000;
+}
+
+body.dark {
+  --bg-color: #0b0b0b;
+  --bg-soft: #131313;
+  --card-bg: #161616;
+  --card-soft: #1d1d1d;
+  --text-color: #ffffff;
+  --text-soft: #cfcfcf;
+  --border-color: #333333;
+  --primary: #1e90ff;
+  --primary-dark: #0060bf;
+  --danger: #ff6b6b;
+
+  /* Mapear variables 'especiales' para dark */
+  --white: #0b0b0b; /* invertimos la lógica: white variable será fondo oscuro */
+  --black: #ffffff;
+  --very-dark: #111111; /* podés dejarlo igual si querés las zonas muy oscuras */
+  --dark-overlay: rgba(0,0,0,0.85);
+  --deep-shadow: rgba(0,0,0,0.6);
+  --select-border: #444444;
+  --select-light-border: #333333;
+  --muted-border: #444444;
+  --danger-hex: #ff6b6b;
+  --card-button-bg: #06417a;
+  --card-button-bg-hover: #222222;
+  --select-option-focus: #222222;
+  --select-selected-bg: #ffffff;
+}
+
 html,
 body {
   height: 100%;
   width: 100%;
   margin: 0;
   padding: 0;
-  
+  background-color: var(--bg-color);
+  color: var(--text-color);
 }/*esto es para el html de index.html*/
+
+/* helpers */
+.bg-default { background: var(--bg-color); }
+.bg-soft { background: var(--bg-soft); }
+.card-default { background: var(--card-bg); }
+.text-default { color: var(--text-color); }
+.text-soft { color: var(--text-soft); }
+.border-default { border-color: var(--border-color); }

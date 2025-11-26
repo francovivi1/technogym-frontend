@@ -3,23 +3,23 @@
   flex-direction: row;
   justify-content: center;
   align-items: flex-start;
-  gap: 3rem; 
+  gap: 3rem;
   padding: 3rem;
   font-family: "Urbanist", sans-serif;
-  min-height: 100vh; 
-  background: #fff; 
-  position: fixed; 
-  top: 60%; 
-  left: 60%; 
-  transform: translate(-45%, -60%); 
-  overflow: auto; 
+  min-height: 100vh;
+  background: var(--bg-color);        /* antes: #fff */
+  position: fixed;
+  top: 60%;
+  left: 60%;
+  transform: translate(-45%, -60%);
+  overflow: auto;
   box-sizing: border-box;
 }
 
 .card {
-  background: #fff;
+  background: var(--card-bg);         /* antes: #fff */
   border-radius: 1rem;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 10px var(--deep-shadow);
   padding: 2rem;
   width: 400px;
   flex-shrink: 0;
@@ -31,10 +31,10 @@
 }
 
 .resultadoCard {
-  background: #fafafa;
+  background: var(--card-soft);       /* antes: #fafafa */
   padding: 1.5rem;
   border-radius: 10px;
-  box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 1px 6px var(--deep-shadow);
   text-align: center;
   min-height: 200px;
 }
@@ -44,7 +44,7 @@
   margin-bottom: 1rem;
   font-weight: 700;
   font-size: 1.7rem;
-  color: #000000;
+  color: var(--text-color);           /* antes: #000000 */
 }
 
 .formContainer {
@@ -55,7 +55,7 @@
 
 .label {
   font-size: 1rem;
-  color: #333;
+  color: var(--text-soft);            /* antes: #333 */
   font-weight: 500;
   margin-bottom: 0.2rem;
   margin-left: 0px;
@@ -63,16 +63,17 @@
 
 .input,
 .select {
-  border: 1px solid #ccc;
+  border: 1px solid var(--select-border); /* antes: #ccc / #dee2e6 */
   border-radius: 6px;
   padding: 0.6rem;
   font-size: 1rem;
   width: 100%;
+  background: var(--white);           /* antes: #fff */
 }
 
 .btnCalcular {
-  background: black;
-  color: white;
+  background: var(--black);           /* antes: black */
+  color: var(--white);                /* antes: white */
   border: none;
   padding: 0.8rem;
   width: 100%;
@@ -81,14 +82,17 @@
   margin-top: 1rem;
   cursor: pointer;
   transition: 0.2s;
+  font-family: "Urbanist", sans-serif;
 }
 
 .btnCalcular:hover {
-  background: #333;
-}
+  background: var(--card-button-bg-hover);
+  color: white; 
+  }  /* antes: #333 */
+
 
 .error {
-  color: #e53935;
+  color: var(--danger-hex);
   margin-top: 1rem;
   font-weight: 600;
 }
@@ -100,14 +104,44 @@
 
 .macroContainer {
   margin-top: 10px;
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--muted-border); /* antes: #ddd */
   padding-top: 10px;
 }
 
 .macroContainer h4 {
   margin-bottom: 5px;
   font-weight: 600;
-  color: #333;
+  color: var(--text-soft);
+}
+
+/* selects e inputs uniformados */
+.select,
+.input {
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--select-border);
+  color: var(--text-color);
+  font-size: 0.95rem;
+  font-weight: 500;
+  outline: none;
+  background: var(--white);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.select:focus,
+.input:focus {
+  border-color: var(--black);
+}
+
+/* Peso: kg + gramos alineados */
+.pesoContainer {
+  display: flex;
+  gap: 10px;
+}
+
+.pesoContainer .select {
+  flex: 1;
 }
 
 /* Responsive para móviles */

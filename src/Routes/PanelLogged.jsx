@@ -17,6 +17,7 @@ const PanelLogged = () => {
   const [view, setView] = useState("rutinas");
   const [showPopup, setShowPopup] = useState(false);
   const [user, setUser] = useState(null);
+  const [theme, setTheme] = useState("light");
 
   // 👉 Cargar última vista guardada al iniciar
   useEffect(() => {
@@ -27,6 +28,12 @@ const PanelLogged = () => {
       localStorage.setItem("lastView", "rutinas");
     }
   }, []);
+
+  useEffect(() => {
+  const saved = localStorage.getItem("dashboardTheme") || "light";
+  setTheme(saved);
+  document.body.classList.toggle("dark", saved === "dark");
+}, []);
 
   // 👉 Cargar perfil del usuario
   useEffect(() => {
@@ -66,6 +73,14 @@ const PanelLogged = () => {
     { id: "perfil", label: "Perfil", icon: "perfil" },
   ];
 
+  const toggleTheme = () => {
+  const newTheme = theme === "light" ? "dark" : "light";
+  setTheme(newTheme);
+  localStorage.setItem("dashboardTheme", newTheme);
+  document.body.classList.toggle("dark", newTheme === "dark");
+};
+
+
   return (
     <div className={customCss.containerPadre}>
       <div className={customCss.sidebar}>
@@ -78,6 +93,13 @@ const PanelLogged = () => {
             style={{ cursor: "pointer" }}
           />
         </div>
+
+        <button
+  className={customCss.themeBtn}
+  onClick={toggleTheme}
+>
+  {theme === "light" ? "🌙 Oscuro" : "☀️ Claro"}
+</button>
 
         {sideBarItems.map((item) => (
           <button

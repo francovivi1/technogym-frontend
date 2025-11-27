@@ -37,32 +37,19 @@ const CheckoutForm = () => {
   // Si entran directo sin plan, devuelvo a membresia
   useEffect(() => {
     if (!plan) {
-      navigate("/membresia");
+      navigate("/planes");
     }
   }, [plan, navigate]);
 
-  useEffect(() => {
-  const token = sessionStorage.getItem("token");
-  if (!token) return;
-
-  fetch("http://localhost:3000/users/me", {
-    headers: { Authorization: `Bearer ${token}` }
-  })
-    .then(r => r.json())
-    .then(u => {
-      setForm(prev => ({
-        ...prev,
-        nombre: u.nombre,
-        email: u.email,
-      }));
-    });
-}, []);
+  //--------------------------------------------------------------------------------------------------
 
   // Leer query param `result` que pone MercadoPago al volver
   useEffect(() => {
     const result = new URLSearchParams(location.search).get("result");
-    const pref = new URLSearchParams(location.search).get("preference_id") || null;
-    const payment_id = new URLSearchParams(location.search).get("payment_id") || null;
+    const pref =
+      new URLSearchParams(location.search).get("preference_id") || null;
+    const payment_id =
+      new URLSearchParams(location.search).get("payment_id") || null;
 
     if (result) {
       // ir al step 4 y mostrar resultado
@@ -85,46 +72,37 @@ const CheckoutForm = () => {
 
   // Guardar datos del usuario (PUT /users/me) antes del pago
   const saveUserData = async (token) => {
-  try {
-    const res = await fetch("http://localhost:3000/users/me", {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({
-        telefono: form.telefono,
-        nacimiento: form.nacimiento,
-        codigoPostal: form.codigoPostal,
-        provincia: form.provincia,
-        localidad: form.localidad,
-        departamento: form.departamento,
-        calle: form.calle,
-        numero: form.numero,
-        piso: form.piso,
-      }),
-    });
+    try {
+      const res = await fetch("http://localhost:3000/users/me", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(form),
+      });
 
-    if (!res.ok) {
-      const err = await res.text();
-      throw new Error(err || "Error guardando datos de usuario");
+      if (!res.ok) {
+        const err = await res.text();
+        throw new Error(err || "Error guardando datos de usuario");
+      }
+
+      return await res.json();
+    } catch (err) {
+      throw err;
     }
-
-    return await res.json();
-  } catch (err) {
-    throw err;
-  }
-};
+  };
 
   // Flujo Mercado Pago: guardar usuario -> crear contratacion -> crear preferencia -> redirigir a init_point
   const handleMercadoPago = async () => {
     if (!plan) {
       console.error("No plan provided");
-      navigate("/membresia");
+      navigate("/planes");
       return;
     }
 
     const token = sessionStorage.getItem("token");
+    
     if (!token) {
       // si no está logueado
       navigate("/login");
@@ -134,11 +112,10 @@ const CheckoutForm = () => {
     setSaving(true);
 
     try {
-      // 1️⃣ Crear Contratación
-      console.log(token)
-      const resContr = await fetch(
+      await saveUserData(token); 
+      //  Crear contratacion
+      const createContr = await fetch(
         `http://localhost:3000/contrataciones/contratar/${plan.id}`,
-        
         {
           method: "POST",
           headers: {
@@ -148,21 +125,17 @@ const CheckoutForm = () => {
         }
       );
 
-      // 2) Crear contratacion
-      const createContr = await fetch(
-  `http://localhost:3000/contrataciones/contratar/${plan.id}`,
-  {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-  }
-);
+      if (!createContr.ok) throw new Error("Error creando contratación");
 
-if (!createContr.ok) throw new Error("Error creando contratación");
+      const contrJson = await createContr.json();
 
-const contratacion = await createContr.json();
+const contratacionId =
+  contrJson.id ||
+  contrJson.contratacion?.id;  // si viene con mensaje
+
+if (!contratacionId) {
+  throw new Error("No se recibió ID de contratación");
+}
 
       // 3) Crear preferencia de pago en backend
       // Le enviamos success/failure/pending que apunten a este frontend con ?result=...
@@ -172,7 +145,7 @@ const contratacion = await createContr.json();
       const pendingUrl = `${origin}/checkout-pago?result=pending`;
 
       const res = await fetch(
-  `http://localhost:3000/contrataciones/${contratacion.id}/contratar`,
+        `http://localhost:3000/contrataciones/${contratacionId}/contratar`,
   {
     method: "POST",
     headers: {
@@ -243,6 +216,28 @@ const contratacion = await createContr.json();
     window.history.replaceState({}, "", url.toString());
   };
 
+
+
+
+
+
+
+    useEffect(() => {
+  const token = sessionStorage.getItem("token");
+  if (!token) return;
+
+  fetch("http://localhost:3000/users/me", {
+    headers: { Authorization: `Bearer ${token}` }
+  })
+    .then(r => r.json())
+    .then(u => {
+      setForm(prev => ({
+        ...prev,
+        nombre: u.nombre,
+        email: u.email,
+      }));
+    });
+}, []);
   return (
     <div className={customCss.checkoutContainer}>
       <h2 className={customCss.titleH2}>
@@ -302,7 +297,9 @@ const contratacion = await createContr.json();
         {step === 1 && plan && (
           <div className={customCss.planCard}>
             <h4>{plan.nombre}</h4>
-            <p className={customCss.price}>${plan.precio} {plan.periodo ? `/ ${plan.periodo}` : "/ Mes"}</p>
+            <p className={customCss.price}>
+              ${plan.precio} {plan.periodo ? `/ ${plan.periodo}` : "/ Mes"}
+            </p>
 
             <ul>
               {plan.descripcion ? (
@@ -313,7 +310,8 @@ const contratacion = await createContr.json();
                 ))
               ) : (
                 <li>
-                  <span className={customCss.spanLi}>✓</span> Suscripción al plan {plan.nombre}
+                  <span className={customCss.spanLi}>✓</span> Suscripción al
+                  plan {plan.nombre}
                 </li>
               )}
             </ul>
@@ -324,7 +322,10 @@ const contratacion = await createContr.json();
         {step === 2 && (
           <div className={customCss.planCard}>
             <h4>Datos personales</h4>
-            <form className={customCss.formGrid} onSubmit={(e) => e.preventDefault()}>
+            <form
+              className={customCss.formGrid}
+              onSubmit={(e) => e.preventDefault()}
+            >
               <div>
                 <label>Nombre completo</label>
                 <input
@@ -374,7 +375,10 @@ const contratacion = await createContr.json();
         {step === 3 && (
           <div className={customCss.planCard}>
             <h4>Dirección de cobro</h4>
-            <form className={customCss.formGrid} onSubmit={(e) => e.preventDefault()}>
+            <form
+              className={customCss.formGrid}
+              onSubmit={(e) => e.preventDefault()}
+            >
               <input
                 type="text"
                 name="codigoPostal"
@@ -463,13 +467,21 @@ const contratacion = await createContr.json();
             {paymentResult === "success" ? (
               <>
                 <h4>¡Pago exitoso!</h4>
-                <p>Tu suscripción al plan <strong>{plan?.nombre}</strong> fue aprobada.</p>
+                <p>
+                  Tu suscripción al plan <strong>{plan?.nombre}</strong> fue
+                  aprobada.
+                </p>
 
                 {paymentInfo?.preference_id && (
-                  <p>Código de preferencia: <strong>{paymentInfo.preference_id}</strong></p>
+                  <p>
+                    Código de preferencia:{" "}
+                    <strong>{paymentInfo.preference_id}</strong>
+                  </p>
                 )}
                 {paymentInfo?.payment_id && (
-                  <p>ID de pago: <strong>{paymentInfo.payment_id}</strong></p>
+                  <p>
+                    ID de pago: <strong>{paymentInfo.payment_id}</strong>
+                  </p>
                 )}
 
                 <div style={{ marginTop: 16 }}>
@@ -484,13 +496,19 @@ const contratacion = await createContr.json();
             ) : (
               <>
                 <h4>El pago no pudo completarse</h4>
-                <p>Hubo un problema procesando el pago. Podés intentar nuevamente.</p>
+                <p>
+                  Hubo un problema procesando el pago. Podés intentar
+                  nuevamente.
+                </p>
 
                 <div style={{ marginTop: 16, display: "flex", gap: 12 }}>
                   <button className={customCss.backBtn} onClick={handleRetry}>
                     ← Volver y reintentar
                   </button>
-                  <button className={customCss.continue} onClick={() => navigate("/membresia")}>
+                  <button
+                    className={customCss.continue}
+                    onClick={() => navigate("/planes")}
+                  >
                     Volver a planes
                   </button>
                 </div>

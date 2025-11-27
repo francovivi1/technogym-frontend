@@ -3,13 +3,13 @@
   flex-direction: column;
   align-items: center;
   padding: 2rem;
-   font-family: "Urbanist", sans-serif;
+  font-family: "Urbanist", sans-serif;
 }
 
 .card {
-  background: #fff;
+  background: var(--card-bg);       /* antes: #fff */
   border-radius: 1rem;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 10px var(--deep-shadow); /* antes rgba(0,0,0,0.1) */
   padding: 2rem;
   width: 100%;
   max-width: 600px;
@@ -20,7 +20,7 @@
   margin-bottom: 1rem;
   font-weight: 700;
   font-size: 1.7rem;
-  color: #000000;
+  color: var(--text-color);         /* antes: #000000 */
 }
 
 .formContainer {
@@ -31,16 +31,20 @@
 
 .label {
   font-size: 1rem;
-  color: #333;
+  color: var(--text-soft);          /* antes: #333 */
   font-weight: 500;
   margin: 0;
 }
 
-.select, .inputCantidad, .selectUnidad, .inputPorciones {
-  border: 1px solid #ccc;
+.select, .inputCantidad, .inputPorciones {
+  border: 1px solid var(--select-light-border); /* antes: #ccc */
   border-radius: 6px;
   padding: 0.4rem 0.6rem;
   font-size: 1rem;
+}
+
+.selectUnidad {
+  min-width: 180px;
 }
 
 .cantidadRow {
@@ -49,20 +53,20 @@
 }
 
 .btnAgregar {
-  background: white;
-  color: #000000;
-  border: 1px solid #000000;
+  background: var(--white);         /* antes: white */
+  color: var(--black);              /* antes: #000000 */
+  border: 1px solid var(--black);   /* antes: #000000 */
   padding: 0.6rem;
   border-radius: 6px;
   font-weight: 600;
   cursor: pointer;
   font-size: 0.9rem;
-   font-family: "Urbanist", sans-serif;
+  font-family: "Urbanist", sans-serif;
 }
 
 .btnAgregar:hover {
-  background: #000000;
-  color: white;
+  background: var(--black);         /* antes: #000000 */
+  color: var(--white);              /* antes: white */
   transition: 0.5s;
 }
 
@@ -75,25 +79,25 @@
 .itemIngrediente {
   display: flex;
   justify-content: space-between;
-  background: #f8f8f8;
+  background: var(--bg-soft);       /* antes: #f8f8f8 */
   border-radius: 6px;
   padding: 0.5rem 1rem;
   margin-bottom: 0.5rem;
   align-items: center;
-   font-family: "Urbanist", sans-serif;
+  font-family: "Urbanist", sans-serif;
 }
 
 .btnEliminar {
   background: none;
   border: none;
-  color: #e53935;
+  color: var(--danger-hex);         /* antes: #e53935 */
   font-size: 1.2rem;
   cursor: pointer;
 }
 
 .btnCalcular {
-  background: black;
-  color: white;
+  background: var(--black);         /* antes: black */
+  color: var(--white);              /* antes: white */
   border: none;
   padding: 0.8rem;
   width: 100%;
@@ -102,10 +106,12 @@
   margin-top: 1rem;
   cursor: pointer;
   transition: 0.2s;
-   font-family: "Urbanist", sans-serif;
+  font-family: "Urbanist", sans-serif;
 }
 .btnCalcular:hover {
-  background: #333;
+  background: var(--card-button-bg-hover); /* antes: #333 */
+  color: white; 
+  
 }
 
 .resultadosContainer {
@@ -117,23 +123,23 @@
 }
 
 .resultadoCard {
-  background: #fafafa;
+  background: var(--card-soft);     /* antes: #fafafa */
   padding: 1rem 1.5rem;
   border-radius: 8px;
-  box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 1px 6px var(--deep-shadow);
   flex: 1;
   min-width: 250px;
 }
 
 .error {
-  color: #e53935;
+  color: var(--danger-hex);         /* antes: #e53935 */
   margin-top: 1rem;
   font-weight: 600;
 }
 
 :global(.select__control) {
   border-radius: 8px !important;
-  border-color: #ccc !important;
+  border-color: var(--select-light-border) !important;
 }
 
 :global(.select__menu) {
@@ -142,12 +148,50 @@
 }
 
 :global(.select__option--is-focused) {
-  background-color: #f0f0f0 !important;
+  background-color: var(--select-option-focus) !important;
 }
 
 :global(.select__option--is-selected) {
-  background-color: #000000 !important;
-  color: white !important;
+  background-color: var(--select-selected-bg) !important;
+  color: var(--white) !important;
+}
+
+/* React-select unidad */
+:global(.unidad__control) {
+  border-radius: 6px !important;
+  border: 1px solid var(--select-light-border) !important;
+  min-height: 40px;
+  box-shadow: none !important;
+  cursor: pointer;
+  font-family: "Urbanist", sans-serif;
+}
+
+:global(.unidad__control--is-focused) {
+  border-color: var(--black) !important;
+}
+
+:global(.unidad__menu) {
+  border-radius: 8px !important;
+  z-index: 9999 !important;
+}
+
+:global(.unidad__option) {
+  font-family: "Urbanist", sans-serif;
+  cursor: pointer;
+}
+
+:global(.unidad__option--is-focused) {
+  background-color: rgba(0, 0, 0, 0.76) !important;
+  color:white !important;
+}
+
+:global(.unidad__option--is-selected) {
+  background-color: rgba(0, 0, 0, 0.26) !important;
+  color: var(--white) !important;
+}
+
+.selectUnidad {
+  width: 130px;
 }
 
 @media (max-width: 600px) {

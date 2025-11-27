@@ -39,15 +39,15 @@ function App() {
         <Route path='/dashboard' element={<PanelLogged />} />
         <Route path='/dashboard/nutricion' element={<Nutricion />} />
         <Route path='/recetas/:id' element={<RecetasDetail />} />
-
         <Route path="/rutinas/:id" element={<PlanGratuito />} />
-        
-
         {/* RUTA DINÁMICA PARA RETOMAR CONTRATACIÓN */}
         <Route path='/checkout/:id' element={<CheckoutForm />} />
 
         {/* Si esta ruta la usás, la dejás también */}
         <Route path='/checkout-pago' element={<CheckoutForm />} />
+
+
+
 
       </Route>
     </Routes>

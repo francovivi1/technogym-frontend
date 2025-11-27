@@ -1,19 +1,24 @@
-import React, { useEffect, useState } from 'react';
-import customCss from './Rutinas.module.css';
-import axios from 'axios';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import { Navigation } from 'swiper/modules';
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import customCss from "./Rutinas.module.css";
+import axios from "axios";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import "swiper/css/navigation";
+import { Navigation } from "swiper/modules";
+import Select from "react-select";
 
 const Rutinas = () => {
   const [rutinas, setRutinas] = useState([]);
+  const [busqueda, setBusqueda] = useState("");
+const [filtroDuracion, setFiltroDuracion] = useState("Todas");
+const [filtroNivel, setFiltroNivel] = useState("Todas");
+  const [verTodoMobile, setVerTodoMobile] = useState(false);
 
   useEffect(() => {
-    axios.get("http://localhost:3000/rutinas")
-      .then(res => setRutinas(res.data))
-      .catch(err => console.error(err));
+    axios
+      .get("http://localhost:3000/rutinas")
+      .then((res) => setRutinas(res.data))
+      .catch((err) => console.error(err));
   }, []);
 
   const rutinasFiltradas = rutinas.filter((rut) => {
@@ -24,11 +29,12 @@ const Rutinas = () => {
     const matchDuracion =
       filtroDuracion === "Todas" ||
       (filtroDuracion === "Breve" && rut.duracion <= 20) ||
-      (filtroDuracion === "Casual" && rut.duracion > 20 && rut.duracion <= 45) ||
+      (filtroDuracion === "Casual" &&
+        rut.duracion > 20 &&
+        rut.duracion <= 45) ||
       (filtroDuracion === "Intensa" && rut.duracion > 45);
 
-    const matchNivel =
-      filtroNivel === "Todas" || rut.nivel === filtroNivel;
+    const matchNivel = filtroNivel === "Todas" || rut.nivel === filtroNivel;
 
     return matchBusqueda && matchDuracion && matchNivel;
   });
@@ -46,54 +52,121 @@ const Rutinas = () => {
             onChange={(e) => setBusqueda(e.target.value)}
           />
 
-          <select
-            value={filtroDuracion}
-            onChange={(e) => setFiltroDuracion(e.target.value)}
-          >
-            <option value="Todas">Duración</option>
-            <option value="Breve">Breve</option>
-            <option value="Casual">Casual</option>
-            <option value="Intensa">Intensa</option>
-          </select>
+          <Select
+            options={[
+              { value: "Todas", label: "Duración" },
+              { value: "Breve", label: "Breve" },
+              { value: "Casual", label: "Casual" },
+              { value: "Intensa", label: "Intensa" },
+            ]}
+            value={{
+              value: filtroDuracion,
+              label: filtroDuracion === "Todas" ? "Duración" : filtroDuracion,
+            }}
+            onChange={(op) => setFiltroDuracion(op.value)}
+            classNamePrefix="select"
+            className={customCss.selectReact}
+          />
 
-          <select
-            value={filtroNivel}
-            onChange={(e) => setFiltroNivel(e.target.value)}
-          >
-            <option value="Todas">Nivel</option>
-            <option value="Principiante">Principiante</option>
-            <option value="Intermedio">Intermedio</option>
-            <option value="Avanzado">Avanzado</option>
-          </select>
+          <Select
+            options={[
+              { value: "Todas", label: "Nivel" },
+              { value: "Principiante", label: "Principiante" },
+              { value: "Intermedio", label: "Intermedio" },
+              { value: "Avanzado", label: "Avanzado" },
+            ]}
+            value={{
+              value: filtroNivel,
+              label: filtroNivel === "Todas" ? "Nivel" : filtroNivel,
+            }}
+            onChange={(op) => setFiltroNivel(op.value)}
+            classNamePrefix="select"
+            className={customCss.selectReact}
+          />
         </div>
 
         <h3>Planes destacados</h3>
       </div>
-      
-      <Swiper
-        modules={[Navigation]}
-        spaceBetween={20}
-        slidesPerView={3}
-        loop={false}
-        className={customCss.swiper}
+
+      {/* ---- MOBILE: CARRUSEL + BOTÓN VER TODO ---- */}
+      <div className={customCss.mobileOnly}>
+        {!verTodoMobile && (
+          <>
+            <Swiper
+              modules={[Navigation]}
+              spaceBetween={20}
+              slidesPerView={1.2}
+              className={customCss.swiper}
+            >
+              {rutinasFiltradas.map((rutina) => (
+                <SwiperSlide key={rutina.id}>
+                  <div className={customCss.card}>
+                    <img
+                      src={`http://localhost:3000${rutina.imagen}`}
+                      alt={rutina.nombre}
+                    />
+                    <h3>{rutina.nombre}</h3>
+                    <p>
+                      {rutina.duracion} min • {rutina.nivel}
+                    </p>
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+
+            <button
+              className={customCss.verTodoBtn}
+              onClick={() => setVerTodoMobile(true)}
+            >
+              Ver todas las rutinas
+            </button>
+          </>
+        )}
+
+        {verTodoMobile && (
+          <div className={customCss.grid}>
+            {rutinasFiltradas.map((rutina) => (
+              <div className={customCss.card} key={rutina.id}>
+                <img src={`http://localhost:3000${rutina.imagen}`} alt="" />
+                <h3>{rutina.nombre}</h3>
+              </div>
+            ))}
+
+            <button
+              className={customCss.volverBtn}
+              onClick={() => setVerTodoMobile(false)}
+            >
+              Volver
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* ---- DESKTOP: GRID COMPLETO ---- */}
+      <div className={customCss.desktopGrid}>
+  {rutinasFiltradas.map((rutina) => (
+    <SwiperSlide key={rutina.id}>
+      <a
+        href={`/rutinas/${rutina.id}`}
+        className={customCss.cardLink}
       >
-        {rutinasFiltradas.map((rutina) => (
-          <SwiperSlide key={rutina.id}>
-            <div className={customCss.card}>
-              <img
-                src={`http://localhost:3000${rutina.imagen}`}
-                alt={rutina.nombre}
-              />
-              <h3>{rutina.nombre}</h3>
-              <p>{rutina.duracion} min</p>
-              <p>{rutina.nivel}</p>
-              <button onClick={() => navigate(`/rutinas/${rutina.id}`)}>
-  Ver rutina
-</button>
-            </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
+        <div className={customCss.card}>
+          <img
+            src={`http://localhost:3000${rutina.imagen}`}
+            alt={rutina.nombre}
+          />
+
+          <div className={customCss.cardOverlay}>
+            <h3>{rutina.nombre}</h3>
+            <p>
+              {rutina.duracion} min • {rutina.nivel}
+            </p>
+          </div>
+        </div>
+      </a>
+    </SwiperSlide>
+  ))}
+</div>
     </div>
   );
 };

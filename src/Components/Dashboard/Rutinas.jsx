@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import customCss from "./Rutinas.module.css";
 import axios from "axios";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -6,6 +6,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import { Navigation } from "swiper/modules";
 import Select from "react-select";
+import { AuthContext } from "../../context/AuthContext";
 
 const Rutinas = () => {
   const [rutinas, setRutinas] = useState([]);
@@ -13,6 +14,8 @@ const Rutinas = () => {
 const [filtroDuracion, setFiltroDuracion] = useState("Todas");
 const [filtroNivel, setFiltroNivel] = useState("Todas");
   const [verTodoMobile, setVerTodoMobile] = useState(false);
+  const { user } = useContext(AuthContext);
+  
 
   useEffect(() => {
     axios
@@ -144,28 +147,33 @@ const [filtroNivel, setFiltroNivel] = useState("Todas");
 
       {/* ---- DESKTOP: GRID COMPLETO ---- */}
       <div className={customCss.desktopGrid}>
-  {rutinasFiltradas.map((rutina) => (
-    <SwiperSlide key={rutina.id}>
-      <a
-        href={`/rutinas/${rutina.id}`}
-        className={customCss.cardLink}
-      >
-        <div className={customCss.card}>
-          <img
-            src={`http://localhost:3000${rutina.imagen}`}
-            alt={rutina.nombre}
-          />
+  {rutinasFiltradas.map((rutina) => {
+    const isPro = rutina.esPro;
+    const isUserPro = user?.plan === "pro";
+
+    // Si la rutina es PRO y el usuario NO es PRO → link a ProLock
+    const link = isPro && !isUserPro
+      ? `/prolock`
+      : `/rutinas/${rutina.id}`;
+
+    return (
+      <a key={rutina.id} href={link} className={customCss.cardLink}>
+        <div className={`${customCss.card} ${isPro ? customCss.cardPro : ""}`}>
+          <img src={`http://localhost:3000${rutina.imagen}`} alt={rutina.nombre} />
+
+          {/* Mostrar badge PRO SOLO si el usuario NO es Pro */}
+          {isPro && !isUserPro && (
+            <div className={customCss.proBadge}>PRO 🔒</div>
+          )}
 
           <div className={customCss.cardOverlay}>
             <h3>{rutina.nombre}</h3>
-            <p>
-              {rutina.duracion} min • {rutina.nivel}
-            </p>
+            <p>{rutina.duracion} min • {rutina.nivel}</p>
           </div>
         </div>
       </a>
-    </SwiperSlide>
-  ))}
+    );
+  })}
 </div>
     </div>
   );

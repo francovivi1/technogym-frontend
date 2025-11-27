@@ -16,6 +16,7 @@ import ResetPassword from './Routes/ResetPassword';
 import CheckoutForm from './Routes/CheckoutForm';
 import PlanGratuito from './Components/Dashboard/Planes/PlanGratuito';
 import PlanPro from './Components/Dashboard/Planes/PlanPro';
+import ProLock from './Components/Dashboard/Planes/ProLock';
 
 
 function App() {
@@ -31,7 +32,9 @@ function App() {
         <Route path='/admin' element={<PanelAdmin />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
-        
+        <Route path="/plan-pro/:id" element={<PlanPro />} />
+        <Route path="/prolock" element={<ProLock />} />
+        <Route path='/rutinas/:id' element={<PlanGratuito />} />
 
       </Route>
 
@@ -40,10 +43,8 @@ function App() {
         <Route path='/dashboard' element={<PanelLogged />} />
         <Route path='/dashboard/nutricion' element={<Nutricion />} />
         <Route path='/recetas/:id' element={<RecetasDetail />} />
-        <Route path='/rutinas/:id' element={<PlanGratuito />} />
         {/* RUTA DINÁMICA PARA RETOMAR CONTRATACIÓN */}
         <Route path='/checkout/:id' element={<CheckoutForm />} />
-        <Route path="/plan-pro/:id" element={<PlanPro />} />
 
         {/* Si esta ruta la usás, la dejás también */}
         <Route path='/checkout-pago' element={<CheckoutForm />} />

@@ -1,12 +1,13 @@
 import { createContext, useState, useEffect } from "react";
+import axios from "axios";
 
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
+  const [isPro, setIsPro] = useState(false);
 
-  // ✅ Buscar en localStorage o sessionStorage al iniciar
   useEffect(() => {
     const savedUser =
       localStorage.getItem("user") || sessionStorage.getItem("user");
@@ -16,41 +17,53 @@ export const AuthProvider = ({ children }) => {
     if (savedUser && savedToken) {
       setUser(JSON.parse(savedUser));
       setToken(savedToken);
+
+      // 🔥 Consulta de plan Pro al iniciar
+      checkPlan(JSON.parse(savedUser), savedToken);
     }
   }, []);
 
-  // ✅ login con control de persistencia
+  const checkPlan = async (userData, jwt) => {
+    try {
+      const res = await axios.get("http://localhost:3000/users/me/plan", {
+        headers: { Authorization: `Bearer ${jwt}` },
+      });
+
+      setIsPro(res.data.miembro === true);
+    } catch (e) {
+      setIsPro(false);
+    }
+  };
+
   const login = (userData, jwt, rememberSession = false) => {
-  setUser(userData);
-  setToken(jwt);
+    setUser(userData);
+    setToken(jwt);
 
-  if (rememberSession) {
-    // Guarda en localStorage y limpia sessionStorage
-    localStorage.setItem("user", JSON.stringify(userData));
-    localStorage.setItem("token", jwt);
-    sessionStorage.removeItem("user");
-    sessionStorage.removeItem("token");
-  } else {
-    // Guarda en sessionStorage y limpia localStorage
-    sessionStorage.setItem("user", JSON.stringify(userData));
-    sessionStorage.setItem("token", jwt);
-    localStorage.removeItem("user");
-    localStorage.removeItem("token");
-  }
-};
+    if (rememberSession) {
+      localStorage.setItem("user", JSON.stringify(userData));
+      localStorage.setItem("token", jwt);
+      sessionStorage.removeItem("user");
+      sessionStorage.removeItem("token");
+    } else {
+      sessionStorage.setItem("user", JSON.stringify(userData));
+      sessionStorage.setItem("token", jwt);
+      localStorage.removeItem("user");
+      localStorage.removeItem("token");
+    }
 
-  // ✅ logout seguro: limpia ambos storages
+    checkPlan(userData, jwt); // 🔥 Actualiza estado Pro al loguear
+  };
+
   const logout = () => {
     setUser(null);
     setToken(null);
-    localStorage.removeItem("user");
-    localStorage.removeItem("token");
-    sessionStorage.removeItem("user");
-    sessionStorage.removeItem("token");
+    setIsPro(false);
+    localStorage.clear();
+    sessionStorage.clear();
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, login, logout }}>
+    <AuthContext.Provider value={{ user, token, isPro, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

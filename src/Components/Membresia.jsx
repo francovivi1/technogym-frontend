@@ -28,22 +28,26 @@ const Membresia = () => {
   return (
     <section className={customCss.contenedor}>
       <h2 className={customCss.planes}>Planes de membresía</h2>
+      <p className={customCss.subtitulo}>
+        Elegí el plan que mejor se adapte a tus necesidades. <br /> Pagos
+        simples y seguros — elegí tu plan y comenzá
+        <br /> a disfrutar.
+      </p>
       <div className={customCss.cards}>
         {planes.map((plan) => (
           <div key={plan.id} className={customCss.card}>
             <div className={customCss.header}>
               <span className={customCss.bestValue}>Best value</span>
             </div>
-            <h3>{plan.nombre}</h3>
-            <p>{plan.descripcion}</p>
+            <h3 className={customCss.nombrePlan}>{plan.nombre}</h3>
+            <p className={customCss.descripcion}>{plan.descripcion}</p>
             <h4 className={customCss.precio}>
               ${plan.precio} <span>/ Mes</span>
             </h4>
             <ul className={customCss.lista}>
-              <li>Lorem</li>
-              <li>Lorem</li>
-              <li>Lorem</li>
-              <li>Lorem</li>
+              {plan.caracteristicas?.map((item, index) => (
+                <li key={index}>{item}</li>
+              ))}
             </ul>
             <button
               className={customCss.botonEmpezar}

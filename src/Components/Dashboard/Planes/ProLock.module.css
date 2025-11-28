@@ -1,0 +1,101 @@
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background: #0c0c0c;
+  display: flex;
+  justify-content: center;
+  padding-top: 80px;
+  font-family: "Urbanist", sans-serif;
+}
+
+.card {
+  width: 90%;
+  max-width: 650px;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 55px 45px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.lockInfo {
+  display: flex;
+  align-items: center;
+  opacity: 0.8;
+  font-size: 16px;
+  margin-bottom: 35px;
+}
+
+.lockIcon {
+  margin-right: 8px;
+}
+
+.subtitle {
+  font-size: 22px;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 40px;
+}
+
+.list li {
+  margin-bottom: 12px;
+  position: relative;
+  padding-left: 28px;
+}
+
+.list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  color: #62ff89;
+  font-size: 18px;
+}
+
+.btn {
+  width: 100%;
+  padding: 15px 0;
+  background: #3e61f8;
+  border: none;
+  border-radius: 14px;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.btn:hover {
+  background: #3554d6;
+}
+
+.loginArea {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.loginBtn {
+  color: #5d7bff;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  padding-left: 4px;
+}
+
+.loginBtn:hover {
+  text-decoration: underline;
+}

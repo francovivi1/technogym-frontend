@@ -226,6 +226,22 @@
   display: none;
 }
 
+.cardPro {
+  filter: grayscale(0.6);
+  position: relative;
+}
+
+.proBadge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #ff006a;
+  padding: 6px 12px;
+  border-radius: 10px;
+  color: white;
+  font-weight: bold;
+}
+
 @media (min-width: 900px) {
   .mobileOnly { display: none; }
   .desktopGrid {

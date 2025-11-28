@@ -36,7 +36,7 @@
 }
 
 .sidebarBtn.active {
-  background-color: #000000;
+  background-color: var(--btnBr);
   color: #FFFFFF;
 }
 

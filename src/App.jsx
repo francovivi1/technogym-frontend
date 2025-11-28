@@ -48,10 +48,6 @@ function App() {
 
         {/* Si esta ruta la usás, la dejás también */}
         <Route path='/checkout-pago' element={<CheckoutForm />} />
-
-
-
-
       </Route>
     </Routes>
   );

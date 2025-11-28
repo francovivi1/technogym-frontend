@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import customCss from "./CheckoutForm.module.css";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const CheckoutForm = () => {
   const location = useLocation();
@@ -216,12 +216,6 @@ if (!contratacionId) {
     window.history.replaceState({}, "", url.toString());
   };
 
-
-
-
-
-
-
     useEffect(() => {
   const token = sessionStorage.getItem("token");
   if (!token) return;
@@ -240,6 +234,11 @@ if (!contratacionId) {
 }, []);
   return (
     <div className={customCss.checkoutContainer}>
+      <div className={customCss.logo}>
+        <Link to="/">
+          <img src="/logo.png" alt="Logo" className={customCss.headerImg} />
+        </Link>
+      </div>
       <h2 className={customCss.titleH2}>
         Finalizá tu suscripción al plan <br /> {plan?.nombre ?? "Pro"}
       </h2>

@@ -20,9 +20,10 @@ export default function ProLock() {
         <ul className={styles.list}>
           <li>Acceso a TODAS las rutinas premium</li>
           <li>Nuevos entrenamientos cada semana</li>
-          <li>Videos explicativos en alta calidad</li>
           <li>Planes avanzados por objetivo</li>
           <li>Soporte prioritario</li>
+          <li>Calculadora calorica</li>
+          <li>Planes nutricionales</li>
         </ul>
 
         <button

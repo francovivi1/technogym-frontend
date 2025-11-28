@@ -65,20 +65,18 @@
 }
 
 .card {
-  background-color: rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(8px);
-  border-radius: 20px;
-  width: 280px;
-  padding: 30px 20px;
-  position: relative;
-  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  font-family: Urbanist;
+  padding: 35px 25px;
+  width: 320px;
+  border-radius: 28px;
+  backdrop-filter: blur(12px);
+  transition: .3s;
 }
 
 .card:hover {
-  transform: translateY(-5px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  transform: translateY(-8px);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 .header {

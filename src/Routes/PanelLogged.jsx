@@ -8,7 +8,7 @@ import Nutricion from "../Components/Dashboard/Nutricion";
 import CalculadoraAlimentos from "../Components/Dashboard/CalculadoraAlimentos";
 import CalculadoraCorporal from "../Components/Dashboard/CalculadoraCorporal";
 import Perfil from "../Components/Dashboard/Perfil";
-import Social from "../Components/Dashboard/Social";
+import BtnTheme from "../Components/btnTheme";
 
 const PanelLogged = () => {
   const navigate = useNavigate();
@@ -30,10 +30,10 @@ const PanelLogged = () => {
   }, []);
 
   useEffect(() => {
-  const saved = localStorage.getItem("dashboardTheme") || "light";
-  setTheme(saved);
-  document.body.classList.toggle("dark", saved === "dark");
-}, []);
+    const saved = localStorage.getItem("dashboardTheme") || "light";
+    setTheme(saved);
+    document.body.classList.toggle("dark", saved === "dark");
+  }, []);
 
   // 👉 Cargar perfil del usuario
   useEffect(() => {
@@ -63,14 +63,14 @@ const PanelLogged = () => {
   if (!user) return <p>Cargando perfil...</p>;
 
   const getIconSrc = (base, isActive) => {
-  // Prioridad: si está activo → siempre blanco
-  if (isActive) return `./icon-${base}-white.png`;
+    // Prioridad: si está activo → siempre blanco
+    if (isActive) return `./icon-${base}-white.png`;
 
-  // Si no está activo → depender del theme
-  return theme === "dark"
-    ? `./icon-${base}-white.png`
-    : `./icon-${base}-black.png`;
-};
+    // Si no está activo → depender del theme
+    return theme === "dark"
+      ? `./icon-${base}-white.png`
+      : `./icon-${base}-black.png`;
+  };
 
   const sideBarItems = [
     { id: "rutinas", label: "Rutinas", icon: "rutinas" },
@@ -81,39 +81,31 @@ const PanelLogged = () => {
   ];
 
   const toggleTheme = () => {
-  const newTheme = theme === "light" ? "dark" : "light";
-  setTheme(newTheme);
-  localStorage.setItem("dashboardTheme", newTheme);
-  document.body.classList.toggle("dark", newTheme === "dark");
-};
+    const newTheme = theme === "light" ? "dark" : "light";
+    setTheme(newTheme);
+    localStorage.setItem("dashboardTheme", newTheme);
+    document.body.classList.toggle("dark", newTheme === "dark");
+  };
 
-const getSalirIcon = () => {
-  return theme === "dark"
-    ? "./icon-salir-white.png"
-    : "./icon-salir-black.png";
-};
-
+  const getSalirIcon = () => {
+    return theme === "dark"
+      ? "./icon-salir-white.png"
+      : "./icon-salir-black.png";
+  };
 
   return (
     <div className={customCss.containerPadre}>
       <div className={customCss.sidebar}>
         <div className={customCss.topSidebar}>
           <h3>TcnGym</h3>
+          <BtnTheme theme={theme} onToggle={toggleTheme} />
           <img
-  src={getSalirIcon()}
-  alt="icon-salir"
-  onClick={logout}
-  style={{ cursor: "pointer" }}
-/>
+            src={getSalirIcon()}
+            alt="icon-salir"
+            onClick={logout}
+            style={{ cursor: "pointer" }}
+          />
         </div>
-
-        <button
-  className={customCss.themeBtn}
-  onClick={toggleTheme}
->
-  {theme === "light" ? "🌙 Oscuro" : "☀️ Claro"}
-</button>
-
         {sideBarItems.map((item) => (
           <button
             key={item.id}

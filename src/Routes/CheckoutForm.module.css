@@ -1,5 +1,5 @@
 html, body { 
-  background-color: #04040C;
+  background-color: #04040C !important;
 }
 
 .checkoutContainer {
@@ -298,4 +298,10 @@ button.continue {
 }
 .mercadoPagoBtn:hover {
   background-color: #0090c7;
+}
+
+.headerImg {
+  width: 70px;
+  height: auto;
+  border-radius: 5px;
 }

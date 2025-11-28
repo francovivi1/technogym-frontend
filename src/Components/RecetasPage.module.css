@@ -5,7 +5,7 @@
 }
 
 .recetasPage h2 {
-    color: #090707;
+    color: var(--text-color);
     font-size: 27px;
     font-weight: 700;
 }
@@ -36,7 +36,7 @@
   left: 0;
   width: 100%;
   padding: 1rem;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
 }
 
 .cardSemana .overlay p {
@@ -53,22 +53,18 @@
 
 .filtros button {
   padding: 0.6rem 1.5rem;
-  border: 1px solid #000000;
+  border: 1px solid var(--black);
   background: transparent;
-  color: #0D0D0D;
+  color: var(--text-color);
   border-radius: 7px;
   cursor: pointer;
   font-weight: 500;
   font-size: 15px;
 }
 
-.filtros button:hover {
-  background: #ddd;
-}
-
 .filtros button.activo {
-  background: #000000;
-  color: #FFFFFF;
+  background: var(--black);
+  color: var(--white);
 }
 
 .listaRecetas {
@@ -79,12 +75,12 @@
 
 .cardLista {
   display: flex;
-  color: #090707;
+  color: var(--black);
   padding: 0.5rem;
   border-radius: 12px;
   cursor: pointer;
   gap: 1rem;
-  background-color: #09070710;
+  background-color: var(--background-cardLista);
 }
 
 .cardLista img {
@@ -96,4 +92,5 @@
 
 .cardLista .info h4 {
   margin: 0;
+  color: var(--black);
 }

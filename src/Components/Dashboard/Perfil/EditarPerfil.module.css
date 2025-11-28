@@ -9,7 +9,7 @@
 .perfilForm {
   display: flex;
   flex-direction: column;
-  background: white;
+  background: var(--background-Perfil);
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   padding: 30px 40px;
@@ -33,18 +33,18 @@
   font-weight: 600;
   font-size: 14px;
   margin-left: 0px;
-  color: #000;
+  color: var(--text-color);
 }
 
 input,
 select {
   width: 100%;
-  border: none;
+  padding: 6px;
   border-bottom: 1px solid #999;
-  padding: 4px 0;
+  border-radius: 6px;
+  border: none;
   font-size: 14px;
   outline: none;
-  border-radius: 0px;
 }
 
 input:focus,
@@ -74,7 +74,7 @@ select:focus {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background: white;
+  background: var(--background-Perfil);
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   padding: 25px;
@@ -90,7 +90,7 @@ select:focus {
   align-self: center;
   margin-top: 20px;
   background: #000;
-  color: white;
+  color: var(--text-color);
   border: none;
   border-radius: 5px;
   padding: 8px 18px;

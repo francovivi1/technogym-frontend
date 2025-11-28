@@ -42,6 +42,8 @@
   --select-option-focus: #f0f0f0;
   --select-selected-bg: #000000;
   --btnBr: #000000;
+  --background-cardLista: #09070710;
+  --background-Perfil: white;
 }
 
 body.dark {
@@ -72,6 +74,8 @@ body.dark {
   --card-button-bg-hover: #222222;
   --select-option-focus: #222222;
   --select-selected-bg: #ffffff;
+  --background-cardLista: #002a5779;
+  --background-Perfil: #002a5779;
 }
 
 html,

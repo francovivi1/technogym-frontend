@@ -41,10 +41,12 @@
   --card-button-bg-hover: #333333;
   --select-option-focus: #f0f0f0;
   --select-selected-bg: #000000;
+  --btnBr: #000000;
 }
 
 body.dark {
-  --bg-color: #0b0b0b;
+  --bg-color: #0A0D12;
+  --bg-panelBlack: #0A0A0A;
   --bg-soft: #131313;
   --card-bg: #161616;
   --card-soft: #1d1d1d;
@@ -54,6 +56,7 @@ body.dark {
   --primary: #1e90ff;
   --primary-dark: #0060bf;
   --danger: #ff6b6b;
+  --btnBr: #002A57;
 
   /* Mapear variables 'especiales' para dark */
   --white: #0b0b0b; /* invertimos la lógica: white variable será fondo oscuro */

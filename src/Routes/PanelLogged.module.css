@@ -7,7 +7,7 @@
 }
 
 .sidebar {
-  background-color: var(--sidebar-bg);
+  background-color: var(--bg-panelBlack);
   width: 320px;
   color: var(--text-color);
   display: flex;
@@ -20,7 +20,7 @@
 .sidebarBtn {
   background: transparent;
   border: none;
-  color: #000000;
+  color: var(--text-color);
   text-align: left;
   cursor: pointer;
   font-size: 22px;
@@ -105,6 +105,7 @@
 
 /* Botón tres puntitos */
 .dotsBtn {
+  color: var(--text-color);
   background: transparent;
   border: none;
   font-size: 22px;

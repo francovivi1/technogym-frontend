@@ -62,8 +62,15 @@ const PanelLogged = () => {
 
   if (!user) return <p>Cargando perfil...</p>;
 
-  const getIconSrc = (base, isActive) =>
-    `./icon-${base}-${isActive ? "white" : "black"}.png`;
+  const getIconSrc = (base, isActive) => {
+  // Prioridad: si está activo → siempre blanco
+  if (isActive) return `./icon-${base}-white.png`;
+
+  // Si no está activo → depender del theme
+  return theme === "dark"
+    ? `./icon-${base}-white.png`
+    : `./icon-${base}-black.png`;
+};
 
   const sideBarItems = [
     { id: "rutinas", label: "Rutinas", icon: "rutinas" },
@@ -80,6 +87,12 @@ const PanelLogged = () => {
   document.body.classList.toggle("dark", newTheme === "dark");
 };
 
+const getSalirIcon = () => {
+  return theme === "dark"
+    ? "./icon-salir-white.png"
+    : "./icon-salir-black.png";
+};
+
 
   return (
     <div className={customCss.containerPadre}>
@@ -87,11 +100,11 @@ const PanelLogged = () => {
         <div className={customCss.topSidebar}>
           <h3>TcnGym</h3>
           <img
-            src="./icon-salir.png"
-            alt="icon-salir"
-            onClick={logout}
-            style={{ cursor: "pointer" }}
-          />
+  src={getSalirIcon()}
+  alt="icon-salir"
+  onClick={logout}
+  style={{ cursor: "pointer" }}
+/>
         </div>
 
         <button

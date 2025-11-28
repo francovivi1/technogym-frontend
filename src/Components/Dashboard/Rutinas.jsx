@@ -142,20 +142,15 @@ const [filtroNivel, setFiltroNivel] = useState("Todas");
         )}
       </div>
 
-      {/* ---- DESKTOP: GRID COMPLETO ---- */}
-      <div className={customCss.desktopGrid}>
+<div className={customCss.desktopGrid}>
   {rutinasFiltradas.map((rutina) => (
-    <SwiperSlide key={rutina.id}>
-      <a
-        href={`/rutinas/${rutina.id}`}
-        className={customCss.cardLink}
-      >
+    <div key={rutina.id}>
+      <a href={`/plan-gratuito/${rutina.id}`} className={customCss.cardLink}>
         <div className={customCss.card}>
           <img
             src={`http://localhost:3000${rutina.imagen}`}
             alt={rutina.nombre}
           />
-
           <div className={customCss.cardOverlay}>
             <h3>{rutina.nombre}</h3>
             <p>
@@ -164,7 +159,7 @@ const [filtroNivel, setFiltroNivel] = useState("Todas");
           </div>
         </div>
       </a>
-    </SwiperSlide>
+    </div>
   ))}
 </div>
     </div>

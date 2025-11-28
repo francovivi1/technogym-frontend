@@ -1,7 +1,7 @@
 .container {
   width: 100%;
   min-height: 100vh;
-  background: #0c0c0c;
+  background: #090707;
   display: flex;
   justify-content: center;
   align-items: flex-start; 
@@ -12,18 +12,16 @@
 .card {
   width: 90%;
   max-width: 600px;
-
   background: rgba(255, 255, 255, 0.02);
   padding: 40px 40px 55px 40px; 
   border-radius: 18px;
-  border: 1px solid #1122DD;
+  border: 1px solid #097FD9;
   color: #fff;
-
   position: relative;
   overflow: hidden;
 
   /* IMAGEN DE FONDO */
-  background-image: url("/public/lock.png");
+  background-image: url("/lock.png");
   background-repeat: no-repeat;
   background-position: center 160px; 
   background-size: 60%;
@@ -67,6 +65,7 @@
   margin-bottom: 12px;
   font-weight: 500;
   color: #FFFFFF;
+  font-family: "Poppins", sans-serif;
 }
 
 /* LISTA */
@@ -80,6 +79,8 @@
   margin-bottom: 10px;
   position: relative;
   padding-left: 26px;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
 }
 
 .list li::before {
@@ -93,16 +94,19 @@
 
 /* BOTÓN */
 .btn {
-  width: 100%;
+  display: block;
+  width: 50%;
   padding: 14px 0;
-  background: #1122DD;
+  background: #097FD9;
   border: none;
   border-radius: 12px;
   color: white;
-  font-size: 17px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 500;
   cursor: pointer;
   transition: 0.25s;
+  font-family: "Poppins", sans-serif;
+  margin: 0 auto;
 }
 
 .btn:hover {
@@ -113,17 +117,20 @@
 .loginArea {
   text-align: center;
   margin-top: 20px;
-  font-size: 14px;
+  font-size: 15px;
   opacity: 0.9;
+  font-weight: 600;
 }
 
 .loginBtn {
-  color: #5d7bff;
+  color: #0b89e9;
   background: transparent;
   border: none;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 16px;
   padding-left: 4px;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
 }
 
 .loginBtn:hover {

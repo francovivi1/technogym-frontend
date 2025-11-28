@@ -155,7 +155,9 @@
 
 .selectReact {
   width: 180px;
+  color: black;
 }
+
 
 /* react-select overrides (global-scoped via module) */
 :global(.select__control) {

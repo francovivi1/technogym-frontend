@@ -22,6 +22,9 @@ import TerminosPage from "./Components/TerminosCondiciones/Termino";
 
 
 
+
+
+
 function App() {
   return (
     <Routes>
@@ -38,8 +41,7 @@ function App() {
         <Route path="/plan-pro/:id" element={<PlanPro />} />
         <Route path="/prolock" element={<ProLock />} />
         <Route path='/rutinas/:id' element={<PlanGratuito />} />
-        <Route path="/terminos" element={<TerminosPage />} />
-
+        <Route path='/terminos' element={<TerminosPage/>} />
       </Route>
 
       {/* Rutas privadas */}

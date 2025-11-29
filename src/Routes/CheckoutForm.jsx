@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import customCss from "./CheckoutForm.module.css";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import ErrorMessage from "../Components/ErrorMessage";
 
 const CheckoutForm = () => {
   const location = useLocation();
@@ -10,6 +11,8 @@ const CheckoutForm = () => {
   const [paymentResult, setPaymentResult] = useState(null); // 'success' | 'error' | null
   const [paymentInfo, setPaymentInfo] = useState(null); // info opcional retornada
   const [saving, setSaving] = useState(false);
+  const [aceptaTerminos, setAceptaTerminos] = useState(false);
+  const [terminosError, setTerminosError] = useState("");
 
   const [form, setForm] = useState({
     nombre: "",
@@ -95,6 +98,16 @@ const CheckoutForm = () => {
 
   // Flujo Mercado Pago: guardar usuario -> crear contratacion -> crear preferencia -> redirigir a init_point
   const handleMercadoPago = async () => {
+     let hasErrors = false;
+    if (!aceptaTerminos) {
+    setTerminosError("Debes aceptar los términos y condiciones para continuar.");
+    hasErrors = true;
+  } else {
+    setTerminosError("");
+  }
+
+  if (hasErrors) return;
+
     if (!plan) {
       console.error("No plan provided");
       navigate("/planes");
@@ -293,31 +306,16 @@ const CheckoutForm = () => {
         {/* STEP 1: Confirmar plan */}
         {step === 1 && plan && (
           <div className={customCss.planCard}>
-            <h4>{plan.nombre}</h4>
-            <p className={customCss.price}>
-              ${plan.precio} {plan.periodo ? `/ ${plan.periodo}` : "/ Mes"}
-            </p>
+            <h3 className={customCss.titulo}>{plan.nombre}</h3>
+            <h4 className={customCss.precio}>
+                          ${plan.precio} <span>/ Mes</span>
+                        </h4>
 
             <ul className={customCss.planFeatures}>
-              <li>
-                <span></span>✔ Acceso a TODAS las rutinas premium
-              </li>
-              <li>
-                <span></span>✔ Nuevos entrenamientos cada semana
-              </li>
-              <li>
-                <span></span>✔ Planes avanzados por objetivo
-              </li>
-              <li>
-                <span></span>✔ Soporte prioritario
-              </li>
-              <li>
-                <span></span>✔ Calculadora calorica
-              </li>
-              <li>
-                <span></span>✔ Planes nutricionales
-              </li>
-            </ul>
+                          {plan.caracteristicas?.map((item, index) => (
+                            <li key={index}>{item}</li>
+                          ))}
+                        </ul>
           </div>
         )}
 
@@ -461,15 +459,25 @@ const CheckoutForm = () => {
 </div>
 
             <div className={customCss.checkboxRow}>
-              <input
-                type="checkbox"
-                id="terms"
-                className={customCss.checkbox}
-              />
-              <label htmlFor="terms" className={customCss.labelTerms}>
-                Acepto los <a href="#">términos y condiciones</a>
-              </label>
-            </div>
+  <input
+    type="checkbox"
+    id="terms"
+    checked={aceptaTerminos}
+    onChange={(e) => {
+      setAceptaTerminos(e.target.checked);
+      if (e.target.checked) setTerminosError(""); // limpiar error
+    }}
+    className={`${customCss.checkbox} ${
+      terminosError ? customCss.errorInput : ""
+    }`}
+  />
+
+  <label htmlFor="terms" className={customCss.labelTerms}>
+    Acepto los <a href="/terminos" target="__blank">términos y condiciones</a>
+  </label>
+</div>
+
+{terminosError && <ErrorMessage message={terminosError} />}
           </div>
         )}
 

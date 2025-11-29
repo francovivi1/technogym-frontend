@@ -17,6 +17,9 @@ import CheckoutForm from './Routes/CheckoutForm';
 import PlanGratuito from './Components/Dashboard/Planes/PlanGratuito';
 import PlanPro from './Components/Dashboard/Planes/PlanPro';
 import ProLock from './Components/Dashboard/Planes/ProLock';
+import TerminosPage from "./Components/TerminosCondiciones/Termino";
+
+
 
 
 function App() {
@@ -35,6 +38,7 @@ function App() {
         <Route path="/plan-pro/:id" element={<PlanPro />} />
         <Route path="/prolock" element={<ProLock />} />
         <Route path='/rutinas/:id' element={<PlanGratuito />} />
+        <Route path="/terminos" element={<TerminosPage />} />
 
       </Route>
 

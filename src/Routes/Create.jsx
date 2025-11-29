@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import customCss from "./Create.module.css";
 import { useNavigate } from "react-router-dom";
-import ErrorMessage from "../Components/ErrorMessage";
+import ErrorMessageCreate from "../Components/ErrorMessageCreate";
 import Swal from "sweetalert2";
 import { Eye, EyeOff } from "lucide-react";
 
@@ -144,7 +144,7 @@ const Create = () => {
               nombreError ? customCss.errorInput : ""
             }`}
           />
-          {nombreError && <ErrorMessage message={nombreError} />}
+          {nombreError && <ErrorMessageCreate message={nombreError} />}
         </div>
 
         <div className={customCss.apellido}>
@@ -157,7 +157,7 @@ const Create = () => {
               apellidoError ? customCss.errorInput : ""
             }`}
           />
-          {apellidoError && <ErrorMessage message={apellidoError} />}
+          {apellidoError && <ErrorMessageCreate message={apellidoError} />}
         </div>
 
         <div className={customCss.correo}>
@@ -170,7 +170,7 @@ const Create = () => {
               emailError ? customCss.errorInput : ""
             }`}
           />
-          {emailError && <ErrorMessage message={emailError} />}
+          {emailError && <ErrorMessageCreate message={emailError} />}
         </div>
 
         <div className={customCss.direccion}>
@@ -183,7 +183,7 @@ const Create = () => {
               direccionError ? customCss.errorInput : ""
             }`}
           />
-          {direccionError && <ErrorMessage message={direccionError} />}
+          {direccionError && <ErrorMessageCreate message={direccionError} />}
         </div>
 
         <div className={customCss.contraseña}>
@@ -205,7 +205,7 @@ const Create = () => {
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           </div>
-          {passwordError && <ErrorMessage message={passwordError} />}
+          {passwordError && <ErrorMessageCreate message={passwordError} />}
         </div>
 
         <div className={customCss.contraseña}>
@@ -228,7 +228,7 @@ const Create = () => {
             </button>
           </div>
           {confirmPasswordError && (
-            <ErrorMessage message={confirmPasswordError} />
+            <ErrorMessageCreate message={confirmPasswordError} />
           )}
         </div>
         <button className={customCss.btnCrear} type="submit">

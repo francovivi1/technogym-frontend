@@ -138,10 +138,25 @@ html, body {
   font-weight: 500;
 }
 
-.price {
-  font-size: 1.5rem;
-  margin: 1rem 0;
+.titulo {
+  font-size: 2.7rem;
+  text-align: left;
   font-family: "Urbanist", sans-serif;
+  font-weight: 600;
+   padding: 0;
+  margin: 12px 0;
+}
+
+.precio {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.precio span {
+  font-size: 1.2rem;
+  color: #aaa;
 }
 
 .stepContent ul {
@@ -316,19 +331,23 @@ button.continue {
 
 .planFeatures li {
   list-style: none;
-  background: #0f1830;
-  padding: 14px 18px;
   border-radius: 10px;
   font-family: "Urbanist", sans-serif;
   display: flex;
   align-items: center;
   gap: 12px;
   font-size: 1.1rem;
-  border: 1px solid #1a2747;
+  margin-bottom: 0;
+ 
 }
 
 .planFeatures li span {
   font-size: 1.4rem;
+}
+
+.planFeatures li::before {
+  content: "✓";
+  color: #697793;
 }
 
 .metodoPagoFancy {

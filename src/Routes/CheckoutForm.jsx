@@ -102,7 +102,7 @@ const CheckoutForm = () => {
     }
 
     const token = sessionStorage.getItem("token");
-    
+
     if (!token) {
       // si no está logueado
       navigate("/login");
@@ -112,7 +112,7 @@ const CheckoutForm = () => {
     setSaving(true);
 
     try {
-      await saveUserData(token); 
+      await saveUserData(token);
       //  Crear contratacion
       const createContr = await fetch(
         `http://localhost:3000/contrataciones/contratar/${plan.id}`,
@@ -129,13 +129,11 @@ const CheckoutForm = () => {
 
       const contrJson = await createContr.json();
 
-const contratacionId =
-  contrJson.id ||
-  contrJson.contratacion?.id;  // si viene con mensaje
+      const contratacionId = contrJson.id || contrJson.contratacion?.id; // si viene con mensaje
 
-if (!contratacionId) {
-  throw new Error("No se recibió ID de contratación");
-}
+      if (!contratacionId) {
+        throw new Error("No se recibió ID de contratación");
+      }
 
       // 3) Crear preferencia de pago en backend
       // Le enviamos success/failure/pending que apunten a este frontend con ?result=...
@@ -146,33 +144,33 @@ if (!contratacionId) {
 
       const res = await fetch(
         `http://localhost:3000/contrataciones/${contratacionId}/contratar`,
-  {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify({
-      nombre: form.nombre,
-      email: form.email,
-      telefono: form.telefono,
-      provincia: form.provincia,
-      localidad: form.localidad,
-      nacimiento: form.nacimiento,
-      codigoPostal: form.codigoPostal,
-      calle: form.calle,
-      numero: form.numero,
-      piso: form.piso,
-      departamento: form.departamento,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            nombre: form.nombre,
+            email: form.email,
+            telefono: form.telefono,
+            provincia: form.provincia,
+            localidad: form.localidad,
+            nacimiento: form.nacimiento,
+            codigoPostal: form.codigoPostal,
+            calle: form.calle,
+            numero: form.numero,
+            piso: form.piso,
+            departamento: form.departamento,
 
-      backUrls: {
-        success: successUrl,
-        failure: failureUrl,
-        pending: pendingUrl,
-      }
-    }),
-  }
-);
+            backUrls: {
+              success: successUrl,
+              failure: failureUrl,
+              pending: pendingUrl,
+            },
+          }),
+        }
+      );
 
       if (!res.ok) {
         const txt = await res.text();
@@ -216,22 +214,22 @@ if (!contratacionId) {
     window.history.replaceState({}, "", url.toString());
   };
 
-    useEffect(() => {
-  const token = sessionStorage.getItem("token");
-  if (!token) return;
+  useEffect(() => {
+    const token = sessionStorage.getItem("token");
+    if (!token) return;
 
-  fetch("http://localhost:3000/users/me", {
-    headers: { Authorization: `Bearer ${token}` }
-  })
-    .then(r => r.json())
-    .then(u => {
-      setForm(prev => ({
-        ...prev,
-        nombre: u.nombre,
-        email: u.email,
-      }));
-    });
-}, []);
+    fetch("http://localhost:3000/users/me", {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((r) => r.json())
+      .then((u) => {
+        setForm((prev) => ({
+          ...prev,
+          nombre: u.nombre,
+          email: u.email,
+        }));
+      });
+  }, []);
   return (
     <div className={customCss.checkoutContainer}>
       <div className={customCss.logo}>
@@ -300,19 +298,25 @@ if (!contratacionId) {
               ${plan.precio} {plan.periodo ? `/ ${plan.periodo}` : "/ Mes"}
             </p>
 
-            <ul>
-              {plan.descripcion ? (
-                plan.descripcion.split("\n").map((line, index) => (
-                  <li key={index}>
-                    <span className={customCss.spanLi}>✓</span> {line}
-                  </li>
-                ))
-              ) : (
-                <li>
-                  <span className={customCss.spanLi}>✓</span> Suscripción al
-                  plan {plan.nombre}
-                </li>
-              )}
+            <ul className={customCss.planFeatures}>
+              <li>
+                <span></span>✔ Acceso a TODAS las rutinas premium
+              </li>
+              <li>
+                <span></span>✔ Nuevos entrenamientos cada semana
+              </li>
+              <li>
+                <span></span>✔ Planes avanzados por objetivo
+              </li>
+              <li>
+                <span></span>✔ Soporte prioritario
+              </li>
+              <li>
+                <span></span>✔ Calculadora calorica
+              </li>
+              <li>
+                <span></span>✔ Planes nutricionales
+              </li>
             </ul>
           </div>
         )}
@@ -435,17 +439,26 @@ if (!contratacionId) {
             </form>
 
             <h3 className={customCss.titlePago}>Forma de pago</h3>
-            <div className={customCss.metodoPago}>
-              <label>Mercado Pago</label>
-              <button
-                type="button"
-                onClick={handleMercadoPago}
-                className={customCss.mercadoPagoBtn}
-                disabled={saving}
-              >
-                {saving ? "Iniciando pago..." : "Pagar con Mercado Pago"}
-              </button>
-            </div>
+
+<div className={customCss.metodoPagoFancy}>
+  <div className={customCss.mercadoPagoHeader}>
+    <img
+      src="/mp.png"
+      alt="Mercado Pago"
+      className={customCss.mpIcon}
+    />
+    <p className={customCss.continuarPago}>Continuar con el pago seguro</p>
+  </div>
+
+  <button
+    type="button"
+    onClick={handleMercadoPago}
+    className={customCss.mercadoPagoBtnFancy}
+    disabled={saving}
+  >
+    {saving ? "Iniciando pago..." : "Pagar con Mercado Pago"}
+  </button>
+</div>
 
             <div className={customCss.checkboxRow}>
               <input

@@ -305,3 +305,80 @@ button.continue {
   height: auto;
   border-radius: 5px;
 }
+
+.planFeatures {
+  margin-top: 1.5rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.planFeatures li {
+  list-style: none;
+  background: #0f1830;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-family: "Urbanist", sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.1rem;
+  border: 1px solid #1a2747;
+}
+
+.planFeatures li span {
+  font-size: 1.4rem;
+}
+
+.metodoPagoFancy {
+  margin-top: 15px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.mercadoPagoHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.mpIcon {
+  width: 60px;
+  height: auto;
+}
+
+.mercadoPagoBtnFancy {
+  padding: 14px 20px;
+  width: 100%;
+  border-radius: 10px;
+  border: none;
+  background: #009ee3;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.mercadoPagoBtnFancy:hover {
+  background: #028ac5;
+}
+
+.mercadoPagoBtnFancy:disabled {
+  background: #5ab8dd;
+  cursor: default;
+}
+
+.continuarPago {
+  font-family: "Urbanist", sans-serif;
+  font-size: 15px;
+
+}

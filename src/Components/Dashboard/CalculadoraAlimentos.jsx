@@ -184,7 +184,7 @@ const CalculadoraAlimentos = () => {
 
           <div className={customCss.resultadoCard}>
             <h3>Por porción</h3>
-            <label>Porciones: </label>
+            <label className={customCss.porcionesLabel}>Porciones: </label>
             <input
               type="number"
               min="1"

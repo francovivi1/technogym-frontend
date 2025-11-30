@@ -25,6 +25,7 @@
   background-repeat: no-repeat;
   background-position: center 160px; 
   background-size: 60%;
+  margin-left: 1rem;
 }
 
 .card::before {
@@ -135,4 +136,15 @@
 
 .loginBtn:hover {
   text-decoration: underline;
+}
+
+.volver {
+ background-color: #007bff20;
+ padding: 10px 10px;
+ border-radius: 7px;
+  border: none;
+  color: #007bff;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 1rem;
 }

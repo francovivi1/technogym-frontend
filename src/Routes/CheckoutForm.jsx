@@ -44,6 +44,27 @@ const CheckoutForm = () => {
     }
   }, [plan, navigate]);
 
+  useEffect(() => {
+  async function verificarPlan() {
+    const token = sessionStorage.getItem("token");
+    if (!token) return;
+
+    const res = await fetch("http://localhost:3000/users/me/plan", {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    const data = await res.json();
+
+    // Tiene plan ACTIVO → bloquear checkout
+    if (data.miembro === true && data.estado === "activo") {
+      alert(
+        `Ya tenés un plan activo (${data.plan.nombre}). Tenés que cancelarlo desde "Dashboard > Perfil > Administrar Plan para cambiar de plan.`
+      );
+    }
+  }
+
+  verificarPlan();
+}, []);
   //--------------------------------------------------------------------------------------------------
 
   // Leer query param `result` que pone MercadoPago al volver
@@ -128,17 +149,28 @@ const CheckoutForm = () => {
       await saveUserData(token);
       //  Crear contratacion
       const createContr = await fetch(
-        `http://localhost:3000/contrataciones/contratar/${plan.id}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+  `http://localhost:3000/contrataciones/contratar/${plan.id}`,
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  }
+);
 
-      if (!createContr.ok) throw new Error("Error creando contratación");
+
+      if (!createContr.ok) {
+  const errorText = await createContr.text();
+
+  if (errorText.includes("Ya tenés un plan activo")) {
+    alert("Ya tenés un plan activo. Debés cancelarlo antes de contratar uno nuevo.");
+    navigate("/administrar-plan");
+    return;
+  }
+
+  throw new Error("Error creando contratación");
+}
 
       const contrJson = await createContr.json();
 
@@ -516,7 +548,7 @@ const CheckoutForm = () => {
             ) : (
               <>
                 <h4>El pago no pudo completarse</h4>
-                <p>
+                <p className={customCss.errorPago}>
                   Hubo un problema procesando el pago. Podés intentar
                   nuevamente.
                 </p>

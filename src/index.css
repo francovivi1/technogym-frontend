@@ -44,6 +44,7 @@
   --btnBr: #000000;
   --background-cardLista: #09070710;
   --background-Perfil: white;
+  --backgroundCheckout: #04040C;
 }
 
 body.dark {
@@ -76,6 +77,7 @@ body.dark {
   --select-selected-bg: #ffffff;
   --background-cardLista: #002a5779;
   --background-Perfil: #002a5779;
+  --backgroundCheckout: #04040C;
 }
 
 html,

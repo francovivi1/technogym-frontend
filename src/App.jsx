@@ -33,9 +33,6 @@ function App() {
         <Route path='/admin' element={<PanelAdmin />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
-        <Route path="/plan-pro/:id" element={<PlanPro />} />
-        <Route path="/prolock" element={<ProLock />} />
-        <Route path='/rutinas/:id' element={<PlanGratuito />} />
         <Route path='/terminos' element={<TerminosPage/>} />
       </Route>
 
@@ -49,6 +46,10 @@ function App() {
 
         {/* Si esta ruta la usás, la dejás también */}
         <Route path='/checkout-pago' element={<CheckoutForm />} />
+        
+        <Route path='/rutinas/:id' element={<PlanGratuito />} />
+        <Route path="/plan-pro/:id" element={<PlanPro />} />
+        <Route path="/prolock" element={<ProLock />} />
       </Route>
     </Routes>
   );

@@ -7,15 +7,16 @@ import "swiper/css/navigation";
 import { Navigation } from "swiper/modules";
 import Select from "react-select";
 import { AuthContext } from "../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 const Rutinas = () => {
   const [rutinas, setRutinas] = useState([]);
   const [busqueda, setBusqueda] = useState("");
-const [filtroDuracion, setFiltroDuracion] = useState("Todas");
-const [filtroNivel, setFiltroNivel] = useState("Todas");
+  const [filtroDuracion, setFiltroDuracion] = useState("Todas");
+  const [filtroNivel, setFiltroNivel] = useState("Todas");
   const [verTodoMobile, setVerTodoMobile] = useState(false);
   const { user } = useContext(AuthContext);
-  
+  const navigate = useNavigate();
 
   useEffect(() => {
     axios
@@ -41,6 +42,17 @@ const [filtroNivel, setFiltroNivel] = useState("Todas");
 
     return matchBusqueda && matchDuracion && matchNivel;
   });
+
+  const verDetalle = (rutina) => {
+  const isUserPro = user?.plan === "pro";
+
+  if (rutina.esPro && !isUserPro) {
+    return navigate("/prolock");
+  }
+
+  navigate(`/rutinas/${rutina.id}`);
+};
+  
 
   return (
     <div className={customCss.padre}>
@@ -151,27 +163,27 @@ const [filtroNivel, setFiltroNivel] = useState("Todas");
     const isPro = rutina.esPro;
     const isUserPro = user?.plan === "pro";
 
-    // Si la rutina es PRO y el usuario NO es PRO → link a ProLock
     const link = isPro && !isUserPro
       ? `/prolock`
       : `/rutinas/${rutina.id}`;
 
     return (
-      <a key={rutina.id} href={link} className={customCss.cardLink}>
-        <div className={`${customCss.card} ${isPro ? customCss.cardPro : ""}`}>
-          <img src={`http://localhost:3000${rutina.imagen}`} alt={rutina.nombre} />
+      <div
+  key={rutina.id}
+  className={`${customCss.card} ${isPro ? customCss.cardPro : ""}`}
+  onClick={() => verDetalle(rutina)}
+>
+  <img src={`http://localhost:3000${rutina.imagen}`} alt={rutina.nombre} />
 
-          {/* Mostrar badge PRO SOLO si el usuario NO es Pro */}
-          {isPro && !isUserPro && (
-            <div className={customCss.proBadge}>PRO 🔒</div>
-          )}
+  {isPro && !isUserPro && (
+    <div className={customCss.proBadge}>PRO 🔒</div>
+  )}
 
-          <div className={customCss.cardOverlay}>
-            <h3>{rutina.nombre}</h3>
-            <p>{rutina.duracion} min • {rutina.nivel}</p>
-          </div>
-        </div>
-      </a>
+  <div className={customCss.cardOverlay}>
+    <h3>{rutina.nombre}</h3>
+    <p>{rutina.duracion} min • {rutina.nivel}</p>
+  </div>
+</div>
     );
   })}
 </div>

@@ -5,9 +5,17 @@ import { useNavigate } from "react-router-dom";
 export default function ProLock() {
   const navigate = useNavigate();
 
+  const volver = () => {
+    navigate("/dashboard"); 
+  };
+
   return (
     <div className={styles.container}>
+      
       <div className={styles.card}>
+        <button className={styles.volver} onClick={volver}>
+        ← Volver
+      </button>
         <h1 className={styles.title}>Contenido exclusivo PRO</h1>
 
         <p className={styles.lockInfo}>

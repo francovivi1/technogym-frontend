@@ -9,6 +9,9 @@ const AdministrarPlan = () => {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
+  // -------------------------------------------------------
+  // MANEJAR CLICK EN "ÚNETE / CONTINUAR PAGO"
+  // -------------------------------------------------------
   const handleClick = async () => {
     try {
       const token =
@@ -26,7 +29,7 @@ const AdministrarPlan = () => {
       );
 
       if (pendiente) {
-        navigate(`/checkout-pago`, { state: { plan: pendiente.plan } });
+        navigate("/checkout-pago", { state: { plan: pendiente.plan } });
         return;
       }
 
@@ -37,6 +40,9 @@ const AdministrarPlan = () => {
     }
   };
 
+  // -------------------------------------------------------
+  // CANCELAR CONTRATACIÓN PENDIENTE
+  // -------------------------------------------------------
   const eliminarPendiente = async (id) => {
     if (!id) {
       console.error("No se recibió ID de contratación");
@@ -93,25 +99,25 @@ const AdministrarPlan = () => {
     }
   };
 
+  // -------------------------------------------------------
+  // CARGAR INFO DEL PLAN ACTIVO
+  // -------------------------------------------------------
   const cargarInfo = async () => {
-  try {
-    const token =
-      localStorage.getItem("token") || sessionStorage.getItem("token");
+    try {
+      const token =
+        localStorage.getItem("token") || sessionStorage.getItem("token");
 
-    const res = await axios.get("http://localhost:3000/users/me/plan", {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+      const res = await axios.get("http://localhost:3000/users/me/plan", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
 
-    setInfo(res.data);
-    
-    setLoading(false);
-  } catch (err) {
-    console.log("Error cargando plan", err);
-    setLoading(false);
-  }
-};
+      setInfo(res.data);
+      setLoading(false);
+    } catch (err) {
+      console.log("Error cargando plan", err);
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
     cargarInfo();
@@ -119,8 +125,16 @@ const AdministrarPlan = () => {
 
   if (loading) return <p>Cargando...</p>;
 
-  // Usuario sin plan
-  if (!info || info.miembro === false) {
+  // -------------------------------------------------------
+  // USUARIO SIN PLAN
+  // -------------------------------------------------------
+
+const noMiembro =
+  !info ||
+  info.estado === "pendiente" ||
+  info.miembro === false;
+
+  if (noMiembro) {
     return (
       <div className={customCss.container}>
         <div className={customCss.card}>
@@ -146,28 +160,28 @@ const AdministrarPlan = () => {
             <p className={customCss.texto}>
               {info?.estado === "pendiente" ? (
                 <>
-                  Detectamos una contratación pendiente.
-                  <br />
+                  Detectamos una contratación pendiente. <br />
                   Cuando el pago se confirme podrás acceder a todas las
                   funciones.
                 </>
               ) : (
                 <>
-                  Únete a TcnGym y ten acceso a todas nuestras <br /> increíbles
-                  funciones y Rutinas/Recetas creadas <br /> por nuestro equipo.
-                  ¡Te esperamos!
+                  Únete a TcnGym y ten acceso a todas nuestras <br />
+                  increíbles funciones y Rutinas/Recetas creadas <br />
+                  por nuestro equipo. ¡Te esperamos!
                 </>
               )}
             </p>
+
             {info?.estado === "pendiente" && (
-  <button
-    className={customCss.btnRojo}
-    onClick={() => eliminarPendiente(info.id_contratacion)}   // ← ACÁ
-    style={{ marginTop: "15px" }}
-  >
-    Cancelar esta contratación
-  </button>
-)}
+              <button
+                className={customCss.btnRojo}
+                onClick={() => eliminarPendiente(info.id_contratacion)}
+                style={{ marginTop: "15px" }}
+              >
+                Cancelar esta contratación
+              </button>
+            )}
           </div>
 
           <button className={customCss.btnAzul} onClick={handleClick}>
@@ -178,8 +192,69 @@ const AdministrarPlan = () => {
     );
   }
 
-  // Usuario con plan activo
-  const fecha = new Date(info.fecha).toLocaleDateString();
+  // -------------------------------------------------------
+  // USUARIO CON PLAN ACTIVO
+  // -------------------------------------------------------
+  const fechaInicio = info.fecha
+    ? new Date(info.fecha).toLocaleDateString()
+    : "-";
+
+  const fechaFin = info.planExpira
+    ? new Date(info.planExpira).toLocaleDateString()
+    : "-";
+
+  const cancelarPlan = async () => {
+    const confirm = await Swal.fire({
+      title: "¿Cancelar tu plan?",
+      text: "Conservarás el acceso hasta la fecha de vencimiento del ciclo ya pagado.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Sí, cancelar",
+      cancelButtonText: "No",
+    });
+
+    if (!confirm.isConfirmed) return;
+
+    try {
+      const token = sessionStorage.getItem("token");
+      const contratacionId = info.id_contratacion;
+
+      const res = await fetch(
+        `http://localhost:3000/contrataciones/cancelar/${contratacionId}`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      if (!res.ok) throw new Error("No se pudo cancelar");
+
+      const json = await res.json();
+
+      Swal.fire({
+        title: "Plan cancelado",
+        text: `Tu plan seguirá activo hasta el ${new Date(
+          json.planExpira
+        ).toLocaleDateString()}`,
+        icon: "success",
+      });
+
+      cargarInfo();
+    } catch (err) {
+      Swal.fire("Error", "No se pudo cancelar el plan.", "error");
+    }
+  };
+
+  const cambiarPlan = () => {
+    Swal.fire({
+      title: "No podés cambiar de plan todavía",
+      text: `Primero debés cancelar tu plan actual. Seguirá activo hasta: ${fechaFin}.`,
+      icon: "info",
+    });
+  };
 
   return (
     <div className={customCss.container}>
@@ -199,16 +274,32 @@ const AdministrarPlan = () => {
             <strong>Tu plan está activo</strong>
           </p>
 
+          {info.estado === "cancelado" && (
+            <p
+              className={customCss.texto}
+              style={{ color: "#ff5555", marginTop: "10px" }}
+            >
+              Tu plan fue cancelado. Seguirá activo hasta{" "}
+              <strong>{fechaFin}</strong> y no se renovará.
+            </p>
+          )}
+
           <p className={customCss.texto}>
             Suscripción: <strong>{info.plan.nombre}</strong>
             <br />
-            Contratado el: <strong>{fecha}</strong>
+            Contratado el: <strong>{fechaInicio}</strong>
+            <br />
+            Vence el: <strong>{fechaFin}</strong>
           </p>
         </div>
 
         <div className={customCss.botones}>
-          <button className={customCss.btnRojo}>Cancelar Plan</button>
-          <button className={customCss.btnAzul}>Cambiar Plan</button>
+          <button className={customCss.btnRojo} onClick={cancelarPlan}>
+            Cancelar Plan
+          </button>
+          <button className={customCss.btnAzul} onClick={cambiarPlan}>
+            Cambiar Plan
+          </button>
         </div>
       </div>
     </div>

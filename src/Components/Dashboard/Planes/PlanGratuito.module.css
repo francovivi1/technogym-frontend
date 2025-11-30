@@ -1,9 +1,9 @@
 
-.container {
-  background-color: #090707;
+.containerPlan {
+  background-color: var(--bg-color);
 }
 
-.planContainer {
+.planContainerr {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -12,15 +12,14 @@
   font-family: "Urbanist", sans-serif;
 }
 
-.titulo {
+.tituloPlan {
   font-size: 42px;
   margin-bottom: 30px;
   font-family: "Urbanist", sans-serif;
-  color: white;
+  color: var(--text-color);
 }
 
-.cardPlan {
-  background: #0e0e0f;
+.cardPlanRut {
   width: 90%;
   max-width: 600px;
   padding: 30px;
@@ -29,7 +28,7 @@
   background-color: #0D0D0D;
 }
 
-.subtitulo {
+.subtituloPlan {
   text-align: center;
   background: #050505;
   padding: 12px;
@@ -40,21 +39,21 @@
 }
 
 /* --- LISTA SCROLLEABLE --- */
-.lista-scroll {
+.listaScroll {
   max-height: 350px; /* 👉 altura del área scroll */
   overflow-y: auto;
   padding-right: 8px;
 }
 
 /* estilado del scrollbar */
-.lista-scroll::-webkit-scrollbar {
+.listaScroll::-webkit-scrollbar {
   width: 6px;
 }
-.lista-scroll::-webkit-scrollbar-track {
+.listaScroll::-webkit-scrollbar-track {
   background: #111;
   border-radius: 10px;
 }
-.lista-scroll::-webkit-scrollbar-thumb {
+.listaScroll::-webkit-scrollbar-thumb {
   background: #2a2a2a;
   border-radius: 10px;
 }
@@ -67,25 +66,40 @@
   margin-bottom: 20px;
 }
 
-.num {
+.numPlan {
   background: #0d152c;
-  color: white;
+  color: #ffffff;
   padding: 10px 15px;
   border-radius: 50%;
   font-size: 16px;
   font-weight: bold;
 }
 
-.nombre {
+.nombrePlan {
   flex: 1;
   margin-left: 15px;
   font-size: 18px;
 }
 
-.img-ej {
+.imgEj {
   width: 80px;
   height: 80px;
   border-radius: 12px;
   object-fit: cover;
   background: white;
 }
+
+.volver {
+  position: absolute;
+  top: 0;
+  left: 0;
+ background-color: #007bff20;
+ padding: 10px 10px;
+ border-radius: 7px;
+  border: none;
+  color: #007bff;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 2rem 2rem;
+}
+

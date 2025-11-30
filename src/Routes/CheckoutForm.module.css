@@ -1,6 +1,6 @@
-html, body { 
-  background-color: #04040C !important;
-}
+/* html, body { 
+  
+} */
 
 .checkoutContainer {
   display: flex;
@@ -9,6 +9,7 @@ html, body {
   justify-content: center;
   padding-top: 70px;
   padding-bottom: 70px;
+  background-color: var(--backgroundCheckout);
 }
 
 .titleH2 {
@@ -400,4 +401,8 @@ button.continue {
   font-family: "Urbanist", sans-serif;
   font-size: 15px;
 
+}
+
+.errorPago {
+  font-family: "Poppins", sans-serif;
 }

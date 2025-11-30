@@ -17,7 +17,12 @@ import CheckoutForm from './Routes/CheckoutForm';
 import PlanGratuito from './Components/Dashboard/Planes/PlanGratuito';
 import PlanPro from './Components/Dashboard/Planes/PlanPro';
 import ProLock from './Components/Dashboard/Planes/ProLock';
-import TerminosPage from './Components/TerminosCondiciones/Termino';
+import TerminosPage from "./Components/TerminosCondiciones/Termino";
+
+
+
+
+
 
 
 function App() {

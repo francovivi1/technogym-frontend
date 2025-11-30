@@ -1,59 +1,48 @@
-.overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.55);
+.pageWrapper {
+  width: 100%;
+  min-height: 100vh;
+  background: #f8f8f8;
+  padding: 40px 20px;
   display: flex;
   justify-content: center;
-  align-items: center;
-  z-index: 9999;
+  font-family: "Urbanist", sans-serif;
 }
 
-.modal {
-  background: #ffffff;
-  width: 90%;
-  max-width: 500px;
-  padding: 25px;
-  border-radius: 16px;
-  animation: fadeIn 0.25s ease-out;
-}
-
-.modal h2 {
-  margin-bottom: 12px;
-  font-size: 24px;
-}
-
-.modal p,
-.modal li {
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.closeBtn {
-  margin-top: 20px;
+.pageContainer {
+  background: #fff;
   width: 100%;
-  background: #0a74ff;
-  color: white;
-  font-size: 16px;
-  border: none;
-  padding: 12px;
-  border-radius: 10px;
-  cursor: pointer;
+  max-width: 900px;
+  padding: 50px 40px;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  color: #111;
 }
 
-.closeBtn:hover {
-  background: #095ed1;
+.pageContainer h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 25px;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.pageContainer h4 {
+  margin-top: 25px;
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.pageContainer p {
+  margin-bottom: 18px;
+  line-height: 1.6;
+  font-size: 1.05rem;
+}
+
+.pageContainer ul {
+  margin-left: 20px;
+  margin-bottom: 20px;
+}
+
+.pageContainer ul li {
+  margin-bottom: 8px;
+  font-size: 1.05rem;
 }

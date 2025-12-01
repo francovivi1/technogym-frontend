@@ -375,48 +375,48 @@ const Rutinas = () => {
               ¿Es PRO?
             </label>
 
-      
+            <div className={customCss.padreEjerc}>
+              <h3>Ejercicios</h3>
 
-<div className={customCss.padreEjerc}>
-            <h3>Ejercicios</h3>
+              {ejerciciosState.map((ejercicio, index) => (
+                <div key={index} style={{ marginBottom: "10px" }}>
+                  <input
+                    type="text"
+                    placeholder="Nombre ejercicio"
+                    value={ejercicio.nombre}
+                    onChange={(e) =>
+                      handleEjercicioChange(index, "nombre", e.target.value)
+                    }
+                    className={customCss.ejercicioInp}
+                  />
+                  <input
+                    type="file"
+                    onChange={(e) =>
+                      handleEjercicioFileChange(index, e.target.files[0])
+                    }
+                  />
+                  <button
+                    onClick={() => eliminarEjercicio(index)}
+                    className={customCss.eliminarDetalle}
+                  >
+                    Eliminar
+                  </button>
+                </div>
+              ))}
 
-            {ejerciciosState.map((ejercicio, index) => (
-              <div key={index} style={{ marginBottom: "10px" }}>
-                <input
-                  type="text"
-                  placeholder="Nombre ejercicio"
-                  value={ejercicio.nombre}
-                  onChange={(e) =>
-                    handleEjercicioChange(index, "nombre", e.target.value)
-                  }
-                  className={customCss.ejercicioInp}
-                />
-                <input
-                  type="file"
-                  onChange={(e) =>
-                    handleEjercicioFileChange(index, e.target.files[0])
-                  }
-                />
-                <button
-                  onClick={() => eliminarEjercicio(index)}
-                  className={customCss.eliminarDetalle}
-                >
-                  Eliminar
-                </button>
-              </div>
-            ))}
-
-            <button
-              onClick={agregarEjercicio}
-              className={customCss.agregarEjercicio}
-            >
-              Agregar ejercicio
-            </button>
-
+              <button
+                onClick={agregarEjercicio}
+                className={customCss.agregarEjercicio}
+              >
+                Agregar ejercicio
+              </button>
             </div>
 
             <div className={customCss.modalActions}>
-              <button onClick={() => setShowCreateModal(false)} className={customCss.eliminarBtn}>
+              <button
+                onClick={() => setShowCreateModal(false)}
+                className={customCss.eliminarBtn}
+              >
                 Cancelar
               </button>
               <button onClick={handleSave} className={customCss.saveBtn}>

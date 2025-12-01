@@ -1,7 +1,7 @@
 import React from "react";
-import customCss from "./termino.module.css";
+import customCss from "./Termino.module.css"
 
-export default function TerminosPage() {
+export default function Termino() {
   return (
     <div className={customCss.pageWrapper}>
       <div className={customCss.pageContainer}>

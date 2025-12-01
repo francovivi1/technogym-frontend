@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import customCss from "./RecetasPage.module.css";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../api";
 
 const categorias = ["Todas", "Desayuno", "Harinas", "Almuerzo", "Merienda", "Cena"];
 

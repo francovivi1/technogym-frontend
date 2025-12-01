@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import customCss from "./PlanGratuito.module.css";
+import { API_URL } from "../../../api";
 
 export default function PlanGratuito() {
   const { id } = useParams();                // ← ID de la rutina

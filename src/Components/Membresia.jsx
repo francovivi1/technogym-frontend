@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import axios from "axios";
 import customCss from "./Membresia.module.css";
+import { API_URL } from "../api";
 
 const Membresia = () => {
   const [planes, setPlanes] = useState([]);

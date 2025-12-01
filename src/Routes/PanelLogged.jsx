@@ -9,6 +9,7 @@ import CalculadoraAlimentos from "../Components/Dashboard/CalculadoraAlimentos";
 import CalculadoraCorporal from "../Components/Dashboard/CalculadoraCorporal";
 import Perfil from "../Components/Dashboard/Perfil";
 import BtnTheme from "../Components/btnTheme";
+import { API_URL } from "../api";
 
 const PanelLogged = () => {
   const navigate = useNavigate();

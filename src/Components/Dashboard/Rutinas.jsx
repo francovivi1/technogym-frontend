@@ -9,6 +9,7 @@ import Select from "react-select";
 import { AuthContext } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import { API_URL } from "../../api";
 
 const Rutinas = () => {
   const [rutinas, setRutinas] = useState([]);

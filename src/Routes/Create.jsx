@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import ErrorMessageCreate from "../Components/ErrorMessageCreate";
 import Swal from "sweetalert2";
 import { Eye, EyeOff } from "lucide-react";
+import { API_URL } from "../api";
 
 const Create = () => {
   const navigate = useNavigate();

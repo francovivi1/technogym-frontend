@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import customCss from "./CalculadoraAlimentos.module.css";
 import Select from "react-select";
+import { API_URL } from "../../api";
 
 const CalculadoraAlimentos = () => {
   const [ingredientesDisponibles, setIngredientesDisponibles] = useState([]);

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import customCss from "./Contact.module.css";
 import axios from "axios";
+import { API_URL } from "../api";
 
 const Contact = () => {
   const [form, setForm] = useState({

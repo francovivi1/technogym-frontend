@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Swal from "sweetalert2";
 import customCss from "./ForgotPassword.module.css"
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../api";
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState("");

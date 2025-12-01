@@ -3,6 +3,7 @@ import { AuthContext } from "../../../context/AuthContext";
 import customCss from "./PlanPro.module.css";
 import axios from "axios";
 import { useParams } from "react-router-dom";
+import { API_URL } from "../../../api";
 
 export default function PlanPro() {
   const { id } = useParams();

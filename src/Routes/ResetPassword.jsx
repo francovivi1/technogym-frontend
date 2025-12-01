@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import customCss from "./ResetPassword.module.css"
+import { API_URL } from "../api";
 
 const ResetPassword = () => {
   const [searchParams] = useSearchParams();

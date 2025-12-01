@@ -3,6 +3,7 @@ import axios from "axios";
 import customCss from "./AdministrarPlan.module.css";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import { API_URL } from "../../../api";
 
 const AdministrarPlan = () => {
   const [info, setInfo] = useState(null);

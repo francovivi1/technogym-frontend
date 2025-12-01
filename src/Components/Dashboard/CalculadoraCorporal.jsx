@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import Select from "react-select";
 import customCss from "./CalculadoraCorporal.module.css";
+import { API_URL } from "../../api";
 
 const CalculadoraCorporal = () => {
   const [form, setForm] = useState({

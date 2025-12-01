@@ -12,14 +12,12 @@ import BtnTheme from "../Components/btnTheme";
 
 const PanelLogged = () => {
   const navigate = useNavigate();
-  const { token, logout } = useContext(AuthContext);
+  const { token, logout, isPro } = useContext(AuthContext);
 
   const [view, setView] = useState("rutinas");
   const [showPopup, setShowPopup] = useState(false);
   const [user, setUser] = useState(null);
   const [theme, setTheme] = useState("light");
-
-  const isPro = user.contrataciones?.[0]?.plan?.nombre === "Pro";
 
   // 👉 Cargar última vista guardada al iniciar
   useEffect(() => {
@@ -62,38 +60,43 @@ const PanelLogged = () => {
     localStorage.setItem("lastView", newView);
   };
 
+  const sideBarItems = React.useMemo(() => {
+    return isPro
+      ? [
+          { id: "rutinas", label: "Rutinas", icon: "rutinas" },
+          { id: "nutricion", label: "Nutrición", icon: "nutricion" },
+          { id: "calculadora", label: "Calc. Nutricional", icon: "calculadora" },
+          { id: "calculadoraCorp", label: "Calc. Corporal", icon: "calculadora" },
+          { id: "perfil", label: "Perfil", icon: "perfil" },
+        ]
+      : [
+          { id: "rutinas", label: "Rutinas", icon: "rutinas" },
+          { id: "nutricion", label: "Nutrición", icon: "nutricion" },
+          { id: "perfil", label: "Perfil", icon: "perfil" },
+        ];
+  }, [isPro]);
+
+ useEffect(() => {
+  const allowedViews = sideBarItems.map(item => item.id);
+  const saved = localStorage.getItem("lastView");
+
+  if (saved && allowedViews.includes(saved)) {
+    setView(saved);
+  } else {
+    setView(allowedViews[0]);
+    localStorage.setItem("lastView", allowedViews[0]);
+  }
+}, [sideBarItems]);
+
   if (!user) return <p>Cargando perfil...</p>;
 
   const getIconSrc = (base, isActive) => {
-    // Prioridad: si está activo → siempre blanco
     if (isActive) return `./icon-${base}-white.png`;
 
-    // Si no está activo → depender del theme
     return theme === "dark"
       ? `./icon-${base}-white.png`
       : `./icon-${base}-black.png`;
   };
-
-  const sideBarItems = isPro
-  ? [
-      { id: "rutinas", label: "Rutinas", icon: "rutinas" },
-      { id: "nutricion", label: "Nutrición", icon: "nutricion" },
-      { id: "calculadora", label: "Calc. Nutricional", icon: "calculadora" },
-      { id: "calculadoraCorp", label: "Calc. Corporal", icon: "calculadora" },
-      { id: "perfil", label: "Perfil", icon: "perfil" },
-    ]
-  : [
-      { id: "rutinas", label: "Rutinas", icon: "rutinas" },
-      { id: "nutricion", label: "Nutrición", icon: "nutricion" },
-      { id: "perfil", label: "Perfil", icon: "perfil" },
-    ];
-
-    useEffect(() => {
-  const allowedViews = sideBarItems.map(item => item.id);
-  if (!allowedViews.includes(view)) {
-    setView(allowedViews[0]);
-  }
-}, [view, isPro]);
 
   const toggleTheme = () => {
     const newTheme = theme === "light" ? "dark" : "light";

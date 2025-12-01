@@ -15,7 +15,7 @@ const RecetasDetail = () => {
   useEffect(() => {
     const fetchReceta = async () => {
       try {
-        const res = await axios.get(`http://localhost:3000/recetas/${id}`);
+        const res = await axios.get(`${API_URL}/recetas/${id}`);
         setReceta(res.data);
       } catch (err) {
         console.error("Error al obtener detalle de receta:", err);
@@ -53,7 +53,7 @@ const RecetasDetail = () => {
       <div className={customCss.contenedor}>
         <div className={customCss.imagenContainer}>
           <img
-            src={receta.imagen ? `http://localhost:3000${receta.imagen}` : "/placeholder.png"}
+            src={receta.imagen ? `${API_URL}${receta.imagen}` : "/placeholder.png"}
             alt={receta.titulo || "Receta"}
           />
         </div>

@@ -49,7 +49,7 @@ const CheckoutForm = () => {
       const token = sessionStorage.getItem("token");
       if (!token) return;
 
-      const res = await fetch("http://localhost:3000/users/me/plan", {
+      const res = await fetch(`${API_URL}/users/me/plan`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -97,7 +97,7 @@ const CheckoutForm = () => {
   // Guardar datos del usuario (PUT /users/me) antes del pago
   const saveUserData = async (token) => {
     try {
-      const res = await fetch("http://localhost:3000/users/me", {
+      const res = await fetch(`${API_URL}/users/me`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -151,7 +151,7 @@ const CheckoutForm = () => {
       await saveUserData(token);
       //  Crear contratacion
       const createContr = await fetch(
-        `http://localhost:3000/contrataciones/contratar/${plan.id}`,
+        `${API_URL}/contrataciones/contratar/${plan.id}`,
         {
           method: "POST",
           headers: {
@@ -191,7 +191,7 @@ const CheckoutForm = () => {
       const pendingUrl = `${origin}/checkout-pago?result=pending`;
 
       const res = await fetch(
-        `http://localhost:3000/contrataciones/${contratacionId}/contratar`,
+        `${API_URL}/contrataciones/${contratacionId}/contratar`,
         {
           method: "POST",
           headers: {
@@ -266,7 +266,7 @@ const CheckoutForm = () => {
     const token = sessionStorage.getItem("token");
     if (!token) return;
 
-    fetch("http://localhost:3000/users/me", {
+    fetch(`${API_URL}/users/me`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((r) => r.json())

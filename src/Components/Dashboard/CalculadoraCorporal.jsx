@@ -27,7 +27,7 @@ const CalculadoraCorporal = () => {
     const pesoTotal = parseFloat(form.pesoKg || 0) + parseFloat(form.pesoGr || 0) / 1000;
 
     try {
-      const res = await axios.post("http://localhost:3000/calculadora/corporal", {
+      const res = await axios.post(`${API_URL}/calculadora/corporal`, {
         userId: 1,
         sexo: form.sexo,
         edad: form.edad,

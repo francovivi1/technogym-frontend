@@ -25,7 +25,7 @@ export const AuthProvider = ({ children }) => {
 
   const checkPlan = async (userData, jwt) => {
     try {
-      const res = await axios.get("http://localhost:3000/users/me/plan", {
+      const res = await axios.get(`${API_URL}/users/me/plan`, {
         headers: { Authorization: `Bearer ${jwt}` },
       });
 

@@ -15,7 +15,7 @@ const AdministrarPlan = () => {
       const token =
         localStorage.getItem("token") || sessionStorage.getItem("token");
 
-      const res = await axios.get("http://localhost:3000/users/me/plan", {
+      const res = await axios.get(`${API_URL}/users/me/plan`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -42,7 +42,7 @@ const AdministrarPlan = () => {
         localStorage.getItem("token") || sessionStorage.getItem("token");
 
       const res = await axios.get(
-        "http://localhost:3000/contrataciones/mis-planes",
+        `${API_URL}/contrataciones/mis-planes`,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -90,7 +90,7 @@ const AdministrarPlan = () => {
       const token = sessionStorage.getItem("token");
 
       const res = await fetch(
-        `http://localhost:3000/contrataciones/cancelar/${id}`,
+        `${API_URL}/contrataciones/cancelar/${id}`,
         {
           method: "POST",
           headers: {
@@ -137,7 +137,7 @@ const AdministrarPlan = () => {
       const contratacionId = info.id_contratacion;
 
       const res = await fetch(
-        `http://localhost:3000/contrataciones/cancelar/${contratacionId}`,
+        `${API_URL}/contrataciones/cancelar/${contratacionId}`,
         {
           method: "POST",
           headers: {

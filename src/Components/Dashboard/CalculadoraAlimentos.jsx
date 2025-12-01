@@ -16,7 +16,7 @@ const CalculadoraAlimentos = () => {
   useEffect(() => {
     const fetchIngredientes = async () => {
       try {
-        const res = await axios.get("http://localhost:3000/ingredientes");
+        const res = await axios.get(`${API_URL}/ingredientes`);
         const opciones = res.data.map((ing) => ({
           value: ing.nombre,
           label: ing.nombre.charAt(0).toUpperCase() + ing.nombre.slice(1),
@@ -49,7 +49,7 @@ const CalculadoraAlimentos = () => {
     setError("");
     try {
       const res = await axios.post(
-        "http://localhost:3000/ingredientes/calcular",
+        `${API_URL}/ingredientes/calcular`,
         { lista }
       );
       setResultado(res.data);

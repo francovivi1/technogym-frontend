@@ -18,8 +18,8 @@ const RecetasPage = () => {
     try {
       const url =
         categoria && categoria !== "Todas"
-          ? `http://localhost:3000/recetas?categoria=${categoria}`
-          : "http://localhost:3000/recetas";
+          ? `${API_URL}/recetas?categoria=${categoria}`
+          : `${API_URL}/recetas`;
       const res = await axios.get(url);
       setMeals(res.data || []);
     } catch (err) {
@@ -49,7 +49,7 @@ const RecetasPage = () => {
             onClick={() => verDetalle(meal)} 
           >
             <img
-              src={`http://localhost:3000${meal.imagen}`}
+              src={`${API_URL}${meal.imagen}`}
               alt={meal.titulo}
             />
             <div className={customCss.overlay}>
@@ -81,7 +81,7 @@ const RecetasPage = () => {
             onClick={() => verDetalle(meal)}
           >
             <img
-              src={`http://localhost:3000${meal.imagen}`}
+              src={`${API_URL}${meal.imagen}`}
               alt={meal.titulo}
             />
             <div className={customCss.info}>

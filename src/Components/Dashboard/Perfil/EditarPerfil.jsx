@@ -3,6 +3,7 @@ import axios from "axios";
 import customCss from "./EditarPerfil.module.css";
 import { AuthContext } from "../../../context/AuthContext";
 import Swal from "sweetalert2";
+import { API_URL } from "../../../api";
 
 const EditarPerfil = ({ usuario, onVolver, onUsuarioActualizado }) => {
   const { token } = useContext(AuthContext);
@@ -36,7 +37,7 @@ const EditarPerfil = ({ usuario, onVolver, onUsuarioActualizado }) => {
     const data = new FormData();
     data.append("avatar", avatarFile);
 
-    await axios.post("http://localhost:3000/users/me/avatar", data, {
+    await axios.post(`${API_URL}/users/me/avatar`, data, {
       headers: {
         Authorization: `Bearer ${token}`,
         "Content-Type": "multipart/form-data",
@@ -62,7 +63,7 @@ const EditarPerfil = ({ usuario, onVolver, onUsuarioActualizado }) => {
     try {
       // Actualizar los datos básicos
       await axios.put(
-        "http://localhost:3000/users/me",
+        `${API_URL}/users/me`,
         {
           nombre: form.nombre,
           apellido: form.apellido,
@@ -76,7 +77,7 @@ const EditarPerfil = ({ usuario, onVolver, onUsuarioActualizado }) => {
       await handleAvatarUpload();
 
       // Obtener usuario actualizado del backend
-      const resFinal = await axios.get("http://localhost:3000/users/me", {
+      const resFinal = await axios.get(`${API_URL}/users/me`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -138,7 +139,7 @@ const EditarPerfil = ({ usuario, onVolver, onUsuarioActualizado }) => {
 
   try {
     await axios.patch(
-      "http://localhost:3000/users/me/password",
+      `${API_URL}/users/me/password`,
       {
         oldPassword: passwords.anterior,
         newPassword: passwords.nueva,

@@ -36,7 +36,7 @@ const Rutinas = () => {
   // Traer rutinas (simplificado)
   const fetchRutinas = async () => {
     try {
-      const res = await axios.get("http://localhost:3000/rutinas");
+      const res = await axios.get(`${API_URL}/rutinas`);
       setRutinas(res.data);
     } catch (error) {
       console.error(error);
@@ -86,7 +86,7 @@ const Rutinas = () => {
       // Traer ejercicios del backend para la rutina seleccionada
       try {
         const res = await axios.get(
-          `http://localhost:3000/detalle-rutina/rutina/${rutina.id}`
+          `${API_URL}/detalle-rutina/rutina/${rutina.id}`
         );
         setEjerciciosState(
           res.data.length > 0
@@ -137,14 +137,14 @@ const Rutinas = () => {
     try {
       if (editingRoutine) {
         await axios.put(
-          `http://localhost:3000/rutinas/completa/${editingRoutine.id}`,
+          `${API_URL}/rutinas/completa/${editingRoutine.id}`,
           formData,
           {
             headers: { "Content-Type": "multipart/form-data" },
           }
         );
       } else {
-        await axios.post("http://localhost:3000/rutinas/completa", formData, {
+        await axios.post(`${API_URL}/rutinas/completa`, formData, {
           headers: { "Content-Type": "multipart/form-data" },
         });
       }
@@ -178,7 +178,7 @@ const Rutinas = () => {
     if (!result.isConfirmed) return;
 
     try {
-      await axios.delete(`http://localhost:3000/rutinas/completa/${id}`);
+      await axios.delete(`${API_URL}/rutinas/completa/${id}`);
       fetchRutinas();
 
       await Swal.fire({
@@ -283,7 +283,7 @@ const Rutinas = () => {
                 <SwiperSlide key={rutina.id}>
                   <div className={customCss.card}>
                     <img
-                      src={`http://localhost:3000${rutina.imagen}`}
+                      src={`${API_URL}${rutina.imagen}`}
                       alt={rutina.nombre}
                     />
                     <h3>{rutina.nombre}</h3>
@@ -306,7 +306,7 @@ const Rutinas = () => {
           <div className={customCss.grid}>
             {rutinasFiltradas.map((rutina) => (
               <div className={customCss.card} key={rutina.id}>
-                <img src={`http://localhost:3000${rutina.imagen}`} alt="" />
+                <img src={`${API_URL}${rutina.imagen}`} alt="" />
                 <h3>{rutina.nombre}</h3>
               </div>
             ))}
@@ -439,7 +439,7 @@ const Rutinas = () => {
               className={`${customCss.card} ${isPro ? customCss.cardPro : ""}`}
             >
               <img
-                src={`http://localhost:3000${rutina.imagen}`}
+                src={`${API_URL}${rutina.imagen}`}
                 alt={rutina.nombre}
               />
 

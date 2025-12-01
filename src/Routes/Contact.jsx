@@ -21,7 +21,7 @@ const Contact = () => {
     setEstado("Enviando...");
 
     try {
-      const res = await axios.post("http://localhost:3000/contact", form);
+      const res = await axios.post(`${API_URL}/contact`, form);
       if (res.data.success) {
         setEstado("Mensaje enviado correctamente.");
         setForm({

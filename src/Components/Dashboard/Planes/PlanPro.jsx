@@ -11,7 +11,7 @@ export default function PlanPro() {
   const [plan, setPlan] = useState(null);
 
   useEffect(() => {
-    axios.get(`http://localhost:3000/planes-pro/${id}`)
+    axios.get(`${API_URL}/planes-pro/${id}`)
       .then(res => setPlan(res.data))
       .catch(console.error);
   }, [id]);

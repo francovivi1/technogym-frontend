@@ -12,7 +12,7 @@ const Membresia = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:3000/planes/todos")
+      .get(`${API_URL}/planes/todos`)
       .then((res) => setPlanes(res.data))
       .catch((err) => console.error("Error cargando planes", err));
   }, []);

@@ -10,7 +10,7 @@ export default function PlanGratuito() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:3000/detalle-rutina/rutina/${id}`)
+      .get(`${API_URL}/detalle-rutina/rutina/${id}`)
       .then((res) => setEjercicios(res.data))   // ← guarda ejercicios reales
       .catch((err) => console.error(err));
   }, [id]);
@@ -38,7 +38,7 @@ export default function PlanGratuito() {
                 <p className={customCss.nombrePlan}>{e.nombre}</p>
 
                 <img
-                  src={`http://localhost:3000${e.img}`}   // ← IMAGEN DEL BACKEND
+                  src={`${API_URL}${e.img}`}   // ← IMAGEN DEL BACKEND
                   alt={e.nombre}
                   className={customCss.imgEj}
                 />

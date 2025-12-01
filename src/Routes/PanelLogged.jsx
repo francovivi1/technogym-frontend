@@ -43,7 +43,7 @@ const PanelLogged = () => {
     }
 
     axios
-      .get("http://localhost:3000/users/me", {
+      .get(`${API_URL}/users/me`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => setUser(res.data))

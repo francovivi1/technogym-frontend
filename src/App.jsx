@@ -17,7 +17,8 @@ import CheckoutForm from './Routes/CheckoutForm';
 import PlanGratuito from './Components/Dashboard/Planes/PlanGratuito';
 import PlanPro from './Components/Dashboard/Planes/PlanPro';
 import ProLock from './Components/Dashboard/Planes/ProLock';
-import Termino from './Components/TerminosCondiciones/termino';
+import TerminosCondiciones from './Components/TerminosCondiciones';
+
 
 function App() {
   return (
@@ -32,7 +33,7 @@ function App() {
         <Route path='/admin' element={<PanelAdmin />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
-        <Route path='/terminos' element={<Termino/>} />
+        <Route path='/terminos' element={<TerminosCondiciones/>} />
       </Route>
 
       {/* Rutas privadas */}

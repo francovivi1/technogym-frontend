@@ -19,12 +19,6 @@ import PlanPro from './Components/Dashboard/Planes/PlanPro';
 import ProLock from './Components/Dashboard/Planes/ProLock';
 import TerminosPage from "./Components/TerminosCondiciones/Termino";
 
-
-
-
-
-
-
 function App() {
   return (
     <Routes>

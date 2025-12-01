@@ -19,6 +19,8 @@ const PanelLogged = () => {
   const [user, setUser] = useState(null);
   const [theme, setTheme] = useState("light");
 
+  const isPro = user.contrataciones?.[0]?.plan?.nombre === "Pro";
+
   // 👉 Cargar última vista guardada al iniciar
   useEffect(() => {
     const saved = localStorage.getItem("lastView");
@@ -72,13 +74,26 @@ const PanelLogged = () => {
       : `./icon-${base}-black.png`;
   };
 
-  const sideBarItems = [
-    { id: "rutinas", label: "Rutinas", icon: "rutinas" },
-    { id: "nutricion", label: "Nutrición", icon: "nutricion" },
-    { id: "calculadora", label: "Calc. Nutricional", icon: "calculadora" },
-    { id: "calculadoraCorp", label: "Calc. Corporal", icon: "calculadora" },
-    { id: "perfil", label: "Perfil", icon: "perfil" },
-  ];
+  const sideBarItems = isPro
+  ? [
+      { id: "rutinas", label: "Rutinas", icon: "rutinas" },
+      { id: "nutricion", label: "Nutrición", icon: "nutricion" },
+      { id: "calculadora", label: "Calc. Nutricional", icon: "calculadora" },
+      { id: "calculadoraCorp", label: "Calc. Corporal", icon: "calculadora" },
+      { id: "perfil", label: "Perfil", icon: "perfil" },
+    ]
+  : [
+      { id: "rutinas", label: "Rutinas", icon: "rutinas" },
+      { id: "nutricion", label: "Nutrición", icon: "nutricion" },
+      { id: "perfil", label: "Perfil", icon: "perfil" },
+    ];
+
+    useEffect(() => {
+  const allowedViews = sideBarItems.map(item => item.id);
+  if (!allowedViews.includes(view)) {
+    setView(allowedViews[0]);
+  }
+}, [view, isPro]);
 
   const toggleTheme = () => {
     const newTheme = theme === "light" ? "dark" : "light";

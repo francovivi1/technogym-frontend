@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import Select from "react-select";
-import customCss from "./calculadoraCorporal.module.css";
+import customCss from "./CalculadoraCorporal.module.css";
 
 const CalculadoraCorporal = () => {
   const [form, setForm] = useState({

@@ -1,5 +1,5 @@
 .contenedor {
-  background-image: url('./membresia.png');
+  background-image: url('/membresia.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

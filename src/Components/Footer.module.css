@@ -1,5 +1,5 @@
 .footer {
-    background-image: url('./fondoFooter.png');
+    background-image: url('/fondoFooter.png');
      background-size: cover;
      background-repeat: no-repeat;
   background-position: center center;

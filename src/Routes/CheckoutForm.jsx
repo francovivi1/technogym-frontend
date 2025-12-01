@@ -45,26 +45,26 @@ const CheckoutForm = () => {
   }, [plan, navigate]);
 
   useEffect(() => {
-  async function verificarPlan() {
-    const token = sessionStorage.getItem("token");
-    if (!token) return;
+    async function verificarPlan() {
+      const token = sessionStorage.getItem("token");
+      if (!token) return;
 
-    const res = await fetch("http://localhost:3000/users/me/plan", {
-      headers: { Authorization: `Bearer ${token}` },
-    });
+      const res = await fetch("http://localhost:3000/users/me/plan", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
 
-    const data = await res.json();
+      const data = await res.json();
 
-    // Tiene plan ACTIVO → bloquear checkout
-    if (data.miembro === true && data.estado === "activo") {
-      alert(
-        `Ya tenés un plan activo (${data.plan.nombre}). Tenés que cancelarlo desde "Dashboard > Perfil > Administrar Plan para cambiar de plan.`
-      );
+      // Tiene plan ACTIVO → bloquear checkout
+      if (data.miembro === true && data.estado === "activo") {
+        alert(
+          `Ya tenés un plan activo (${data.plan.nombre}). Tenés que cancelarlo desde "Dashboard > Perfil > Administrar Plan para cambiar de plan.`
+        );
+      }
     }
-  }
 
-  verificarPlan();
-}, []);
+    verificarPlan();
+  }, []);
   //--------------------------------------------------------------------------------------------------
 
   // Leer query param `result` que pone MercadoPago al volver
@@ -119,15 +119,17 @@ const CheckoutForm = () => {
 
   // Flujo Mercado Pago: guardar usuario -> crear contratacion -> crear preferencia -> redirigir a init_point
   const handleMercadoPago = async () => {
-     let hasErrors = false;
+    let hasErrors = false;
     if (!aceptaTerminos) {
-    setTerminosError("Debes aceptar los términos y condiciones para continuar.");
-    hasErrors = true;
-  } else {
-    setTerminosError("");
-  }
+      setTerminosError(
+        "Debes aceptar los términos y condiciones para continuar."
+      );
+      hasErrors = true;
+    } else {
+      setTerminosError("");
+    }
 
-  if (hasErrors) return;
+    if (hasErrors) return;
 
     if (!plan) {
       console.error("No plan provided");
@@ -149,28 +151,29 @@ const CheckoutForm = () => {
       await saveUserData(token);
       //  Crear contratacion
       const createContr = await fetch(
-  `http://localhost:3000/contrataciones/contratar/${plan.id}`,
-  {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-  }
-);
-
+        `http://localhost:3000/contrataciones/contratar/${plan.id}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
       if (!createContr.ok) {
-  const errorText = await createContr.text();
+        const errorText = await createContr.text();
 
-  if (errorText.includes("Ya tenés un plan activo")) {
-    alert("Ya tenés un plan activo. Debés cancelarlo antes de contratar uno nuevo.");
-    navigate("/administrar-plan");
-    return;
-  }
+        if (errorText.includes("Ya tenés un plan activo")) {
+          alert(
+            "Ya tenés un plan activo. Debés cancelarlo antes de contratar uno nuevo."
+          );
+          navigate("/administrar-plan");
+          return;
+        }
 
-  throw new Error("Error creando contratación");
-}
+        throw new Error("Error creando contratación");
+      }
 
       const contrJson = await createContr.json();
 
@@ -340,14 +343,14 @@ const CheckoutForm = () => {
           <div className={customCss.planCard}>
             <h3 className={customCss.titulo}>{plan.nombre}</h3>
             <h4 className={customCss.precio}>
-                          ${plan.precio} <span>/ Mes</span>
-                        </h4>
+              ${plan.precio} <span>/ Mes</span>
+            </h4>
 
             <ul className={customCss.planFeatures}>
-                          {plan.caracteristicas?.map((item, index) => (
-                            <li key={index}>{item}</li>
-                          ))}
-                        </ul>
+              {plan.caracteristicas?.map((item, index) => (
+                <li key={index}>{item}</li>
+              ))}
+            </ul>
           </div>
         )}
 
@@ -470,46 +473,51 @@ const CheckoutForm = () => {
 
             <h3 className={customCss.titlePago}>Forma de pago</h3>
 
-<div className={customCss.metodoPagoFancy}>
-  <div className={customCss.mercadoPagoHeader}>
-    <img
-      src="/mp.png"
-      alt="Mercado Pago"
-      className={customCss.mpIcon}
-    />
-    <p className={customCss.continuarPago}>Continuar con el pago seguro</p>
-  </div>
+            <div className={customCss.metodoPagoFancy}>
+              <div className={customCss.mercadoPagoHeader}>
+                <img
+                  src="/mp.png"
+                  alt="Mercado Pago"
+                  className={customCss.mpIcon}
+                />
+                <p className={customCss.continuarPago}>
+                  Continuar con el pago seguro
+                </p>
+              </div>
 
-  <button
-    type="button"
-    onClick={handleMercadoPago}
-    className={customCss.mercadoPagoBtnFancy}
-    disabled={saving}
-  >
-    {saving ? "Iniciando pago..." : "Pagar con Mercado Pago"}
-  </button>
-</div>
+              <button
+                type="button"
+                onClick={handleMercadoPago}
+                className={customCss.mercadoPagoBtnFancy}
+                disabled={saving}
+              >
+                {saving ? "Iniciando pago..." : "Pagar con Mercado Pago"}
+              </button>
+            </div>
 
             <div className={customCss.checkboxRow}>
-  <input
-    type="checkbox"
-    id="terms"
-    checked={aceptaTerminos}
-    onChange={(e) => {
-      setAceptaTerminos(e.target.checked);
-      if (e.target.checked) setTerminosError(""); // limpiar error
-    }}
-    className={`${customCss.checkbox} ${
-      terminosError ? customCss.errorInput : ""
-    }`}
-  />
+              <input
+                type="checkbox"
+                id="terms"
+                checked={aceptaTerminos}
+                onChange={(e) => {
+                  setAceptaTerminos(e.target.checked);
+                  if (e.target.checked) setTerminosError(""); // limpiar error
+                }}
+                className={`${customCss.checkbox} ${
+                  terminosError ? customCss.errorInput : ""
+                }`}
+              />
 
-  <label htmlFor="terms" className={customCss.labelTerms}>
-    Acepto los <a href="/terminos" target="__blank">términos y condiciones</a>
-  </label>
-</div>
+              <label htmlFor="terms" className={customCss.labelTerms}>
+                Acepto los{" "}
+                <a href="/terminos" target="__blank">
+                  términos y condiciones
+                </a>
+              </label>
+            </div>
 
-{terminosError && <ErrorMessage message={terminosError} />}
+            {terminosError && <ErrorMessage message={terminosError} />}
           </div>
         )}
 

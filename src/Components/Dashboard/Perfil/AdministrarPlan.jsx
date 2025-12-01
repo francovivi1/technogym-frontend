@@ -9,9 +9,33 @@ const AdministrarPlan = () => {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
-  // -------------------------------------------------------
-  // MANEJAR CLICK EN "ÚNETE / CONTINUAR PAGO"
-  // -------------------------------------------------------
+  // Cargar info del plan del usuario
+  const cargarInfo = async () => {
+    try {
+      const token =
+        localStorage.getItem("token") || sessionStorage.getItem("token");
+
+      const res = await axios.get("http://localhost:3000/users/me/plan", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      setInfo(res.data);
+      setLoading(false);
+    } catch (err) {
+      console.error("Error cargando plan", err);
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    cargarInfo();
+  }, []);
+
+  if (loading) return <p>Cargando...</p>;
+
+  const hoy = new Date();
+
+  // Manejo click para unirse o continuar pago pendiente
   const handleClick = async () => {
     try {
       const token =
@@ -40,12 +64,9 @@ const AdministrarPlan = () => {
     }
   };
 
-  // -------------------------------------------------------
-  // CANCELAR CONTRATACIÓN PENDIENTE
-  // -------------------------------------------------------
+  // Cancelar contratación pendiente
   const eliminarPendiente = async (id) => {
     if (!id) {
-      console.error("No se recibió ID de contratación");
       Swal.fire({
         title: "Error",
         text: "No se encontró la contratación pendiente.",
@@ -88,9 +109,8 @@ const AdministrarPlan = () => {
         showConfirmButton: false,
       });
 
-      cargarInfo(); // refresca
+      cargarInfo();
     } catch (err) {
-      console.error(err);
       Swal.fire({
         title: "Error",
         text: "No se pudo cancelar la contratación.",
@@ -99,110 +119,7 @@ const AdministrarPlan = () => {
     }
   };
 
-  // -------------------------------------------------------
-  // CARGAR INFO DEL PLAN ACTIVO
-  // -------------------------------------------------------
-  const cargarInfo = async () => {
-    try {
-      const token =
-        localStorage.getItem("token") || sessionStorage.getItem("token");
-
-      const res = await axios.get("http://localhost:3000/users/me/plan", {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-
-      setInfo(res.data);
-      setLoading(false);
-    } catch (err) {
-      console.log("Error cargando plan", err);
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    cargarInfo();
-  }, []);
-
-  if (loading) return <p>Cargando...</p>;
-
-  // -------------------------------------------------------
-  // USUARIO SIN PLAN
-  // -------------------------------------------------------
-
-const noMiembro =
-  !info ||
-  info.estado === "pendiente" ||
-  info.miembro === false;
-
-  if (noMiembro) {
-    return (
-      <div className={customCss.container}>
-        <div className={customCss.card}>
-          <div className={customCss.info}>
-            <div className={customCss.header}>
-              <img src="/logo.png" alt="logo" className={customCss.logo} />
-              <h4>TcnGym</h4>
-            </div>
-
-            <p className={customCss.noMiembro}>
-              <img
-                src="./cruzRoja.png"
-                alt=""
-                className={customCss.iconoError}
-              />
-              <strong>
-                {info?.estado === "pendiente"
-                  ? "Tu pago está pendiente"
-                  : "No eres miembro de TcnGym"}
-              </strong>
-            </p>
-
-            <p className={customCss.texto}>
-              {info?.estado === "pendiente" ? (
-                <>
-                  Detectamos una contratación pendiente. <br />
-                  Cuando el pago se confirme podrás acceder a todas las
-                  funciones.
-                </>
-              ) : (
-                <>
-                  Únete a TcnGym y ten acceso a todas nuestras <br />
-                  increíbles funciones y Rutinas/Recetas creadas <br />
-                  por nuestro equipo. ¡Te esperamos!
-                </>
-              )}
-            </p>
-
-            {info?.estado === "pendiente" && (
-              <button
-                className={customCss.btnRojo}
-                onClick={() => eliminarPendiente(info.id_contratacion)}
-                style={{ marginTop: "15px" }}
-              >
-                Cancelar esta contratación
-              </button>
-            )}
-          </div>
-
-          <button className={customCss.btnAzul} onClick={handleClick}>
-            Únete a TcnGym
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  // -------------------------------------------------------
-  // USUARIO CON PLAN ACTIVO
-  // -------------------------------------------------------
-  const fechaInicio = info.fecha
-    ? new Date(info.fecha).toLocaleDateString()
-    : "-";
-
-  const fechaFin = info.planExpira
-    ? new Date(info.planExpira).toLocaleDateString()
-    : "-";
-
+  // Cancelar plan activo
   const cancelarPlan = async () => {
     const confirm = await Swal.fire({
       title: "¿Cancelar tu plan?",
@@ -248,13 +165,104 @@ const noMiembro =
     }
   };
 
+  // Cambiar plan (mostrar mensaje que debe cancelar primero)
   const cambiarPlan = () => {
+    const fechaFin = info.planExpira
+      ? new Date(info.planExpira).toLocaleDateString()
+      : "-";
+
     Swal.fire({
       title: "No podés cambiar de plan todavía",
       text: `Primero debés cancelar tu plan actual. Seguirá activo hasta: ${fechaFin}.`,
       icon: "info",
     });
   };
+
+  // Casos para mostrar vistas diferentes
+  if (!info || (info.miembro === false && info.estado !== "pendiente")) {
+    // Usuario sin plan (gratuito)
+    return (
+      <div className={customCss.container}>
+        <div className={customCss.card}>
+          <div className={customCss.info}>
+            <div className={customCss.header}>
+              <img src="/logo.png" alt="logo" className={customCss.logo} />
+              <h4>TcnGym</h4>
+            </div>
+
+            <p className={customCss.noMiembro}>
+              <img
+                src="./cruzRoja.png"
+                alt="icono-error"
+                className={customCss.iconoError}
+              />
+              <strong>No eres miembro de TcnGym</strong>
+            </p>
+
+            <p className={customCss.texto}>
+              Únete a TcnGym y ten acceso a todas nuestras <br />
+              increíbles funciones y Rutinas/Recetas creadas <br />
+              por nuestro equipo. ¡Te esperamos!
+            </p>
+          </div>
+
+          <button className={customCss.btnAzul} onClick={handleClick}>
+            Únete a TcnGym
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (info.estado === "pendiente") {
+    // Pago pendiente
+    return (
+      <div className={customCss.container}>
+        <div className={customCss.card}>
+          <div className={customCss.info}>
+            <div className={customCss.header}>
+              <img src="/logo.png" alt="logo" className={customCss.logo} />
+              <h4>TcnGym</h4>
+            </div>
+
+            <p className={customCss.noMiembro}>
+              <img
+                src="./cruzRoja.png"
+                alt="icono-error"
+                className={customCss.iconoError}
+              />
+              <strong>Tu pago está pendiente</strong>
+            </p>
+
+            <p className={customCss.texto}>
+              Detectamos una contratación pendiente. <br />
+              Cuando el pago se confirme podrás acceder a todas las funciones.
+            </p>
+
+            <button
+              className={customCss.btnRojo}
+              onClick={() => eliminarPendiente(info.id_contratacion)}
+              style={{ marginTop: "15px" }}
+            >
+              Cancelar esta contratación
+            </button>
+          </div>
+
+          <button className={customCss.btnAzul} onClick={handleClick}>
+            Continuar con el pago
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Plan activo
+  const fechaInicio = info.fechaInicio
+    ? new Date(info.fechaInicio).toLocaleDateString()
+    : "-";
+  const fechaFin = info.planExpira
+    ? new Date(info.planExpira).toLocaleDateString()
+    : "-";
 
   return (
     <div className={customCss.container}>
@@ -285,7 +293,7 @@ const noMiembro =
           )}
 
           <p className={customCss.texto}>
-            Suscripción: <strong>{info.plan.nombre}</strong>
+            Suscripción: <strong>{info?.plan?.nombre ?? "-"}</strong>
             <br />
             Contratado el: <strong>{fechaInicio}</strong>
             <br />

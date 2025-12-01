@@ -45,6 +45,7 @@
   --background-cardLista: #09070710;
   --background-Perfil: white;
   --backgroundCheckout: #04040C;
+  --backgroundPadreEjerc: rgb(235, 235, 235);
 }
 
 body.dark {
@@ -78,6 +79,7 @@ body.dark {
   --background-cardLista: #002a5779;
   --background-Perfil: #002a5779;
   --backgroundCheckout: #04040C;
+  --backgroundPadreEjerc: #0A0D12;
 }
 
 html,

@@ -52,6 +52,14 @@ select:focus {
   border-bottom: 1px solid #000;
 }
 
+.inpEdit {
+  border: 1px solid black !important;
+}
+
+.selectInp {
+  border: 1px solid black;
+}
+
 .saveButton {
   align-self: flex-end;
   margin-top: 20px;
@@ -90,7 +98,7 @@ select:focus {
   align-self: center;
   margin-top: 20px;
   background: #000;
-  color: var(--text-color);
+  color: white;
   border: none;
   border-radius: 5px;
   padding: 8px 18px;

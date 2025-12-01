@@ -186,7 +186,7 @@ const EditarPerfil = ({ usuario, onVolver, onUsuarioActualizado }) => {
         <div className={customCss.grid}>
           <div>
             <label className={customCss.labelNombre}>Nombre *</label>
-            <input name="nombre" value={form.nombre} onChange={handleChange} />
+            <input name="nombre" value={form.nombre} onChange={handleChange} className={customCss.inpEdit} />
           </div>
 
           <div>
@@ -195,6 +195,7 @@ const EditarPerfil = ({ usuario, onVolver, onUsuarioActualizado }) => {
               name="apellido"
               value={form.apellido}
               onChange={handleChange}
+              className={customCss.inpEdit}
             />
           </div>
 
@@ -211,7 +212,7 @@ const EditarPerfil = ({ usuario, onVolver, onUsuarioActualizado }) => {
 
           <div>
             <label className={customCss.labelGen}>Género</label>
-            <select name="genero" value={form.genero} onChange={handleChange}>
+            <select name="genero" value={form.genero} onChange={handleChange} className={customCss.selectInp}>
               <option value="">Seleccionar</option>
               <option value="MASCULINO">Masculino</option>
               <option value="FEMENINO">Femenino</option>
@@ -235,6 +236,7 @@ const EditarPerfil = ({ usuario, onVolver, onUsuarioActualizado }) => {
           placeholder="Contraseña Anterior"
           value={passwords.anterior}
           onChange={handlePassChange}
+          className={customCss.inpEdit}
         />
         <input
           type="password"
@@ -242,6 +244,7 @@ const EditarPerfil = ({ usuario, onVolver, onUsuarioActualizado }) => {
           placeholder="Contraseña Nueva"
           value={passwords.nueva}
           onChange={handlePassChange}
+          className={customCss.inpEdit}
         />
         <input
           type="password"
@@ -249,6 +252,7 @@ const EditarPerfil = ({ usuario, onVolver, onUsuarioActualizado }) => {
           placeholder="Repetir Contraseña"
           value={passwords.repetir}
           onChange={handlePassChange}
+          className={customCss.inpEdit}
         />
 
         <button type="submit" className={customCss.saveButtonpswrd}>

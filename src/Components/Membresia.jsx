@@ -50,12 +50,14 @@ const Membresia = () => {
                 <li key={index}>{item}</li>
               ))}
             </ul>
-            <button
-              className={customCss.botonEmpezar}
-              onClick={() => handleEmpezar(plan)}
-            >
-              Empezar
-            </button>
+            {plan.nombre !== "Plan Gratuito" && (
+              <button
+                className={customCss.botonEmpezar}
+                onClick={() => handleEmpezar(plan)}
+              >
+                Empezar
+              </button>
+            )}
           </div>
         ))}
       </div>

@@ -15,7 +15,7 @@ const Facturacion = () => {
         <div className={customCss.text}>
           <img src="./icon-carrito.png" alt="carrito" className={customCss.icon}/>
           <h4>Elegi tu plan</h4>
-          <p>Elegís el plan que más se acomode a<br/>tus planes en la app</p>
+          <p>Elegís el plan que más se acomode a<br/>tus objetivos en la app</p>
         </div>
         <div className={customCss.image}>
           <img src="./phone.png" alt="celular" />
@@ -27,7 +27,7 @@ const Facturacion = () => {
         <div className={customCss.text}>
           <img src="./icon-tarjeta.png" alt="tarjeta" className={customCss.icon}/>
           <h4>Elegís la forma de pago</h4>
-          <p>Pagás con la mejor opción que tengas<br/>a disposición</p>
+          <p>Pagás con la billetera que prefieras</p>
         </div>
         <div className={customCss.image}>
           <img src="./medios-pago.png" alt="métodos de pago" />

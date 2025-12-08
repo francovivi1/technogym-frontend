@@ -127,3 +127,30 @@
 .botonEmpezar:hover {
   background-color: #f0f0f0;
 }
+
+.arrowDown {
+  width: 30px;
+  height: 30px;
+  border-left: 3px solid #ffffff;
+  border-bottom: 3px solid #ffffff;
+  transform: rotate(-45deg);
+  margin: 40px auto 0 auto;
+  animation: arrowBounce 1.5s infinite ease-in-out;
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+@keyframes arrowBounce {
+  0% {
+    transform: translateY(0) rotate(-45deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(10px) rotate(-45deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) rotate(-45deg);
+    opacity: 0.7;
+  }
+}

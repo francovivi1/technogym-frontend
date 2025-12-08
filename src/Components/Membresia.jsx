@@ -59,6 +59,7 @@ const Membresia = () => {
           </div>
         ))}
       </div>
+      <div className={customCss.arrowDown}></div>
     </section>
   );
 };

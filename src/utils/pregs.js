@@ -5,7 +5,7 @@ export const pregs = [
     },
     {
         question: "¿Todos nuestros planes son pagos?",
-        answer: "No, tenemos varios planes de pago, pero contamos con un acceso gratuito!.",
+        answer: "No, contamos con un Plan Gratuito accesible para todo el mundo.",
     },
     {
         question: "¿Puedo arrancar sin experiencia?",
@@ -13,10 +13,10 @@ export const pregs = [
     },
     {
         question: "¿Puedo tener ejemplos de los ejercicios?",
-        answer: "En todos nuestros planes, hay un ejemplo de cada ejercicio!.",
+        answer: "En todos nuestros ejercicios, hay un ejemplo de cada uno!.",
     },
     {
         question: "¿Puedo calcular mis calorias?",
-        answer: "Si!, Contamos con nuestra calculadora calorica.",
+        answer: "Si, en nuestra Calc. Calorica y tambien disponemos de una Corporal!.",
     },
 ]

@@ -22,7 +22,7 @@ const Programa = () => {
         </h2>
         <p>
           No hace falta que hagas dietas estrictas donde pases hambre,
-          interminables horas sufridas de ejercicio o usar productos y
+          interminables horas de entrenamiento o usar productos y
           suplementos que no sirven para nada.
         </p>
         <p>

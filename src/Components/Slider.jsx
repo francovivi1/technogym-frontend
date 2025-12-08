@@ -17,7 +17,7 @@ const Slider = () => {
       <section className={customCss.slider}>
         <div className={customCss.textContainer}>
             <h1 className={customCss.title}>
-                Logra tu cuerpo <br /> soñado
+                Logra tu meta <br /> soñada
             </h1>
             <p className={customCss.textSubtitle}>
                 Programa exclusivo para gente que verdaderamente busca un cambio fisico.

@@ -23,14 +23,12 @@ const Caminos = () => {
         <div className={customCss.container}>
           <div className={customCss.card}>
             <div className={customCss.front}>
-              <p className={customCss.frontHeading}>Subí de nivel</p>
+              <p className={customCss.frontHeading}>Unete al <br />Programa</p>
             </div>
             <div className={customCss.back}>
               <p>
-                Elige el camino del compromiso: cada entrenamiento te acerca a
-                tu mejor versión. Aquí comienzan los cambios reales: más fuerza,
-                más energía, más confianza. El esfuerzo de hoy es el resultado
-                que verás mañana.
+                Decidi unirte y disfruta de todas las herramientas que ofrecemos
+                para ayudarte a crecer dia a dia, no te lo pierdas!.
               </p>
             </div>
           </div>
@@ -43,9 +41,7 @@ const Caminos = () => {
             </div>
             <div className={customCss.back}>
               <p>
-                El otro camino es fácil… pero mantiene las mismas excusas, el
-                cansancio constante y la falta de resultados. Cada día que
-                postergás tu decisión, es un día más lejos de tu meta.
+                Cada día que postergás tu cambio, es un día más lejos de tu meta.
               </p>
             </div>
           </div>

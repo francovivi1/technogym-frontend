@@ -444,7 +444,7 @@ const Rutinas = () => {
                 alt={rutina.nombre}
               />
 
-              {isPro && !isUserPro && (
+              {isPro && !isPro && (
                 <div className={customCss.proBadge}>PRO 🔒</div>
               )}
 

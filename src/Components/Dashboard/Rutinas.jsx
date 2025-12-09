@@ -431,20 +431,17 @@ const Rutinas = () => {
       {/* ---- DESKTOP: GRID COMPLETO ---- */}
       <div className={customCss.desktopGrid}>
         {rutinasFiltradas.map((rutina) => {
-          const isPro = rutina.esPro;
-          const isUserPro = isPro;
+          const rutinaEsPro = rutina.esPro;
+          const usuarioEsPro = isPro;
 
           return (
             <div
               key={rutina.id}
               className={`${customCss.card} ${isPro ? customCss.cardPro : ""}`}
             >
-              <img
-                src={`${API_URL}${rutina.imagen}`}
-                alt={rutina.nombre}
-              />
+              <img src={`${API_URL}${rutina.imagen}`} alt={rutina.nombre} />
 
-              {isPro && !isPro && (
+              {rutinaEsPro && !usuarioEsPro && (
                 <div className={customCss.proBadge}>PRO 🔒</div>
               )}
 
